@@ -4634,11 +4634,13 @@ export function useProviderApiKeys() {
       // The Providers entry is the Comfy key; the mirror only still matters for
       // a Cloud key an older build stored on the ComfyUI tab.
       comfyApiKey: state.providerSettings.providers.comfy?.apiKey || state.comfyCloudApiKey || null,
+      openrouterApiKey: state.providerSettings.providers.openrouter?.apiKey ?? null,
       // Provider enabled states (for conditional UI)
       replicateEnabled: state.providerSettings.providers.replicate?.enabled ?? false,
       kieEnabled: state.providerSettings.providers.kie?.enabled ?? false,
       openaiEnabled: state.providerSettings.providers.openai?.enabled ?? false,
       comfyEnabled: state.providerSettings.providers.comfy?.enabled ?? false,
+      openrouterEnabled: state.providerSettings.providers.openrouter?.enabled ?? false,
     }))
   );
 }

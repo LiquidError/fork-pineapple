@@ -16,7 +16,7 @@
  *
  * Headers:
  *   - X-Gemini-API-Key, X-Replicate-API-Key, X-Fal-API-Key, X-Kie-Key,
- *     X-WaveSpeed-Key, X-OpenAI-API-Key, X-Comfy-Router-Key
+ *     X-WaveSpeed-Key, X-OpenAI-API-Key, X-Comfy-Router-Key, X-OpenRouter-Key
  */
 import { NextRequest, NextResponse } from "next/server";
 import { GenerateRequest, GenerateResponse, ModelType, SelectedModel, ProviderType } from "@/types";
@@ -30,6 +30,7 @@ import { submitKieTask } from "./providers/kie";
 import { COMFY_ROUTER_HEADER, comfyRunsSynchronously, resolveComfyRouterKey, runComfySynchronously, submitComfyTask } from "./providers/comfy";
 import { generateWithWaveSpeed } from "./providers/wavespeed";
 import { generateWithOpenAI } from "./providers/openai";
+import { generateWithOpenRouter } from "./providers/openrouter";
 import { buildMediaResponse } from "./shared";
 
 export const maxDuration = 600; // 10 minute timeout for video generation polling
@@ -591,6 +592,82 @@ export async function POST(request: NextRequest) {
       }
 
       // Return first output
+      const output = result.outputs?.[0];
+      if (!output?.data && !output?.url) {
+        return NextResponse.json<GenerateResponse>(
+          { success: false, error: "No output in generation result" },
+          { status: 500 }
+        );
+      }
+
+      return buildMediaResponse(output, result.generation);
+    }
+
+    if (provider === "openrouter") {
+      if (!selectedModel?.modelId || !selectedModel?.displayName) {
+        return NextResponse.json<GenerateResponse>(
+          { success: false, error: "selectedModel with modelId and displayName is required for OpenRouter" },
+          { status: 400 }
+        );
+      }
+
+      // User-provided key takes precedence over env variable
+      const openrouterApiKey = request.headers.get("X-OpenRouter-Key") || process.env.OPENROUTER_API_KEY;
+      if (!openrouterApiKey) {
+        return NextResponse.json<GenerateResponse>(
+          {
+            success: false,
+            error: "OpenRouter API key not configured. Add OPENROUTER_API_KEY to .env.local or configure in Settings.",
+          },
+          { status: 401 }
+        );
+      }
+
+      // Keep Data URIs as-is: a localhost URL cannot be reached by OpenRouter.
+      const processedImages: string[] = images ? [...images] : [];
+
+      let processedDynamicInputs: Record<string, string | string[]> | undefined = undefined;
+      if (dynamicInputs) {
+        processedDynamicInputs = {};
+        for (const key of Object.keys(dynamicInputs)) {
+          const value = dynamicInputs[key];
+          if (value === null || value === undefined || value === '') continue;
+          processedDynamicInputs[key] = value;
+        }
+      }
+
+      const genInput: GenerationInput = {
+        model: {
+          id: selectedModel.modelId,
+          name: selectedModel.displayName,
+          provider: "openrouter",
+          capabilities: capabilitiesForMediaType(mediaType),
+          description: null,
+        },
+        prompt: prompt || "",
+        images: processedImages,
+        parameters,
+        dynamicInputs: processedDynamicInputs,
+        signal: request.signal,
+      };
+
+      const result = await generateWithOpenRouter(requestId, openrouterApiKey, genInput);
+
+      if (!result.success) {
+        return NextResponse.json<GenerateResponse>(
+          {
+            success: false,
+            error: result.error || "Generation failed",
+            errorCode: result.errorCode,
+            retryAfter: result.retryAfter,
+          },
+          {
+            status: result.statusCode || 500,
+            ...(result.retryAfter ? { headers: { "Retry-After": result.retryAfter } } : {}),
+          }
+        );
+      }
+
       const output = result.outputs?.[0];
       if (!output?.data && !output?.url) {
         return NextResponse.json<GenerateResponse>(

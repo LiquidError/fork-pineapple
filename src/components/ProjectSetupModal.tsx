@@ -75,6 +75,16 @@ const WaveSpeedIcon = () => (
   </svg>
 );
 
+const OpenRouterIcon = () => (
+  <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="5" cy="12" r="2" />
+    <circle cx="19" cy="6" r="2" />
+    <circle cx="19" cy="18" r="2" />
+    <path d="M7 12h3.5c2 0 3.5-1.5 3.5-4V6h3" />
+    <path d="M7 12h3.5c2 0 3.5 1.5 3.5 4v2h3" />
+  </svg>
+);
+
 // Get provider icon component
 const getProviderIcon = (provider: ProviderType) => {
   switch (provider) {
@@ -88,6 +98,8 @@ const getProviderIcon = (provider: ProviderType) => {
       return <WaveSpeedIcon />;
     case "comfy":
       return <ComfyMark />;
+    case "openrouter":
+      return <OpenRouterIcon />;
     default:
       return null;
   }
@@ -117,6 +129,12 @@ const PROVIDER_ROWS: { id: ProviderType; name: string; placeholder: string; desc
   { id: "fal", name: "fal.ai", placeholder: "..." },
   { id: "kie", name: "Kie.ai", placeholder: "..." },
   { id: "wavespeed", name: "WaveSpeed", placeholder: "..." },
+  {
+    id: "openrouter",
+    name: "OpenRouter",
+    placeholder: "sk-or-v1-...",
+    description: "One key for many image models, and the OpenRouter agent harness.",
+  },
 ];
 
 const PAN_MODES: SegmentedOption<PanMode>[] = [
@@ -249,6 +267,7 @@ export function ProjectSetupModal({
     kie: false,
     wavespeed: false,
     comfy: false,
+    openrouter: false,
   });
   const [overrideActive, setOverrideActive] = useState<Record<ProviderType, boolean>>({
     gemini: false,
@@ -259,6 +278,7 @@ export function ProjectSetupModal({
     kie: false,
     wavespeed: false,
     comfy: false,
+    openrouter: false,
   });
   const [envStatus, setEnvStatus] = useState<EnvStatusResponse | null>(null);
 
@@ -308,7 +328,7 @@ export function ProjectSetupModal({
       // Sync local providers state
       editedProviderKeys.current.clear();
       setLocalProviders(providerSettings);
-      setShowApiKey({ gemini: false, openai: false, anthropic: false, replicate: false, fal: false, kie: false, wavespeed: false, comfy: false });
+      setShowApiKey({ gemini: false, openai: false, anthropic: false, replicate: false, fal: false, kie: false, wavespeed: false, comfy: false, openrouter: false });
       // Initialize override as active if user already has a key set
       setOverrideActive({
         gemini: !!providerSettings.providers.gemini?.apiKey,
@@ -319,6 +339,7 @@ export function ProjectSetupModal({
         kie: !!providerSettings.providers.kie?.apiKey,
         wavespeed: !!providerSettings.providers.wavespeed?.apiKey,
         comfy: !!providerSettings.providers.comfy?.apiKey,
+        openrouter: !!providerSettings.providers.openrouter?.apiKey,
       });
       setError(null);
       setFolderConflict(null);

@@ -1295,6 +1295,79 @@ async function fetchFalModels(
   return allModels;
 }
 
+// ============ OpenRouter ============
+
+const OPENROUTER_API_BASE = "https://openrouter.ai/api/v1";
+
+interface OpenRouterModel {
+  id: string;
+  name?: string;
+  description?: string | null;
+  architecture?: {
+    input_modalities?: string[];
+    output_modalities?: string[];
+  };
+  pricing?: Record<string, string>;
+  endpoints?: string[];
+}
+
+interface OpenRouterModelsResponse {
+  data?: OpenRouterModel[];
+}
+
+/**
+ * The image models OpenRouter serves, from its live catalog. The catalog is
+ * the source of truth: a model OpenRouter adds or retires shows up (or stops
+ * showing up) without an app release. Only the models whose own record lists
+ * the Images API endpoint are offered, since those are the ones this app can
+ * drive; text-only and video-only entries are left out.
+ */
+function mapOpenRouterImageModel(model: OpenRouterModel): ProviderModel | null {
+  if (!model?.id) return null;
+  const outputs = model.architecture?.output_modalities ?? [];
+  const inputs = model.architecture?.input_modalities ?? [];
+  if (outputs.length > 0 && !outputs.includes("image")) return null;
+  // An older record without endpoints still gets a chance when it outputs images.
+  if (model.endpoints && !model.endpoints.includes("/api/v1/images")) return null;
+
+  const capabilities: ModelCapability[] = ["text-to-image"];
+  if (inputs.includes("image")) capabilities.push("image-to-image");
+
+  return {
+    id: model.id,
+    name: model.name || model.id,
+    description: model.description ?? null,
+    provider: "openrouter",
+    capabilities,
+    // OpenRouter prices in tokens per modality; a per-image figure would be a
+    // guess, so the cost dialog links the model page instead.
+    pageUrl: `https://openrouter.ai/${model.id}`,
+  };
+}
+
+async function fetchOpenRouterModels(apiKey: string | null, signal?: AbortSignal): Promise<ProviderModel[]> {
+  const headers: HeadersInit = { Accept: "application/json" };
+  // The public catalog needs no key; a keyed request reflects the key's own
+  // workspace settings (guardrails, privacy), which is what it will use.
+  if (apiKey) headers.Authorization = `Bearer ${apiKey}`;
+
+  const response = await fetch(`${OPENROUTER_API_BASE}/models?output_modalities=image`, { headers, signal });
+  if (!response.ok) {
+    throw new Error(`OpenRouter API error: ${response.status}`);
+  }
+
+  const data: OpenRouterModelsResponse = await response.json();
+  if (!Array.isArray(data.data)) {
+    console.warn("[OpenRouter] Unexpected response format:", data);
+    return [];
+  }
+
+  return data.data.flatMap((model) => {
+    const mapped = mapOpenRouterImageModel(model);
+    return mapped ? [mapped] : [];
+  });
+}
+
 // ============ Fixed catalogs ============
 
 /** Providers whose model list is fixed in this file (no discovery request). */
@@ -1457,6 +1530,7 @@ export async function listModels(
   const wavespeedKey = keys.wavespeed || null;
   const openaiKey = keys.openai || null;
   const comfyKey = keys.comfy || null;
+  const openrouterKey = keys.openrouter || null;
 
   // Build list of all available providers (have keys from env or client headers)
   const availableProviders: string[] = ["gemini"]; // Gemini always available
@@ -1466,6 +1540,7 @@ export async function listModels(
   if (wavespeedKey) availableProviders.push("wavespeed");
   if (openaiKey) availableProviders.push("openai");
   if (comfyKey) availableProviders.push("comfy");
+  if (openrouterKey) availableProviders.push("openrouter");
 
   // Determine which providers to fetch from (gemini/kie/openai/comfy handled separately as hardcoded)
   const providersToFetch: ProviderType[] = [];
@@ -1524,6 +1599,18 @@ export async function listModels(
           status: 400,
         };
       }
+    } else if (providerFilter === "openrouter") {
+      // Only OpenRouter requested; its catalog is public, but a key is what
+      // generation will use, so ask for one like the other keyed providers.
+      if (openrouterKey) {
+        providersToFetch.push("openrouter");
+      } else {
+        return {
+          ok: false,
+          error: "OpenRouter API key required. Add OPENROUTER_API_KEY to .env.local or configure in Settings.",
+          status: 400,
+        };
+      }
     } else if (providerFilter === "replicate" && replicateKey) {
       providersToFetch.push("replicate");
     } else if (providerFilter === "fal" && falKey) {
@@ -1544,6 +1631,9 @@ export async function listModels(
     if (falKey) {
       providersToFetch.push("fal");
     }
+    if (openrouterKey) {
+      providersToFetch.push("openrouter");
+    }
   }
 
   // Gemini/Kie/OpenAI/Comfy are handled as hardcoded, so we don't fail if no external providers
@@ -1551,7 +1641,7 @@ export async function listModels(
     return {
       ok: false,
       error:
-        "No providers available. Add REPLICATE_API_KEY, FAL_API_KEY, KIE_API_KEY, WAVESPEED_API_KEY, OPENAI_API_KEY, or COMFY_API_KEY to .env.local or configure in Settings.",
+        "No providers available. Add REPLICATE_API_KEY, FAL_API_KEY, KIE_API_KEY, WAVESPEED_API_KEY, OPENAI_API_KEY, COMFY_API_KEY, or OPENROUTER_API_KEY to .env.local or configure in Settings.",
       status: 400,
     };
   }
@@ -1634,7 +1724,9 @@ export async function listModels(
           ? (signal) => fetchReplicateModels(replicateKey!, signal)
           : provider === "fal"
             ? (signal) => fetchFalModels(falKey, undefined, signal)
-            : (signal) => fetchWaveSpeedModels(wavespeedKey!, signal);
+            : provider === "openrouter"
+              ? (signal) => fetchOpenRouterModels(openrouterKey, signal)
+              : (signal) => fetchWaveSpeedModels(wavespeedKey!, signal);
       try {
         const catalog = await getProviderCatalog(provider, fetcher, { refresh, timeoutMs: providerTimeoutMs });
         let models = searchQuery ? filterModelsBySearch(catalog.models, searchQuery) : catalog.models;

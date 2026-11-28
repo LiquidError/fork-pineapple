@@ -54,7 +54,7 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
   const adaptiveOutputImage = useAdaptiveImageSrc(data.outputImage, id);
   const updateNodeData = useWorkflowStore((state) => state.updateNodeData);
   // Use stable selector for API keys to prevent unnecessary re-fetches
-  const { replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey, comfyEnabled, replicateEnabled, kieEnabled, openaiEnabled } = useProviderApiKeys();
+  const { replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey, openrouterApiKey, comfyEnabled, replicateEnabled, kieEnabled, openaiEnabled, openrouterEnabled } = useProviderApiKeys();
   const [externalModels, setExternalModels] = useState<ProviderModel[]>([]);
   const [isLoadingModels, setIsLoadingModels] = useState(false);
   const [modelsFetchError, setModelsFetchError] = useState<string | null>(null);
@@ -122,8 +122,12 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     if (comfyEnabled && comfyApiKey) {
       providers.push({ id: "comfy", name: "ComfyUI" });
     }
+    // Add OpenRouter if configured: one key, many image models.
+    if (openrouterEnabled && openrouterApiKey) {
+      providers.push({ id: "openrouter", name: "OpenRouter" });
+    }
     return providers;
-  }, [replicateEnabled, replicateApiKey, kieEnabled, kieApiKey, openaiEnabled, openaiApiKey, comfyEnabled, comfyApiKey]);
+  }, [replicateEnabled, replicateApiKey, kieEnabled, kieApiKey, openaiEnabled, openaiApiKey, comfyEnabled, comfyApiKey, openrouterEnabled, openrouterApiKey]);
 
   // Migrate legacy data: derive selectedModel from model field if missing
   useEffect(() => {
@@ -166,6 +170,9 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
       if (comfyApiKey) {
         headers["X-Comfy-Router-Key"] = comfyApiKey;
       }
+      if (openrouterApiKey) {
+        headers["X-OpenRouter-Key"] = openrouterApiKey;
+      }
       const response = await deduplicatedFetch(`/api/models?provider=${currentProvider}&capabilities=${capabilities}`, { headers });
       if (response.ok) {
         const data = await response.json();
@@ -188,7 +195,7 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     } finally {
       setIsLoadingModels(false);
     }
-  }, [currentProvider, replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey]);
+  }, [currentProvider, replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey, openrouterApiKey]);
 
   useEffect(() => {
     fetchModels();

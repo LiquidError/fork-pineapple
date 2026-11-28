@@ -140,7 +140,7 @@ describe("getModelSchema", () => {
     });
 
     it("recognises the schema providers", () => {
-      expect(["replicate", "fal", "kie", "wavespeed", "gemini", "openai", "comfy"].every(isSchemaProvider)).toBe(true);
+      expect(["replicate", "fal", "kie", "wavespeed", "gemini", "openai", "comfy", "openrouter"].every(isSchemaProvider)).toBe(true);
       expect(isSchemaProvider("anthropic")).toBe(false);
       expect(isSchemaProvider(null)).toBe(false);
     });

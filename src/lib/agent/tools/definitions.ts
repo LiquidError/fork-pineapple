@@ -83,7 +83,7 @@ export const searchModelsShape = {
     .string()
     .optional()
     .describe("Narrower filter: text-to-image, image-to-image, text-to-video, image-to-video, audio-to-video, text-to-3d, image-to-3d or text-to-audio (or image, video, 3d, audio)."),
-  provider: z.string().optional().describe("Only this provider: gemini, openai, kie, fal, replicate, wavespeed or comfy. Omit to search every provider the user has a key for."),
+  provider: z.string().optional().describe("Only this provider: gemini, openai, kie, fal, replicate, wavespeed, comfy or openrouter. Omit to search every provider the user has a key for."),
   query: z
     .string()
     .optional()
