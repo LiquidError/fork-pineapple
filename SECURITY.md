@@ -9,9 +9,9 @@ project folders, or run code from a workflow as important.
 Please do not open a public issue with exploit details.
 
 Use GitHub's private vulnerability reporting for this repository:
-**Security → Report a vulnerability**. If that form is not available, open a
-regular issue that says only that you have a security report and asks for a
-private channel; leave the details out until one exists.
+**Security → Report a vulnerability**. That form is the supported route. If it
+is unavailable, contact me through my GitHub profile and ask for a private
+channel; do not post the details publicly.
 
 This is a personal fork without a security team or a response-time promise.
 I will acknowledge what I can and credit the reporter if they want.

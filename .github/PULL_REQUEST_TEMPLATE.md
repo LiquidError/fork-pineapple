@@ -17,7 +17,8 @@
 
 ## Fork checklist
 
-- [ ] No secrets, `.env` files, personal paths, generated media, or logs
+- [ ] No secrets, `.env` files, personal paths, session logs, or unreviewed generated media
+      (regenerated icons from `npm run icons` are allowed)
 - [ ] New persistence uses `FORK_PINEAPPLE_*`, `fork-pineapple-*`, or `~/.fork-pineapple`
 - [ ] No upstream settings, credentials, library metadata, or edit files are read or written
 - [ ] New third-party or licence-relevant code updates `THIRD_PARTY_NOTICES.md`

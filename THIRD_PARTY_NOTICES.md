@@ -20,8 +20,11 @@ notice and network-use requirements apply to the combined work. The MIT license
 continues to apply to the MIT-licensed portions; MIT and AGPL-3.0 are
 compatible in this direction, but the distributed whole is not "MIT only".
 
-The corresponding source for this application is this repository. If you
-publish binaries, point recipients at the exact tag or commit you built from.
+The corresponding source for this application's MIT-licensed code is this
+repository. If you publish binaries, point recipients at the exact tag or commit
+you built from. The source for `@imgly/background-removal` itself is the upstream
+repository above, at the version recorded in `package-lock.json`; include or link
+that source as well, because this repository does not contain it.
 
 The first time Remove Background runs, `@imgly/background-removal` downloads its
 model and WebAssembly files from `staticimgly.com` (the library's default
@@ -34,10 +37,12 @@ and the dependency instead of shipping it in binaries.
 
 ## Bundled agent CLIs
 
-The Agent feature drives the user's own `@anthropic-ai/claude-agent-sdk` /
-Claude Code and `@openai/codex` installations. Those packages are licensed by
-their vendors, not by this project. If you distribute installers that bundle
-them, review their terms and include their notices.
+The Agent feature uses `@anthropic-ai/claude-agent-sdk` (Claude Code) and
+`@openai/codex`. The standard desktop installer bundles both packages, and the
+binary resolver prefers their bundled binaries before executables on `PATH`; it
+does not necessarily use the user's own installation. Those packages are licensed
+by their vendors, not by this project. If you distribute installers, review their
+terms and include their notices.
 
 ## Other dependencies
 
