@@ -138,6 +138,7 @@ function getProvidersHash(providers: {
   wavespeed: boolean;
   openai: boolean;
   comfy: boolean;
+  openrouter: boolean;
 }): string {
   // Fixed order keeps the hash deterministic across renders.
   return [
@@ -147,6 +148,7 @@ function getProvidersHash(providers: {
     providers.wavespeed ? "w" : "",
     providers.openai ? "o" : "",
     providers.comfy ? "c" : "",
+    providers.openrouter ? "or" : "",
   ].join("");
 }
 
@@ -193,6 +195,16 @@ const OpenAIIcon = () => (
 
 const ComfyIcon = () => <ComfyMark className="w-3.5 h-3.5" />;
 
+const OpenRouterIcon = () => (
+  <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="5" cy="12" r="2" />
+    <circle cx="19" cy="6" r="2" />
+    <circle cx="19" cy="18" r="2" />
+    <path d="M7 12h3.5c2 0 3.5-1.5 3.5-4V6h3" />
+    <path d="M7 12h3.5c2 0 3.5 1.5 3.5 4v2h3" />
+  </svg>
+);
+
 /** Provider rail order, names and marks. Monochrome: the chrome keeps colour for status. */
 const PROVIDER_OPTIONS: { id: ProviderType; label: string; Icon: () => React.ReactElement }[] = [
   { id: "gemini", label: "Gemini", Icon: GeminiIcon },
@@ -202,6 +214,7 @@ const PROVIDER_OPTIONS: { id: ProviderType; label: string; Icon: () => React.Rea
   { id: "wavespeed", label: "WaveSpeed", Icon: WaveSpeedIcon },
   { id: "openai", label: "OpenAI", Icon: OpenAIIcon },
   { id: "comfy", label: "ComfyUI", Icon: ComfyIcon },
+  { id: "openrouter", label: "OpenRouter", Icon: OpenRouterIcon },
 ];
 
 // Get the center of the React Flow pane in screen coordinates
@@ -322,7 +335,7 @@ export function ModelSearchDialog({
     trackModelUsage,
   } = useWorkflowStore();
   // Use stable selector for API keys to prevent unnecessary re-fetches
-  const { replicateApiKey, falApiKey, kieApiKey, wavespeedApiKey, openaiApiKey, comfyApiKey, comfyEnabled } = useProviderApiKeys();
+  const { replicateApiKey, falApiKey, kieApiKey, wavespeedApiKey, openaiApiKey, comfyApiKey, openrouterApiKey, comfyEnabled, openrouterEnabled } = useProviderApiKeys();
   const { screenToFlowPosition } = useReactFlow();
 
   // State
@@ -374,8 +387,9 @@ export function ModelSearchDialog({
     if (wavespeedApiKey) headers["X-WaveSpeed-Key"] = wavespeedApiKey;
     if (openaiApiKey) headers["X-OpenAI-API-Key"] = openaiApiKey;
     if (comfyApiKey) headers["X-Comfy-Router-Key"] = comfyApiKey;
+    if (openrouterApiKey) headers["X-OpenRouter-Key"] = openrouterApiKey;
     return headers;
-  }, [replicateApiKey, falApiKey, kieApiKey, wavespeedApiKey, openaiApiKey, comfyApiKey]);
+  }, [replicateApiKey, falApiKey, kieApiKey, wavespeedApiKey, openaiApiKey, comfyApiKey, openrouterApiKey]);
 
   const providersHash = getProvidersHash({
     replicate: !!replicateApiKey,
@@ -384,6 +398,7 @@ export function ModelSearchDialog({
     wavespeed: !!wavespeedApiKey,
     openai: !!openaiApiKey,
     comfy: !!comfyApiKey,
+    openrouter: !!openrouterApiKey,
   });
 
   const stopPolling = useCallback(() => {
@@ -603,12 +618,13 @@ export function ModelSearchDialog({
     if (wavespeedApiKey) providers.add("wavespeed");
     if (openaiApiKey) providers.add("openai");
     if (comfyEnabled && comfyApiKey) providers.add("comfy");
+    if (openrouterEnabled && openrouterApiKey) providers.add("openrouter");
     // Server-side keys (from env vars, reported by /api/models)
     for (const p of serverAvailableProviders) {
       providers.add(p as ProviderType);
     }
     return providers;
-  }, [replicateApiKey, kieApiKey, wavespeedApiKey, openaiApiKey, comfyApiKey, comfyEnabled, serverAvailableProviders]);
+  }, [replicateApiKey, kieApiKey, wavespeedApiKey, openaiApiKey, comfyApiKey, openrouterApiKey, comfyEnabled, openrouterEnabled, serverAvailableProviders]);
 
   // Reset provider filter if current selection becomes unavailable
   useEffect(() => {
@@ -657,6 +673,8 @@ export function ModelSearchDialog({
         return `https://wavespeed.ai`;
       case "comfy":
         return "https://docs.comfy.org/development/comfy-router/models";
+      case "openrouter":
+        return `https://openrouter.ai/${model.id}`;
       default:
         return null;
     }

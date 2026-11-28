@@ -22,7 +22,9 @@ export function buildAgentSystemPrompt(opts: { harness: AgentHarnessId }): strin
   const prefixNote =
     opts.harness === "claude"
       ? "They may appear with the prefix mcp__node_banana__."
-      : "They may appear in the node_banana namespace.";
+      : opts.harness === "codex"
+        ? "They may appear in the node_banana namespace."
+        : "Their names are exactly as listed.";
   // Codex always adds the user's global AGENTS.md to a thread, and no setting removes it.
   const harnessNote =
     opts.harness === "codex"

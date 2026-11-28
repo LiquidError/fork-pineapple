@@ -4,6 +4,7 @@ import React, { useCallback, useState, useEffect, useMemo, useRef } from "react"
 import { NodeProps, Node } from "@xyflow/react";
 import { NodeShell } from "./NodeShell";
 import { ModelParameters } from "./ModelParameters";
+import { ReferenceInfluence } from "./ReferenceInfluence";
 import { useWorkflowStore, saveNanoBananaDefaults, useProviderApiKeys } from "@/store/workflowStore";
 import { deduplicatedFetch } from "@/utils/deduplicatedFetch";
 import { NanoBananaNodeData, AspectRatio, Resolution, MODEL_DISPLAY_NAMES, ProviderType, SelectedModel, ModelInputDef, GEMINI_IMAGE_MODELS, ModelType, geminiImageOptions } from "@/types";
@@ -54,7 +55,7 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
   const adaptiveOutputImage = useAdaptiveImageSrc(data.outputImage, id);
   const updateNodeData = useWorkflowStore((state) => state.updateNodeData);
   // Use stable selector for API keys to prevent unnecessary re-fetches
-  const { replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey, comfyEnabled, replicateEnabled, kieEnabled, openaiEnabled } = useProviderApiKeys();
+  const { replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey, openrouterApiKey, comfyEnabled, replicateEnabled, kieEnabled, openaiEnabled, openrouterEnabled } = useProviderApiKeys();
   const [externalModels, setExternalModels] = useState<ProviderModel[]>([]);
   const [isLoadingModels, setIsLoadingModels] = useState(false);
   const [modelsFetchError, setModelsFetchError] = useState<string | null>(null);
@@ -96,6 +97,15 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     return () => { browseRegistry.unregister(id); };
   }, [id]);
 
+  // Connected reference images, in the order getConnectedInputs collects them.
+  const referenceCount = useWorkflowStore((state) =>
+    (state.edges ?? []).reduce((count, edge) => {
+      if (edge.target !== id) return count;
+      const handle = edge.targetHandle ?? "";
+      return handle === "image" || handle.startsWith("image-") || handle.includes("frame") ? count + 1 : count;
+    }, 0),
+  );
+
   // Get the current selected provider (default to gemini)
   const currentProvider: ProviderType = nodeData.selectedModel?.provider || "gemini";
 
@@ -122,8 +132,12 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     if (comfyEnabled && comfyApiKey) {
       providers.push({ id: "comfy", name: "ComfyUI" });
     }
+    // Add OpenRouter if configured: one key, many image models.
+    if (openrouterEnabled && openrouterApiKey) {
+      providers.push({ id: "openrouter", name: "OpenRouter" });
+    }
     return providers;
-  }, [replicateEnabled, replicateApiKey, kieEnabled, kieApiKey, openaiEnabled, openaiApiKey, comfyEnabled, comfyApiKey]);
+  }, [replicateEnabled, replicateApiKey, kieEnabled, kieApiKey, openaiEnabled, openaiApiKey, comfyEnabled, comfyApiKey, openrouterEnabled, openrouterApiKey]);
 
   // Migrate legacy data: derive selectedModel from model field if missing
   useEffect(() => {
@@ -166,6 +180,9 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
       if (comfyApiKey) {
         headers["X-Comfy-Router-Key"] = comfyApiKey;
       }
+      if (openrouterApiKey) {
+        headers["X-OpenRouter-Key"] = openrouterApiKey;
+      }
       const response = await deduplicatedFetch(`/api/models?provider=${currentProvider}&capabilities=${capabilities}`, { headers });
       if (response.ok) {
         const data = await response.json();
@@ -188,7 +205,7 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     } finally {
       setIsLoadingModels(false);
     }
-  }, [currentProvider, replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey]);
+  }, [currentProvider, replicateApiKey, falApiKey, kieApiKey, openaiApiKey, comfyApiKey, openrouterApiKey]);
 
   useEffect(() => {
     fetchModels();
@@ -313,6 +330,11 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     setIsBrowseDialogOpen(false);
   }, [id, updateNodeData]);
 
+  const handleReferenceWeights = useCallback(
+    (weights: number[]) => updateNodeData(id, { referenceWeights: weights }),
+    [id, updateNodeData],
+  );
+
   const isGeminiProvider = currentProvider === "gemini";
 
   // Dynamic title based on selected model - just the model name
@@ -421,6 +443,14 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
           provider={nodeData.fallbackModel.provider}
           parameters={nodeData.fallbackParameters || {}}
           onParametersChange={(p) => updateNodeData(id, { fallbackParameters: p })}
+        />
+      )}
+
+      {referenceCount > 1 && (
+        <ReferenceInfluence
+          count={referenceCount}
+          weights={nodeData.referenceWeights}
+          onChange={handleReferenceWeights}
         />
       )}
     </>

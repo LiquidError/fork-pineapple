@@ -44,6 +44,18 @@ does not necessarily use the user's own installation. Those packages are license
 by their vendors, not by this project. If you distribute installers, review their
 terms and include their notices.
 
+## OpenRouter SDKs
+
+- **Used by:** the OpenRouter image provider and the OpenRouter agent harness.
+- **Packages:** `@openrouter/agent` and `@openrouter/sdk`.
+- **License:** Apache License 2.0 (see each package in `node_modules` and
+  `package-lock.json`).
+- **Upstream:** <https://github.com/OpenRouterTeam/typescript-sdk>
+
+The app contacts `openrouter.ai` only when the user has configured an
+OpenRouter key or selected an OpenRouter model. The key is sent in the
+`Authorization` header to OpenRouter and is not sent to any other service.
+
 ## Other dependencies
 
 The remaining npm dependencies use their own licenses (MIT, Apache-2.0, BSD,

@@ -15,6 +15,7 @@ import type {
 } from "@/types";
 import { isOpenAIImage25 } from "@/lib/providers/openaiImages";
 import { calculateGenerationCost } from "@/utils/costCalculator";
+import { withReferenceInfluence } from "@/lib/providers/referenceWeights";
 import { buildGenerateHeaders } from "@/store/utils/buildApiHeaders";
 import { GenerationStillRunningError } from "./pollTaskCompletion";
 import { pendingTaskFrom, waitForPendingTask } from "./pendingTask";
@@ -92,6 +93,8 @@ export async function executeNanoBanana(
 
   // Capture promptText as a definitely-non-null string for use inside the closure.
   const finalPrompt: string = promptText;
+  // The model sees the influence shares; the node keeps the user's words.
+  const weightedPrompt = withReferenceInfluence(finalPrompt, nodeData.referenceWeights, images.length);
 
   updateNodeData(node.id, {
     inputImages: images,
@@ -116,7 +119,7 @@ export async function executeNanoBanana(
 
     const requestPayload = {
       images,
-      prompt: finalPrompt,
+      prompt: weightedPrompt,
       aspectRatio: (parametersOverride?.aspectRatio as string) ?? nodeData.aspectRatio,
       resolution: (parametersOverride?.resolution as string) ?? nodeData.resolution,
       model: nodeData.model,

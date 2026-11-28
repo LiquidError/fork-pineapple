@@ -1225,6 +1225,61 @@ function getOpenAiSchema(modelId: string): ExtractedSchema {
 }
 
 /**
+ * Settings for OpenRouter's Images API. They are the same across models; a
+ * model that does not honour one ignores it (the API clamps or drops it).
+ */
+function getOpenRouterSchema(): ExtractedSchema {
+  const parameters: ModelParameter[] = [
+    {
+      name: "aspect_ratio",
+      type: "string",
+      description: "Output aspect ratio; providers clamp to the ratios they support",
+      enum: ["auto", "1:1", "4:3", "3:4", "16:9", "9:16", "3:2", "2:3", "4:5", "5:4", "21:9"],
+      default: "auto",
+    },
+    {
+      name: "resolution",
+      type: "string",
+      description: "Output resolution tier",
+      enum: ["512", "768", "1K", "1.5K", "2K", "4K"],
+      default: "1K",
+    },
+    {
+      name: "quality",
+      type: "string",
+      description: "Rendering quality; models without a quality knob ignore it",
+      enum: ["auto", "low", "medium", "high"],
+      default: "auto",
+    },
+    {
+      name: "output_format",
+      type: "string",
+      description: "Encoding of the returned image",
+      enum: ["png", "jpeg", "webp"],
+      default: "png",
+    },
+    {
+      name: "background",
+      type: "string",
+      description: "Background treatment; transparent needs png or webp",
+      enum: ["auto", "transparent", "opaque"],
+      default: "auto",
+    },
+    {
+      name: "seed",
+      type: "integer",
+      description: "Seed for repeatable results (not guaranteed by every provider)",
+      minimum: 0,
+    },
+  ];
+  const inputs: ModelInput[] = [
+    { name: "prompt", type: "text", required: true, label: "Prompt" },
+    { name: "image", type: "image", required: false, label: "Reference images", isArray: true },
+  ];
+  return { parameters, inputs };
+}
+
+/**
  * Get schema for Gemini image models (native image generation via Gemini API)
  * Returns null if the model is not a Gemini image model.
  */
@@ -1496,7 +1551,7 @@ function extractWaveSpeedSchema(
 // ============ Lookup ============
 
 /** Providers that serve model schemas. */
-export const SCHEMA_PROVIDERS = ["replicate", "fal", "kie", "wavespeed", "gemini", "openai", "comfy"] as const;
+export const SCHEMA_PROVIDERS = ["replicate", "fal", "kie", "wavespeed", "gemini", "openai", "comfy", "openrouter"] as const;
 
 export type SchemaProvider = (typeof SCHEMA_PROVIDERS)[number];
 
@@ -1544,7 +1599,7 @@ export async function getModelSchema(
   if (!isSchemaProvider(provider)) {
     return {
       ok: false,
-      error: "Invalid or missing provider. Use ?provider=replicate, ?provider=fal, ?provider=kie, ?provider=wavespeed, ?provider=openai, ?provider=comfy, or ?provider=gemini",
+      error: "Invalid or missing provider. Use ?provider=replicate, ?provider=fal, ?provider=kie, ?provider=wavespeed, ?provider=openai, ?provider=comfy, ?provider=openrouter, or ?provider=gemini",
       status: 400,
     };
   }
@@ -1602,6 +1657,9 @@ export async function getModelSchema(
     } else if (provider === "openai") {
       // OpenAI uses hardcoded schemas (no schema discovery API for image models)
       result = getOpenAiSchema(modelId);
+    } else if (provider === "openrouter") {
+      // OpenRouter's Images API has one settings shape for every model.
+      result = getOpenRouterSchema();
     } else if (provider === "comfy") {
       // Comfy Router: settings from the model's published schema, handles from its binding
       const comfySchema = await comfyRouterNodeSchema(modelId, keys.comfy || null);

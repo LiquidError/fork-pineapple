@@ -66,7 +66,20 @@ import type { WorkflowNode } from "@/types";
 // Fake routes
 // ---------------------------------------------------------------------------
 
-function harnessStatus(id: "claude" | "codex", overrides: Partial<AgentHarnessStatus> = {}): AgentHarnessStatus {
+function harnessStatus(id: "claude" | "codex" | "openrouter", overrides: Partial<AgentHarnessStatus> = {}): AgentHarnessStatus {
+  if (id === "openrouter") {
+    return {
+      id,
+      label: "OpenRouter",
+      installed: true,
+      signedIn: true,
+      billing: "credits",
+      models: [{ id: "deepseek/deepseek-v4.1-flash-1017", label: "DeepSeek V4.1 Flash 1017", isDefault: true }],
+      signIn: { state: "idle" },
+      signInCommand: "",
+      ...overrides,
+    };
+  }
   return {
     id,
     label: id === "claude" ? "Claude Code" : "Codex",
@@ -87,7 +100,7 @@ function harnessStatus(id: "claude" | "codex", overrides: Partial<AgentHarnessSt
   };
 }
 
-let statuses: Record<"claude" | "codex", AgentHarnessStatus>;
+let statuses: Record<"claude" | "codex" | "openrouter", AgentHarnessStatus>;
 let chatBodies: Array<Record<string, unknown>>;
 let chatChunks: Array<Array<Record<string, unknown>>>;
 /** When set, the chat route answers only once it settles (the turn stays running). */
@@ -104,8 +117,12 @@ function sse(chunks: Array<Record<string, unknown>>): Response {
 const fetchMock = vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
   const url = String(input);
   if (url.startsWith("/api/agent/status")) {
-    const only = new URL(url, "http://localhost").searchParams.get("harness") as "claude" | "codex" | null;
-    const harnesses = only ? [statuses[only]] : [statuses.claude, statuses.codex];
+    const only = new URL(url, "http://localhost").searchParams.get("harness") as
+      | "claude"
+      | "codex"
+      | "openrouter"
+      | null;
+    const harnesses = only ? [statuses[only]] : [statuses.claude, statuses.codex, statuses.openrouter];
     return new Response(JSON.stringify({ harnesses }), { status: 200 });
   }
   if (url.startsWith("/api/agent/prompt-notes")) return new Response(JSON.stringify({ notes: null }), { status: 200 });
@@ -202,7 +219,11 @@ describe("AgentChatView", () => {
   beforeEach(() => {
     localStorage.clear();
     localStorage.setItem(AGENT_SETTINGS_KEY, JSON.stringify({ harness: "claude", harnessChosen: true, models: {} }));
-    statuses = { claude: harnessStatus("claude"), codex: harnessStatus("codex") };
+    statuses = {
+      claude: harnessStatus("claude"),
+      codex: harnessStatus("codex"),
+      openrouter: harnessStatus("openrouter", { installed: false, signedIn: false, billing: "unknown", needsKey: true, models: [] }),
+    };
     chatBodies = [];
     chatChunks = [];
     chatGate = undefined;

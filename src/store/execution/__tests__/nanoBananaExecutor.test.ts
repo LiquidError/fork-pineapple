@@ -293,6 +293,32 @@ describe("executeNanoBanana", () => {
     expect(body.images).toEqual(["data:image/png;base64,img1"]);
   });
 
+  it("adds reference influence shares to the prompt when weights differ", async () => {
+    const node = makeNode({ referenceWeights: [75, 25] });
+    const ctx = makeCtx(node, {
+      getConnectedInputs: vi.fn().mockReturnValue({
+        images: ["data:image/png;base64,one", "data:image/png;base64,two"],
+        videos: [],
+        audio: [],
+        text: "Mix these styles",
+        dynamicInputs: {},
+        easeCurve: null,
+      }),
+    });
+    mockFetch.mockResolvedValueOnce({
+      ok: true,
+      json: () => Promise.resolve({ success: true, image: "data:image/png;base64,result" }),
+    });
+
+    await executeNanoBanana(ctx);
+
+    const body = JSON.parse(mockFetch.mock.calls[0][1].body);
+    expect(body.prompt).toContain("Mix these styles");
+    expect(body.prompt).toContain("image 1: 75%, image 2: 25%");
+    // The node keeps the user's words, not the generated note.
+    expect(ctx.updateNodeData).toHaveBeenCalledWith("gen-1", expect.objectContaining({ inputPrompt: "Mix these styles" }));
+  });
+
   it("should fall back to stored inputs in regenerate mode", async () => {
     const node = makeNode({
       inputImages: ["stored-img.png"],

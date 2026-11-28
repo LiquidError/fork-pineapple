@@ -6,7 +6,7 @@
  * lives in `src/lib/providers/schema.ts` (`getModelSchema`) so other server
  * code can call it; this route reads the request and shapes the response.
  *
- * GET /api/models/:modelId?provider=replicate|fal|kie|wavespeed|gemini|openai|comfy
+ * GET /api/models/:modelId?provider=replicate|fal|kie|wavespeed|gemini|openai|comfy|openrouter
  *
  * Headers (each falls back to its env variable; see src/lib/providers/keys.ts):
  *   - X-Replicate-Key: Required for Replicate models

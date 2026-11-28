@@ -361,6 +361,43 @@ describe("listModels", () => {
       expect(mockFetch).toHaveBeenCalledTimes(1);
     });
 
+    it("lists OpenRouter's image models from its live catalog", async () => {
+      mockFetch.mockResolvedValueOnce(
+        jsonResponse({
+          data: [
+            {
+              id: "google/gemini-3-pro-image",
+              name: "Nano Banana Pro",
+              description: "Image generation and editing",
+              architecture: { input_modalities: ["text", "image"], output_modalities: ["image", "text"] },
+              endpoints: ["/api/v1/images", "/api/v1/chat/completions"],
+            },
+            {
+              id: "recraft/recraft-v4",
+              name: "Recraft V4",
+              architecture: { input_modalities: ["text"], output_modalities: ["image"] },
+              endpoints: ["/api/v1/images"],
+            },
+            {
+              id: "some/video-only",
+              name: "Video Only",
+              architecture: { input_modalities: ["text"], output_modalities: ["video"] },
+              endpoints: ["/api/v1/videos"],
+            },
+          ],
+        })
+      );
+
+      const result = expectOk(await listModels({ provider: "openrouter" }, { openrouter: "or-key" }));
+      expect(result.models.map((m) => m.id)).toEqual(["google/gemini-3-pro-image", "recraft/recraft-v4"]);
+      expect(result.models[0].capabilities).toEqual(["text-to-image", "image-to-image"]);
+      expect(result.models[1].capabilities).toEqual(["text-to-image"]);
+      expect(result.models[0].pageUrl).toBe("https://openrouter.ai/google/gemini-3-pro-image");
+      expect(result.availableProviders).toContain("openrouter");
+      expect(fetchedUrls()[0]).toContain("output_modalities=image");
+      expect(mockFetch.mock.calls[0][1].headers.Authorization).toBe("Bearer or-key");
+    });
+
     it("reports a failing provider without failing the listing", async () => {
       mockFetch.mockResolvedValueOnce(jsonResponse({}, false, 401));
       const result = expectOk(await listModels({}, { replicate: "bad" }));

@@ -22,6 +22,12 @@ export interface UseAgentStatusOptions {
   /** Poll this harness every `intervalMs` while set (a sign-in is in progress). */
   pollHarness?: AgentHarnessId | null;
   intervalMs?: number;
+  /**
+   * Provider keys as the models routes' headers (OpenRouter's key). The
+   * status route uses them for the one harness that needs a key; the CLIs
+   * ignore them.
+   */
+  headers?: Record<string, string>;
 }
 
 export interface UseAgentStatusResult extends AgentStatusState {
@@ -38,6 +44,7 @@ export function useAgentStatus({
   active,
   pollHarness = null,
   intervalMs = AGENT_STATUS_POLL_MS,
+  headers,
 }: UseAgentStatusOptions): UseAgentStatusResult {
   const [state, setState] = useState<AgentStatusState>({ statuses: {}, checkedAt: {}, error: null });
   const controllers = useRef(new Set<AbortController>());
@@ -49,7 +56,7 @@ export function useAgentStatus({
     const sentAt = Date.now();
     lastCheckRef.current = sentAt;
     try {
-      const { harnesses } = await fetchAgentStatus(harness, controller.signal);
+      const { harnesses } = await fetchAgentStatus(harness, controller.signal, headers);
       setState((previous) => {
         const statuses = { ...previous.statuses };
         const checkedAt = { ...previous.checkedAt };
@@ -64,11 +71,21 @@ export function useAgentStatus({
     } catch (error) {
       if (controller.signal.aborted) return;
       const message = error instanceof Error ? error.message : String(error);
-      setState((previous) => ({ ...previous, error: message }));
+      setState((previous) => {
+        // CLI harnesses keep their last status (their login did not change).
+        // OpenRouter's key can change while the panel is open: a stale "ready"
+        // would send a turn with a key that is no longer there.
+        if (harness && harness !== "openrouter") return { ...previous, error: message };
+        const statuses = { ...previous.statuses };
+        const checkedAt = { ...previous.checkedAt };
+        delete statuses.openrouter;
+        delete checkedAt.openrouter;
+        return { statuses, checkedAt, error: message };
+      });
     } finally {
       controllers.current.delete(controller);
     }
-  }, []);
+  }, [headers]);
 
   // Check everything each time the panel opens: a sign-in may have happened in a terminal meanwhile.
   useEffect(() => {

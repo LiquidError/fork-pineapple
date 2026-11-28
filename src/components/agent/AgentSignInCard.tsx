@@ -17,6 +17,7 @@ import {
 } from "@/lib/agent/client/readiness";
 import { safeExternalUrl } from "@/lib/agent/client/request";
 import type { AgentHarnessId } from "@/lib/agent/types";
+import { useSettingsDialogStore } from "@/store/settingsDialogStore";
 import { CommandLine, CopyButton, InlineSpinner, MonoWell, StatusDot } from "./AgentChrome";
 import { AgentAlert, AgentTextButton } from "./AgentNotice";
 
@@ -52,6 +53,7 @@ export interface AgentSignInCardProps {
 const SIGN_IN_BUTTON_LABELS: Record<AgentHarnessId, string> = {
   claude: "Open Claude Code sign-in",
   codex: "Sign in with ChatGPT",
+  openrouter: "Add an OpenRouter key",
 };
 
 /** After this long without the status flipping, the card offers the ways out of a tab that never opened. */
@@ -184,13 +186,50 @@ export function AgentSignInCard({
       break;
     }
 
+    case "needs_key":
+      content = (
+        <>
+          {heading(
+            "Add or check the OpenRouter key",
+            "OpenRouter runs the agent on your own credits. The same key also unlocks OpenRouter's image models.",
+          )}
+          {readiness.status.problem && <StatusLine tone="attention">{readiness.status.problem}</StatusLine>}
+          <div className="flex flex-col items-start gap-2">
+            <DialogButton
+              variant="primary"
+              size="md"
+              data-agent-primary
+              onClick={() => useSettingsDialogStore.getState().openSettings("providers")}
+            >
+              Open provider settings
+            </DialogButton>
+            <p className="text-[11px] leading-4 text-ink-3">
+              Create a key at{" "}
+              <a
+                href="https://openrouter.ai/settings/keys"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-white/30 underline-offset-2 hover:text-neutral-200"
+              >
+                openrouter.ai/settings/keys
+              </a>
+              , paste it under OpenRouter, then check again here.
+            </p>
+          </div>
+          {checkAgainButton()}
+        </>
+      );
+      break;
+
     case "signed_out":
       content = (
         <>
           {heading(`Sign in to ${label}`, runsOn)}
           {readiness.status.problem && <StatusLine tone="attention">{readiness.status.problem}</StatusLine>}
           {signInButton()}
-          <Disclosure label="Other ways to sign in">{terminal("Sign in from a terminal, then check again here:")}</Disclosure>
+          {harness !== "openrouter" && (
+            <Disclosure label="Other ways to sign in">{terminal("Sign in from a terminal, then check again here:")}</Disclosure>
+          )}
           {footer(
             <>
               Already signed in from a terminal?{" "}

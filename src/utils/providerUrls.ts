@@ -25,6 +25,8 @@ export function getModelPageUrl(
       return `https://platform.openai.com/docs/guides/images`;
     case "comfy":
       return "https://docs.comfy.org/development/comfy-router/models";
+    case "openrouter":
+      return `https://openrouter.ai/${modelId}`;
     default:
       return null;
   }
@@ -49,6 +51,8 @@ export function getProviderDisplayName(provider: ProviderType): string {
       return "OpenAI";
     case "comfy":
       return "ComfyUI";
+    case "openrouter":
+      return "OpenRouter";
     default:
       return provider;
   }

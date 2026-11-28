@@ -21,6 +21,7 @@ GEMINI_API_KEY=your_gemini_api_key
 OPENAI_API_KEY=your_openai_api_key  # Optional, for OpenAI LLM provider
 KIE_API_KEY=your_kie_api_key        # Optional, for Kie.ai models (Sora, Veo, Kling, etc.)
 COMFY_API_KEY=your_comfy_api_key    # Optional, for ComfyUI-hosted models via Comfy Router (Flux, GPT Image, Nano Banana, Kling, Veo, etc.)
+OPENROUTER_API_KEY=your_or_key      # Optional, for OpenRouter image models and the OpenRouter agent harness
 ```
 
 ## Architecture Overview
@@ -160,6 +161,16 @@ Use descriptive handle IDs matching the data type:
 - Connection validation: `isValidConnection()` in `WorkflowCanvas.tsx`
 - Workflow validation: `validateWorkflow()` in `workflowStore.ts`
 
+## Reference influence (Generate Image)
+
+`NanoBananaNodeData.referenceWeights` holds one 0-100 weight per connected
+reference image, in connection order. `src/lib/providers/referenceWeights.ts`
+turns them into an "image 1: 70%, image 2: 30%" note appended to the prompt by
+`nanoBananaExecutor`; equal weights add nothing. The node shows sliders once
+two or more references are connected. The Style Lab preset
+(`src/lib/quickstart/templates.ts`, id `style-lab`) wires four style branches
+into one mix node.
+
 ## Adding New Kie.ai Models (SOP)
 
 Reference docs: https://docs.kie.ai/llms.txt lists all available model API pages.
@@ -198,6 +209,24 @@ If the model uses different endpoints than `/api/v1/jobs/createTask` and `/api/v
 - Add a model-ID-to-API-model mapping function
 - Add a custom polling function for the model's status endpoint
 - Add a branch in the Kie request-building logic (see `src/app/api/generate/providers/kie.ts`) for the custom request format
+
+## OpenRouter
+
+Provider id `openrouter`, shown as "OpenRouter". One key reaches OpenRouter's
+image models and the agent harness.
+
+- **Image models:** discovered live from `GET https://openrouter.ai/api/v1/models?output_modalities=image`
+  (server-side, `src/lib/providers/registry.ts`) and cached on disk like the
+  other fetched providers. Only models advertising the `/api/v1/images`
+  endpoint are offered. Settings are the Images API's own (`aspect_ratio`,
+  `resolution`, `quality`, `output_format`, `background`, `seed`, `n`);
+  references go in `input_references`. Generation is
+  `src/app/api/generate/providers/openrouter.ts`.
+- **Agent harness:** `src/lib/agent/server/openrouterHarness.ts`, using
+  `@openrouter/agent`'s `callModel` with the same tool runtime as Claude Code
+  and Codex. Status validates the key against `/api/v1/key` and offers a
+  short list of tool-capable models (`openrouterModels.ts`), led by
+  `deepseek/deepseek-v4.1-flash-1017`.
 
 ## Adding Comfy Router Models
 

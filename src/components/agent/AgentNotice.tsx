@@ -6,6 +6,7 @@ import { DialogTextButton } from "@/components/ui/Dialog";
 import { cn } from "@/components/agent/lib/utils";
 import { HARNESS_LABELS, type AgentStatusTone } from "@/lib/agent/client/readiness";
 import type { AgentDataParts, AgentErrorCode, AgentHarnessId } from "@/lib/agent/types";
+import { useSettingsDialogStore } from "@/store/settingsDialogStore";
 import { StatusDot } from "./AgentChrome";
 
 type Tone = "info" | "warning" | "danger";
@@ -82,7 +83,9 @@ export function AgentNotice({
 }) {
   const tone = NOTICE_TONES[notice.code] ?? "danger";
   const label = HARNESS_LABELS[notice.harness] ?? notice.harness;
-  const offersSignIn = onSignIn && (notice.code === "not_signed_in" || notice.code === "wrong_billing");
+  const offersSignIn = onSignIn && notice.harness !== "openrouter" && (notice.code === "not_signed_in" || notice.code === "wrong_billing");
+  // OpenRouter has no sign-in: its fix is the provider key in Settings.
+  const offersKey = notice.harness === "openrouter" && (notice.code === "not_signed_in" || notice.code === "not_installed");
 
   return (
     <AgentAlert
@@ -92,6 +95,10 @@ export function AgentNotice({
           <AgentTextButton onClick={() => onSignIn(notice.harness, notice.code)}>
             <LogInIcon aria-hidden="true" strokeWidth={1.75} />
             Sign in to {label}
+          </AgentTextButton>
+        ) : offersKey ? (
+          <AgentTextButton onClick={() => useSettingsDialogStore.getState().openSettings("providers")}>
+            Open provider settings
           </AgentTextButton>
         ) : undefined
       }

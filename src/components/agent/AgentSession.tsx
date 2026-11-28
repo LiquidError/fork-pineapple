@@ -32,6 +32,7 @@ import { confirmStopAgent, setAgentTurnStop } from "@/lib/agent/client/stopGuard
 import { resolveAgentEffort, resolveAgentModel } from "@/lib/agent/client/settings";
 import { useAgentHistory } from "@/lib/agent/client/useAgentHistory";
 import { useAgentSettings } from "@/lib/agent/client/useAgentSettings";
+import { agentProviderHeaders } from "@/lib/agent/client/request";
 import { useAgentStatus } from "@/lib/agent/client/useAgentStatus";
 import {
   AGENT_HARNESS_IDS,
@@ -246,7 +247,15 @@ export function AgentSessionProvider({ children }: { children: ReactNode }) {
   }, [active, markOpened]);
   const signIn = useAgentSignIn();
   const [pollHarness, setPollHarness] = useState<AgentHarnessId | null>(null);
-  const status = useAgentStatus({ active, pollHarness });
+  // OpenRouter's status needs its key. The same headers the chat sends carry
+  // it; they change only when the user edits a provider key.
+  const providerSettings = useWorkflowStore((state) => state.providerSettings);
+  const comfyCloudApiKey = useWorkflowStore((state) => state.comfyCloudApiKey);
+  const statusHeaders = useMemo(
+    () => agentProviderHeaders({ providerSettings, comfyCloudApiKey }),
+    [providerSettings, comfyCloudApiKey],
+  );
+  const status = useAgentStatus({ active, pollHarness, headers: statusHeaders });
 
   const readiness = useMemo(() => {
     const entries = AGENT_HARNESS_IDS.map((id) => [

@@ -41,7 +41,7 @@ const { GET: notesGET, DELETE: notesDELETE } = await import("../prompt-notes/rou
 const { filePromptNotesStore } = await import("@/lib/agent/prompting/notesStore");
 const { AGENT_CHAT_MAX_BODY_BYTES, AGENT_SIGN_IN_MAX_BODY_BYTES } = await import("../shared");
 
-const LABELS: Record<AgentHarnessId, string> = { claude: "Claude Code", codex: "Codex" };
+const LABELS: Record<AgentHarnessId, string> = { claude: "Claude Code", codex: "Codex", openrouter: "OpenRouter" };
 
 function status(id: AgentHarnessId, overrides: Partial<AgentHarnessStatus> = {}): AgentHarnessStatus {
   return {
@@ -52,7 +52,7 @@ function status(id: AgentHarnessId, overrides: Partial<AgentHarnessStatus> = {})
     billing: "subscription",
     models: [{ id: id === "claude" ? "sonnet" : "gpt-5.6-luna", label: "Default", isDefault: true }],
     signIn: { state: "idle" },
-    signInCommand: id === "claude" ? "claude auth login" : "codex login",
+    signInCommand: id === "claude" ? "claude auth login" : id === "codex" ? "codex login" : "",
     ...overrides,
   };
 }
@@ -404,7 +404,7 @@ describe("GET /api/agent/status", () => {
 
     expect(response.status).toBe(200);
     expect(response.headers.get("cache-control")).toBe("no-store");
-    expect(body.harnesses.map((entry) => entry.id)).toEqual(["claude", "codex"]);
+    expect(body.harnesses.map((entry) => entry.id)).toEqual(["claude", "codex", "openrouter"]);
   });
 
   it("reports one harness when asked", async () => {
@@ -454,7 +454,7 @@ describe("GET /api/agent/status", () => {
         headers: { host: "studio.lan:3000", "sec-fetch-site": "same-origin", "x-forwarded-for": "192.168.4.30" },
       });
       const plain = (await (await statusGET(lan)).json()) as AgentStatusResponse;
-      expect(plain.harnesses.map((entry) => entry.account)).toEqual([{ plan: "Max" }, { plan: "Pro" }]);
+      expect(plain.harnesses.map((entry) => entry.account)).toEqual([{ plan: "Max" }, { plan: "Pro" }, { plan: "Pro" }]);
     } finally {
       delete process.env.FORK_PINEAPPLE_AGENT_ALLOWED_HOSTS;
     }
@@ -482,7 +482,7 @@ describe("GET /api/agent/status", () => {
     const response = await statusGET(get("/api/agent/status?harness=gemini"));
 
     expect(response.status).toBe(400);
-    expect((await response.json()).error).toBe('Unknown agent harness "gemini". Use one of: claude, codex.');
+    expect((await response.json()).error).toBe('Unknown agent harness "gemini". Use one of: claude, codex, openrouter.');
   });
 
   it("refuses a cross-site request", async () => {
@@ -542,9 +542,9 @@ describe("POST /api/agent/sign-in", () => {
 
   it.each([
     ["not JSON", "harness=claude", "Invalid sign-in request: the body is not JSON."],
-    ["missing the harness", {}, "Invalid sign-in request: Unknown agent harness undefined. Use one of: claude, codex."],
-    ["for an unknown harness", { harness: "gemini" }, 'Invalid sign-in request: Unknown agent harness "gemini". Use one of: claude, codex.'],
-    ["that is an array", [{ harness: "claude" }], "Invalid sign-in request: Unknown agent harness undefined. Use one of: claude, codex."],
+    ["missing the harness", {}, "Invalid sign-in request: Unknown agent harness undefined. Use one of: claude, codex, openrouter."],
+    ["for an unknown harness", { harness: "gemini" }, 'Invalid sign-in request: Unknown agent harness "gemini". Use one of: claude, codex, openrouter.'],
+    ["that is an array", [{ harness: "claude" }], "Invalid sign-in request: Unknown agent harness undefined. Use one of: claude, codex, openrouter."],
     ["with a non-boolean force", { harness: "claude", force: "yes" }, "Invalid sign-in request: force must be true or false."],
     ["with force: 1", { harness: "codex", force: 1 }, "Invalid sign-in request: force must be true or false."],
   ])("rejects a body %s", async (_label, body, message) => {

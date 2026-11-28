@@ -20,6 +20,26 @@ export function HarnessIcon({ harness, className }: { harness: AgentHarnessId; c
       </svg>
     );
   }
+  if (harness === "openrouter") {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        className={cn("size-4 shrink-0", className)}
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <circle cx="5" cy="12" r="2" />
+        <circle cx="19" cy="6" r="2" />
+        <circle cx="19" cy="18" r="2" />
+        <path d="M7 12h3.5c2 0 3.5-1.5 3.5-4V6h3" />
+        <path d="M7 12h3.5c2 0 3.5 1.5 3.5 4v2h3" />
+      </svg>
+    );
+  }
   return (
     // eslint-disable-next-line @next/next/no-img-element -- a 96px brand mark, not content imagery
     <img src="/agent/codex-mark.png" alt="" aria-hidden="true" draggable={false} className={cn("size-4 shrink-0 select-none", className)} />
