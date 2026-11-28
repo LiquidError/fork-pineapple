@@ -136,7 +136,7 @@ function createUpdates({ updater, userData, currentVersion, releasesUrl, log, on
 
 /**
  * A stand-in for electron-updater so the notice can be seen in development
- * (NODE_BANANA_ELECTRON_PREVIEW_UPDATES=1, or =fail to break the download):
+ * (FORK_PINEAPPLE_ELECTRON_PREVIEW_UPDATES=1, or =fail to break the download):
  * every check finds the next minor version, a download takes a few seconds,
  * and installing calls `onInstall` instead of restarting anything.
  */

@@ -1,4 +1,4 @@
-/* Node Banana landing page.
+/* Fork Pineapple landing page.
    Everything here is an enhancement: the page reads and works without it.
    1. (The entry animation is gated by the inline script in the page head.)
    2. Read the visitor's platform and point the main download at it.
@@ -77,18 +77,18 @@
   var stars = starEls.length ? { set textContent(v) { Array.prototype.forEach.call(starEls, function (el) { el.textContent = v; }); } } : null;
   if (stars && window.fetch) {
     var cached = null;
-    try { cached = sessionStorage.getItem("nb-stars"); } catch (e) { /* storage may be blocked */ }
+    try { cached = sessionStorage.getItem("fork-pineapple-stars"); } catch (e) { /* storage may be blocked */ }
     if (cached) {
       stars.textContent = cached;
     } else {
-      fetch("https://api.github.com/repos/shrimbly/node-banana", { headers: { Accept: "application/vnd.github+json" } })
+      fetch("https://api.github.com/repos/LiquidError/fork-pineapple", { headers: { Accept: "application/vnd.github+json" } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data || typeof data.stargazers_count !== "number") return;
           var n = data.stargazers_count;
           var text = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
           stars.textContent = text;
-          try { sessionStorage.setItem("nb-stars", text); } catch (e) { /* ignore */ }
+          try { sessionStorage.setItem("fork-pineapple-stars", text); } catch (e) { /* ignore */ }
         })
         .catch(function () { /* keep the fallback */ });
     }

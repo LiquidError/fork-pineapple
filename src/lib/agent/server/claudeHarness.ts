@@ -72,14 +72,14 @@ import {
   isMissingSessionError,
 } from "./claudeEvents";
 import { ClaudeSignIn } from "./claudeSignIn";
-import { buildClaudeEnv, NODE_BANANA_VERSION } from "./env";
+import { buildClaudeEnv, FORK_PINEAPPLE_VERSION } from "./env";
 import { withConversationHistory } from "./history";
 import { executeTool } from "./toolExecution";
 
 const LABEL = "Claude Code";
 
 /** Agent chats live in their own Claude Code project, away from the user's repos and `claude --resume` lists. */
-export const CLAUDE_AGENT_CWD = path.join(os.homedir(), ".node-banana", "agent");
+export const CLAUDE_AGENT_CWD = path.join(os.homedir(), ".fork-pineapple", "agent");
 
 /** Upper bound on model round-trips in one turn. */
 const MAX_TURNS = 40;
@@ -160,12 +160,12 @@ export function createClaudeHarnessState(): ClaudeHarnessState {
 }
 
 const globalState = globalThis as typeof globalThis & {
-  __nodeBananaClaudeSignIn?: ClaudeSignIn;
-  __nodeBananaClaudeHarness?: ClaudeHarnessState;
+  __forkPineappleClaudeSignIn?: ClaudeSignIn;
+  __forkPineappleClaudeHarness?: ClaudeHarnessState;
 };
 
 function sharedState(): ClaudeHarnessState {
-  const state = (globalState.__nodeBananaClaudeHarness ??= createClaudeHarnessState());
+  const state = (globalState.__forkPineappleClaudeHarness ??= createClaudeHarnessState());
   // After a dev reload the object may come from an older version of this module.
   const defaults = createClaudeHarnessState();
   for (const key of Object.keys(defaults) as Array<keyof ClaudeHarnessState>) {
@@ -175,7 +175,7 @@ function sharedState(): ClaudeHarnessState {
 }
 
 function sharedSignIn(): ClaudeSignIn {
-  globalState.__nodeBananaClaudeSignIn ??= new ClaudeSignIn({
+  globalState.__forkPineappleClaudeSignIn ??= new ClaudeSignIn({
     spawn: (bin, args, options) =>
       spawn(bin, args, {
         env: options.env as NodeJS.ProcessEnv,
@@ -184,7 +184,7 @@ function sharedSignIn(): ClaudeSignIn {
         windowsHide: true,
       }),
   });
-  return globalState.__nodeBananaClaudeSignIn;
+  return globalState.__forkPineappleClaudeSignIn;
 }
 
 /* ── tools ─────────────────────────────────────────────────────── */
@@ -269,7 +269,7 @@ export function buildClaudeOptions(input: {
     mcpServers: {
       [CLAUDE_MCP_SERVER_NAME]: createSdkMcpServer({
         name: CLAUDE_MCP_SERVER_NAME,
-        version: NODE_BANANA_VERSION,
+        version: FORK_PINEAPPLE_VERSION,
         tools: buildClaudeTools(params.tools),
       }),
     },
@@ -394,14 +394,14 @@ const USAGE_UNCONFIRMED =
   "lets Claude Code bill extra usage. Try again in a moment.";
 
 const OAUTH_TOKEN_NO_USAGE =
-  "Claude Code can't report your plan's usage limits with the CLAUDE_CODE_OAUTH_TOKEN in Node Banana's " +
+  "Claude Code can't report your plan's usage limits with the CLAUDE_CODE_OAUTH_TOKEN in Fork Pineapple's " +
   "environment (a `claude setup-token` token), so the agent can't make sure a turn stays within your plan's " +
-  "included usage. Remove the variable, restart Node Banana and sign in with `claude auth login` to use the agent.";
+  "included usage. Remove the variable, restart Fork Pineapple and sign in with `claude auth login` to use the agent.";
 
 const OAUTH_TOKEN_REJECTED =
-  "Claude rejected the CLAUDE_CODE_OAUTH_TOKEN in Node Banana's environment (it may have expired or been " +
+  "Claude rejected the CLAUDE_CODE_OAUTH_TOKEN in Fork Pineapple's environment (it may have expired or been " +
   "revoked). Create a new one with `claude setup-token` in a terminal and update the variable, or remove it " +
-  "and restart Node Banana to use your saved Claude sign-in.";
+  "and restart Fork Pineapple to use your saved Claude sign-in.";
 
 function rejectedProblem(oauthTokenInEnv: boolean): string {
   return oauthTokenInEnv

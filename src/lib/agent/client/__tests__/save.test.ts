@@ -52,19 +52,19 @@ describe("saveLiveWorkflow", () => {
     expect(folderName).not.toHaveBeenCalled();
   });
 
-  it("gives a first save a project folder in the Node Banana folder, keeping the canvas's id", async () => {
-    libraryStatus.mockReturnValue({ available: true, root: "/Users/me/Documents/Node Banana" });
-    folderName.mockResolvedValue({ folder: "Fox 2", path: "/Users/me/Documents/Node Banana/Fox 2", taken: true });
+  it("gives a first save a project folder in the Fork Pineapple folder, keeping the canvas's id", async () => {
+    libraryStatus.mockReturnValue({ available: true, root: "/Users/me/Documents/Fork Pineapple" });
+    folderName.mockResolvedValue({ folder: "Fox 2", path: "/Users/me/Documents/Fork Pineapple/Fox 2", taken: true });
     useWorkflowStore.setState({ workflowId: "wf-canvas" });
 
-    await expect(saveLiveWorkflow("  Fox ")).resolves.toEqual({ ok: true, name: "Fox", path: "/Users/me/Documents/Node Banana/Fox 2" });
+    await expect(saveLiveWorkflow("  Fox ")).resolves.toEqual({ ok: true, name: "Fox", path: "/Users/me/Documents/Fork Pineapple/Fox 2" });
     expect(folderName).toHaveBeenCalledWith("Fox");
     const state = useWorkflowStore.getState();
     expect(state).toMatchObject({
       workflowId: "wf-canvas",
       workflowName: "Fox",
-      saveDirectoryPath: "/Users/me/Documents/Node Banana/Fox 2",
-      generationsPath: "/Users/me/Documents/Node Banana/Fox 2/generations",
+      saveDirectoryPath: "/Users/me/Documents/Fork Pineapple/Fox 2",
+      generationsPath: "/Users/me/Documents/Fork Pineapple/Fox 2/generations",
     });
     expect(saveToFile).toHaveBeenCalledWith({ reason: "manual" });
   });

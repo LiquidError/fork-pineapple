@@ -37,7 +37,7 @@ import { ComfyMark } from "@/components/icons/ComfyMark";
 // localStorage cache: the whole list, one entry per set of configured
 // providers, so the dialog opens on it while the server answers. Filters and
 // search are applied locally, so there is nothing else to key on.
-const MODELS_CACHE_KEY = "node-banana-models-cache";
+const MODELS_CACHE_KEY = "fork-pineapple-models-cache";
 // Bump when the built-in OpenAI catalogue changes so existing users see new models.
 const OPENAI_CATALOGUE_VERSION = 1;
 const GEMINI_CATALOGUE_VERSION = 1;
@@ -45,7 +45,7 @@ const MODELS_CACHE_TTL = 48 * 60 * 60 * 1000; // 48 hours
 // A few provider sets at most; the lists are big.
 const MODELS_CACHE_MAX_ENTRIES = 3;
 /** Provider notices the user closed, by provider: the error text they closed. A different error shows again. */
-const NOTICES_DISMISSED_KEY = "node-banana-models-notices-dismissed";
+const NOTICES_DISMISSED_KEY = "fork-pineapple-models-notices-dismissed";
 
 function readDismissedNotices(): Record<string, string> {
   try {
@@ -476,7 +476,7 @@ export function ModelSearchDialog({
       // Clear localStorage model cache
       localStorage.removeItem(MODELS_CACHE_KEY);
       // Clear localStorage schema cache (keep in sync with ModelParameters.tsx)
-      localStorage.removeItem("node-banana-schema-cache");
+      localStorage.removeItem("fork-pineapple-schema-cache");
       // Clear in-memory deduplicatedFetch cache
       clearFetchCache();
       setDeep(null);

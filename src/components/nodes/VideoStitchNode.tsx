@@ -469,12 +469,12 @@ export function VideoStitchNode({ id, data, selected }: NodeProps<VideoStitchNod
           <TriangleAlert size={32} strokeWidth={1.5} className="text-neutral-500" />
           <span className="text-xs text-neutral-400">Your browser doesn&apos;t support video encoding.</span>
           <a
-            href="https://discord.com/invite/89Nr6EKkTf"
+            href="https://github.com/LiquidError/fork-pineapple/issues"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[10px] text-blue-400 hover:text-blue-300 underline"
           >
-            Doesn&apos;t seem right? Message Willie on Discord.
+            Doesn&apos;t seem right? Report an issue on GitHub.
           </a>
         </div>
       ) : encoderChecking ? (

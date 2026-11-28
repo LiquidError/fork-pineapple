@@ -358,7 +358,7 @@ export async function addFontFile(file: File): Promise<FontFileInfo> {
       cache: "no-store",
     });
   } catch {
-    throw new FontFileError("Couldn't reach Node Banana's server.", 0);
+    throw new FontFileError("Couldn't reach Fork Pineapple's server.", 0);
   }
   const body = (await response.json().catch(() => ({}))) as { font?: FontFileInfo; error?: unknown; code?: unknown };
   if (!response.ok || !body.font) {

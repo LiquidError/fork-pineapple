@@ -76,7 +76,7 @@ function view(id: string, overrides: Partial<AssetView> = {}): AssetView {
     tags: [],
     favorite: false,
     durationSec: 6,
-    workflow: { id: "wf_1", name: "Flow", projectPath: "/Users/me/Node Banana/Spring" },
+    workflow: { id: "wf_1", name: "Flow", projectPath: "/Users/me/Fork Pineapple/Spring" },
     displayPath: "/x.mp4",
     ...overrides,
   };

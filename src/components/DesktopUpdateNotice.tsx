@@ -21,7 +21,7 @@ const QUIET = "h-7 shrink-0 whitespace-nowrap rounded-md px-2.5 text-xs font-med
 export function DesktopUpdateNotice() {
   const [state, setState] = useState<DesktopUpdateState | null>(null);
   useEffect(() => {
-    const updates = window.nodeBananaDesktop?.updates;
+    const updates = window.forkPineappleDesktop?.updates;
     if (!updates) return;
     let active = true;
     const unsubscribe = updates.onChange(next => { if (active) setState(next); });
@@ -31,13 +31,13 @@ export function DesktopUpdateNotice() {
   // A manual check that found nothing is worth a moment, not a fixture.
   useEffect(() => {
     if (state?.status !== "current") return;
-    const timer = setTimeout(() => void window.nodeBananaDesktop?.updates.dismiss(), UP_TO_DATE_MS);
+    const timer = setTimeout(() => void window.forkPineappleDesktop?.updates.dismiss(), UP_TO_DATE_MS);
     return () => clearTimeout(timer);
   }, [state]);
   if (!state || !state.supported) return null;
   if (state.status === "idle" || (state.status === "checking" && !state.manual) || (state.status === "current" && !state.manual)) return null;
 
-  const updates = window.nodeBananaDesktop!.updates;
+  const updates = window.forkPineappleDesktop!.updates;
   const openRelease = () => { if (state.url) window.open(state.url, "_blank", "noopener"); };
   let icon: ReactNode = <ArrowDownToLine size={16} strokeWidth={1.75} className="text-neutral-300" />;
   let text: string;
@@ -57,7 +57,7 @@ export function DesktopUpdateNotice() {
       dismiss = false;
       break;
     case "available":
-      text = `Node Banana ${state.version} is available`;
+      text = `Fork Pineapple ${state.version} is available`;
       actions = <>
         <button type="button" className={STRONG} onClick={() => void updates.download()}>Update</button>
         <button type="button" className={QUIET} onClick={() => void updates.skip()}>Skip</button>

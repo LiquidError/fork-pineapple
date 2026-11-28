@@ -209,7 +209,7 @@ describe("SplitGridTemplateModal", () => {
 
   describe("Adding Nodes", () => {
     it("adds video generation with model settings and indexed image/prompt connections", async () => {
-      localStorage.setItem("node-banana-schema-cache", JSON.stringify({ "fal:test-video": {
+      localStorage.setItem("fork-pineapple-schema-cache", JSON.stringify({ "fal:test-video": {
         timestamp: Date.now(),
         parameters: [{ name: "duration", type: "string", enum: ["5", "10"], default: "5" }],
         inputs: [
@@ -244,7 +244,7 @@ describe("SplitGridTemplateModal", () => {
         expect.objectContaining({ target: videoId, targetHandle: "image-1" }),
         expect.objectContaining({ target: videoId, targetHandle: "text-0" }),
       ]));
-      localStorage.removeItem("node-banana-schema-cache");
+      localStorage.removeItem("fork-pineapple-schema-cache");
     });
 
     it.each(["double-click", "right-click"])("adds an unconnected node at the %s location", (gesture) => {

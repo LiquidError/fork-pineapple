@@ -25,7 +25,7 @@ let root: string;
 
 beforeEach(() => {
   base = tempDir("nb-known-");
-  root = path.join(base, "Node Banana");
+  root = path.join(base, "Fork Pineapple");
   fs.mkdirSync(root);
 });
 
@@ -59,7 +59,7 @@ function project(dir: string, options: { name?: string | null; media?: number; m
 function input(overrides: Partial<Parameters<typeof listKnownProjects>[0]> = {}) {
   return {
     root,
-    exclude: [path.join(root, "Generations"), path.join(root, ".nodebanana")],
+    exclude: [path.join(root, "Generations"), path.join(root, ".fork-pineapple")],
     registryDirs: [],
     workflowDirs: [],
     ...overrides,
@@ -67,7 +67,7 @@ function input(overrides: Partial<Parameters<typeof listKnownProjects>[0]> = {})
 }
 
 describe("listKnownProjects", () => {
-  it("lists the Node Banana folder's projects: a workflow file or a generations folder, media or not", async () => {
+  it("lists the Fork Pineapple folder's projects: a workflow file or a generations folder, media or not", async () => {
     project(path.join(root, "Cats"), { name: "Cat shots", mtime: 3_000 });
     project(path.join(root, "Only generations"), { media: 0 });
     project(path.join(root, "Group", "Nested"), { name: null, media: 2, mtime: 2_000 });
@@ -111,7 +111,7 @@ describe("listKnownProjects", () => {
     expect(projects.map((found) => found.dir).sort()).toEqual([elsewhere, fromRow, inRoot].sort());
   });
 
-  it("still lists projects elsewhere when the Node Banana folder can't be read", async () => {
+  it("still lists projects elsewhere when the Fork Pineapple folder can't be read", async () => {
     const elsewhere = project(path.join(base, "Elsewhere"), { name: "E" });
     const projects = await listKnownProjects(input({ root: path.join(base, "missing"), registryDirs: [elsewhere] }));
     expect(projects.map((found) => found.dir)).toEqual([elsewhere]);
@@ -125,7 +125,9 @@ describe("isWorkflowFile", () => {
     const noEdges = path.join(base, "no-edges.json");
     fs.writeFileSync(noEdges, JSON.stringify({ version: 1, nodes: [] }));
     const huge = path.join(base, "huge.json");
-    fs.writeFileSync(huge, `{"version":1,"nodes":[${'{"id":"n"},'.repeat(200_000)}{}],"edges":[]}`);
+    // One long node string, not 200k small objects: still larger than the
+    // head and tail read windows, but much quicker to create and scan.
+    fs.writeFileSync(huge, `{"version":1,"nodes":["${"x".repeat(1_000_000)}"],"edges":[]}`);
     const other = path.join(base, "package.json");
     fs.writeFileSync(other, JSON.stringify({ name: "x", version: "1" }));
     expect(await isWorkflowFile(good)).toBe(true);
@@ -262,7 +264,7 @@ describe("looksLikeProjectsFolder", () => {
     fs.writeFileSync(path.join(project, "spring.json"), workflow("Spring"));
     fs.mkdirSync(path.join(root, "Generations"));
     fs.mkdirSync(path.join(root, "Edits"));
-    fs.writeFileSync(path.join(root, "Edits", "Trip.nbedit"), "{}");
+    fs.writeFileSync(path.join(root, "Edits", "Trip.fpedit"), "{}");
     expect(await looksLikeProjectsFolder(root, [project])).toBe(true);
     fs.mkdirSync(path.join(root, "Holiday photos"));
     expect(await looksLikeProjectsFolder(root, [project])).toBe(false);

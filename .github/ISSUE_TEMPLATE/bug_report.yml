@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in Node Banana does not work as it should
+description: Something in Fork Pineapple does not work as it should
 labels: [bug]
 body:
   - type: markdown
@@ -9,9 +9,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: Node Banana version
-      description: On Mac, Node Banana › About Node Banana; on Windows, Settings › Apps or the installer's file name. Say "from source" with the commit if you run `npm run dev`.
-      placeholder: 2.0.0
+      label: Fork Pineapple version
+      description: On Mac, Fork Pineapple › About Fork Pineapple; on Windows, Settings › Apps or the installer's file name. Say "from source" with the commit if you run `npm run dev`.
+      placeholder: 2.3.0
     validations:
       required: true
   - type: dropdown
@@ -47,7 +47,7 @@ body:
     attributes:
       label: Diagnostics
       description: |
-        The relevant lines from the log, or the whole log file if it is short. Desktop logs are under Help → Open logs (Mac: `~/Library/Logs/Node Banana/`, Windows: `%APPDATA%\Node Banana\logs\`). Remove anything you would not post publicly: provider keys never appear in logs, but prompts and file paths do.
+        The relevant lines from the log, or the whole log file if it is short. Desktop logs are under Help → Open logs (Mac: `~/Library/Logs/Fork Pineapple/`, Windows: `%APPDATA%\Fork Pineapple\logs\`). Remove anything you would not post publicly: provider keys never appear in logs, but prompts and file paths do.
         Do not attach the `credentials` file from the app's data folder, your workflow media, or a recovery folder: they are not needed and may hold your keys, images and prompts.
       render: text
   - type: checkboxes

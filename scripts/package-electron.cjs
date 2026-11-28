@@ -30,7 +30,7 @@ const run = (command, args, cwd, env) => new Promise((resolve, reject) => {
 // none of these exclusions apply on Windows.
 const filter = source => !/(^|\/)(\.env[^/]*|\.DS_Store|__tests__|__fixtures__|__mocks__|fixtures|tests?|coverage)(\/|$)|\.(test|spec)\.[^/]+$/.test(source.split(path.sep).join('/'));
 /** The release the packaged app checks for updates against; also where --publish uploads. */
-const GITHUB_RELEASES = { provider: 'github', owner: 'shrimbly', repo: 'node-banana', releaseType: 'draft' };
+const GITHUB_RELEASES = { provider: 'github', owner: 'LiquidError', repo: 'fork-pineapple', releaseType: 'draft' };
 const notarizationConfigured = () =>
   (process.env.APPLE_API_KEY && process.env.APPLE_API_KEY_ID && process.env.APPLE_API_ISSUER) ||
   (process.env.APPLE_ID && process.env.APPLE_APP_SPECIFIC_PASSWORD && process.env.APPLE_TEAM_ID) ||
@@ -49,7 +49,7 @@ async function main() {
   // symlink to /private/var/…; Next's file tracer then sees the externalised
   // packages (the agent SDK) resolve outside the build root and emits hashed
   // aliases for them that the packaged runtime cannot find.
-  const work = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'node-banana-release-'));
+  const work = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'fork-pineapple-release-'));
   // The same OS allowlist the packaged backend gets, so a developer key can
   // never reach npm, the Next build or electron-builder by any name. Windows
   // tools additionally resolve program and profile directories.
@@ -65,8 +65,8 @@ async function main() {
     // artwork with ImageMagick; electron-builder embeds it in the exe/installer.
     let icon;
     if (isMac) {
-      const iconset = path.join(work, 'NodeBanana.iconset');
-      icon = path.join(work, 'NodeBanana.icns');
+      const iconset = path.join(work, 'ForkPineapple.iconset');
+      icon = path.join(work, 'ForkPineapple.icns');
       await fs.mkdir(iconset);
       for (const size of [16, 32, 128, 256, 512]) {
         for (const scale of [1, 2]) {
@@ -105,11 +105,11 @@ async function main() {
     await fs.writeFile(path.join(runtime, 'runtime.json'), JSON.stringify({ version: 1, buildId: `${pkg.version}-${randomUUID()}`, arch: process.arch }));
     await fs.mkdir(app);
     await fs.cp(path.join(root, 'electron'), path.join(app, 'electron'), { recursive: true, verbatimSymlinks: true, filter });
-    await fs.writeFile(path.join(app, 'package.json'), JSON.stringify({ name: pkg.name, version: pkg.version, main: 'electron/main.cjs', description: 'Node Banana desktop workflow editor', author: 'Node Banana' }));
+    await fs.writeFile(path.join(app, 'package.json'), JSON.stringify({ name: pkg.name, version: pkg.version, main: 'electron/main.cjs', description: 'Fork Pineapple desktop workflow editor', author: 'Fork Pineapple' }));
     // Every nested binary (helpers, the agent CLIs, native modules) inherits these.
     const entitlements = path.join(app, 'electron/entitlements.mac.plist');
     await build({ projectDir: app, publish: publish ? 'always' : 'never', config: {
-      appId: 'com.nodebanana.desktop', productName: 'Node Banana', electronVersion: require('electron/package.json').version,
+      appId: 'app.forkpineapple.desktop', productName: 'Fork Pineapple', electronVersion: require('electron/package.json').version,
       directories: { output }, files: ['package.json', 'electron/**/*.cjs'],
       // Written into the app as app-update.yml, which the updater reads whether
       // or not this build is published.
@@ -124,10 +124,10 @@ async function main() {
         // The bundled runtime lives inside the .app on macOS and directly under
         // resources/ on Windows and Linux.
         const bundled = context.electronPlatformName === 'darwin'
-          ? path.join(context.appOutDir, 'Node Banana.app/Contents/Resources/runtime')
+          ? path.join(context.appOutDir, 'Fork Pineapple.app/Contents/Resources/runtime')
           : path.join(context.appOutDir, 'resources', 'runtime');
         // The main process loads the updater from here (see electron/main.cjs).
-        for (const file of ['.next/BUILD_ID', 'node_modules/next/package.json', 'node_modules/sharp/package.json', 'node_modules/electron-updater/package.json', 'public/banana_icon.png', 'server.cjs', 'lib/diagnostics.cjs', 'lib/bridge.cjs']) await fs.access(path.join(bundled, file));
+        for (const file of ['.next/BUILD_ID', 'node_modules/next/package.json', 'node_modules/sharp/package.json', 'node_modules/electron-updater/package.json', 'public/fork-pineapple-icon.png', 'server.cjs', 'lib/diagnostics.cjs', 'lib/bridge.cjs']) await fs.access(path.join(bundled, file));
         // electron-builder writes the updater's manifest only when it also
         // builds an installer; a --dir build gets the same one here, so the
         // app always knows which releases to check.
@@ -151,13 +151,13 @@ async function main() {
       nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true },
       // No spaces: GitHub renames uploaded assets and the updater would then
       // ask for a file that is not there.
-      artifactName: 'Node-Banana-${version}-${arch}.${ext}',
+      artifactName: 'Fork-Pineapple-${version}-${arch}.${ext}',
     } });
     // A signed build is checked here, not only by the workflow: electron-builder
     // has carried on past a failed certificate import and left an app whose
     // signature does not match its contents, with an exit code of 0.
     if (sign) {
-      const built = path.join(output, 'mac-arm64', 'Node Banana.app');
+      const built = path.join(output, 'mac-arm64', 'Fork Pineapple.app');
       const check = spawnSync('codesign', ['--verify', '--deep', '--strict', '--verbose=2', built], { encoding: 'utf8' });
       if (check.status !== 0) throw new Error(`The signed app does not verify: ${(check.stderr || check.stdout || '').trim()}`);
       console.log(`Signature verified: ${built}`);

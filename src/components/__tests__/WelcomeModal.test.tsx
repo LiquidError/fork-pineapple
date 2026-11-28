@@ -75,7 +75,7 @@ describe("WelcomeModal", () => {
 
   beforeEach(() => {
     vi.clearAllMocks();
-    mockFetchProjects.mockResolvedValue({ root: "/Users/ada/Documents/Node Banana", projects: [{ dir: "/x" }], elsewhere: null, offerDismissed: false });
+    mockFetchProjects.mockResolvedValue({ root: "/Users/ada/Documents/Fork Pineapple", projects: [{ dir: "/x" }], elsewhere: null, offerDismissed: false });
     // Setup default fetch mock for community workflows
     mockFetch.mockImplementation((url: string) => {
       if (url === "/api/community-workflows") {
@@ -106,7 +106,7 @@ describe("WelcomeModal", () => {
         />
       );
 
-      expect(screen.getByText("Node Banana")).toBeInTheDocument();
+      expect(screen.getByText("Fork Pineapple")).toBeInTheDocument();
       expect(screen.getByText("New project")).toBeInTheDocument();
       expect(screen.getByText("Templates")).toBeInTheDocument();
       expect(screen.getByText("Start with Agent")).toBeInTheDocument();
@@ -204,7 +204,7 @@ describe("WelcomeModal", () => {
         fireEvent.click(screen.getByText("Back"));
       });
 
-      expect(screen.getByText("Node Banana")).toBeInTheDocument();
+      expect(screen.getByText("Fork Pineapple")).toBeInTheDocument();
       expect(screen.getByText("New project")).toBeInTheDocument();
     });
 
@@ -240,7 +240,7 @@ describe("WelcomeModal", () => {
       expect(screen.getByTestId("workflow-browser-view")).toBeInTheDocument();
 
       fireEvent.click(screen.getByText("Back"));
-      expect(screen.getByText("Node Banana")).toBeInTheDocument();
+      expect(screen.getByText("Fork Pineapple")).toBeInTheDocument();
     });
 
     it("should call onWorkflowGenerated when a workflow is loaded from browser", () => {

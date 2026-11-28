@@ -26,7 +26,7 @@ function recorder(behaviour: (command: string, args: string[]) => void = () => {
 }
 
 describe("revealFile", () => {
-  const file = "C:\\Users\\ada\\Pictures\\Node Banana\\Generations\\a b.png";
+  const file = "C:\\Users\\ada\\Pictures\\Fork Pineapple\\Generations\\a b.png";
 
   it("selects the file in Explorer with one verbatim argument", async () => {
     const { calls, exec } = recorder();
@@ -76,7 +76,7 @@ describe("trashFile", () => {
     expect(await trashFile(file, { platform: "win32", exec, bridge: null })).toBe("os");
     expect(calls[0].command).toBe("powershell.exe");
     expect(calls[0].args.join(" ")).not.toContain(file);
-    expect((calls[0].options.env as Record<string, string>).NB_TRASH_PATHS).toBe(file);
+    expect((calls[0].options.env as Record<string, string>).FORK_PINEAPPLE_TRASH_PATHS).toBe(file);
   });
 
   describe("many files", () => {
@@ -94,7 +94,7 @@ describe("trashFile", () => {
       const { calls, exec } = recorder(removeAll(list));
       const results = await trashFiles(list, { platform: "win32", exec, bridge: null });
       expect(calls).toHaveLength(1);
-      expect((calls[0].options.env as Record<string, string>).NB_TRASH_PATHS.split("\n")).toEqual(list);
+      expect((calls[0].options.env as Record<string, string>).FORK_PINEAPPLE_TRASH_PATHS.split("\n")).toEqual(list);
       expect([...results.values()]).toEqual(["os", "os", "os"]);
     });
 
@@ -152,7 +152,7 @@ describe("trashFile", () => {
 
     it("keeps recycling after a batch that timed out part-way, and gives up only on a route that moved nothing", async () => {
       const killed = () => Object.assign(new Error("Command failed: powershell.exe"), { killed: true, signal: "SIGTERM", code: null });
-      const paths = (options: Record<string, unknown>) => (options.env as Record<string, string>).NB_TRASH_PATHS.split("\n");
+      const paths = (options: Record<string, unknown>) => (options.env as Record<string, string>).FORK_PINEAPPLE_TRASH_PATHS.split("\n");
 
       // A slow Recycle Bin: each run gets through 150 files before the exec timeout stops it.
       const slow = files(450);
@@ -265,7 +265,7 @@ describe("trashFile", () => {
   });
 
   it("keeps a file no route moved when unlinkFallback is false", async () => {
-    const file = path.join(dir, "x.nbedit");
+    const file = path.join(dir, "x.fpedit");
     fs.writeFileSync(file, "x");
     const { exec } = recorder(); // "succeeds" but moves nothing
     const results = await trashFiles([file], { platform: "linux", exec, bridge: null, unlinkFallback: false });

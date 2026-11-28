@@ -1,20 +1,30 @@
 import { NextResponse } from "next/server";
 
-const COMMUNITY_WORKFLOWS_API_URL =
-  "https://nodebananapro.com/api/public/community-workflows";
+/**
+ * Optional community-workflow catalog. See ../route.ts: without
+ * COMMUNITY_WORKFLOWS_API_URL this fork does not contact any third party.
+ */
+const COMMUNITY_WORKFLOWS_API_URL = process.env.COMMUNITY_WORKFLOWS_API_URL?.trim();
 
 interface RouteParams {
   params: Promise<{ id: string }>;
 }
 
 /**
- * GET: Get a presigned download URL for a community workflow
+ * GET: Get a presigned download URL for a community workflow.
  *
  * Returns { success: true, downloadUrl: "..." } so the client can
  * download the workflow directly from R2 (avoids proxying 80-275MB files
  * through a serverless function).
  */
 export async function GET(request: Request, { params }: RouteParams) {
+  if (!COMMUNITY_WORKFLOWS_API_URL) {
+    return NextResponse.json(
+      { success: false, error: "Community workflows are not configured." },
+      { status: 404 }
+    );
+  }
+
   try {
     const { id } = await params;
 

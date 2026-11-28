@@ -66,7 +66,7 @@ function save() {
 
 describe("saving a workflow over an existing file", () => {
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), "node-banana-workflow-save-"));
+    directory = await mkdtemp(join(tmpdir(), "fork-pineapple-workflow-save-"));
     destination = join(directory, "workflow.json");
     await writeFile(destination, previous);
   });

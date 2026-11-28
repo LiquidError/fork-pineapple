@@ -7,7 +7,7 @@ const path = require('node:path');
 const { createUpdates, createUnsupportedUpdates, readReleasesUrl, FIRST_CHECK_DELAY_MS, CHECK_INTERVAL_MS, RETRY_INTERVAL_MS } = require('../lib/updates.cjs');
 
 const tick = () => new Promise(resolve => setImmediate(resolve));
-const RELEASES = 'https://github.com/shrimbly/node-banana/releases';
+const RELEASES = 'https://github.com/LiquidError/fork-pineapple/releases';
 
 function harness({ autoCheck = false, userData = fs.mkdtempSync(path.join(os.tmpdir(), 'banana-updates-')) } = {}) {
   const updater = Object.assign(new EventEmitter(), {
@@ -155,7 +155,7 @@ test('without a packaged updater the bridge answers unsupported', () => {
 test('the releases page comes from the update manifest', () => {
   const resources = fs.mkdtempSync(path.join(os.tmpdir(), 'banana-resources-'));
   assert.equal(readReleasesUrl(resources), undefined);
-  fs.writeFileSync(path.join(resources, 'app-update.yml'), 'owner: shrimbly\nrepo: node-banana\nprovider: github\nreleaseType: draft\nupdaterCacheDirName: node-banana-updater\n');
+  fs.writeFileSync(path.join(resources, 'app-update.yml'), 'owner: LiquidError\nrepo: fork-pineapple\nprovider: github\nreleaseType: draft\nupdaterCacheDirName: fork-pineapple-updater\n');
   assert.equal(readReleasesUrl(resources), RELEASES);
 });
 

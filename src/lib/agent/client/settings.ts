@@ -1,6 +1,6 @@
 /**
  * Agent panel preferences: which harness to talk to and the model picked for
- * each one. Stored in localStorage next to the other Node Banana settings.
+ * each one. Stored in localStorage next to the other Fork Pineapple settings.
  *
  * Nothing secret lives here — the harnesses sign in through the vendors' own
  * CLIs and the app never sees a token.
@@ -8,7 +8,7 @@
 
 import { AGENT_HARNESS_IDS, type AgentHarnessId, type AgentModelOption } from "../types";
 
-export const AGENT_SETTINGS_KEY = "node-banana-agent-settings";
+export const AGENT_SETTINGS_KEY = "fork-pineapple-agent-settings";
 
 export interface AgentClientSettings {
   harness: AgentHarnessId;

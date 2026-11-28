@@ -56,7 +56,7 @@ export async function encodeRecovery(snapshot: RecoverySnapshot): Promise<unknow
           const response = await fetch(value);
           if (!response.ok) throw new Error('Recovery could not read media. Save your workflow before closing.');
           const blob = await response.blob();
-          const result = await window.nodeBananaDesktop!.recovery.putAsset({ bytes: new Uint8Array(await blob.arrayBuffer()), mime: blob.type || 'application/octet-stream' });
+          const result = await window.forkPineappleDesktop!.recovery.putAsset({ bytes: new Uint8Array(await blob.arrayBuffer()), mime: blob.type || 'application/octet-stream' });
           if (!result.ok) throw new Error(result.error);
           return result.value;
         })();
@@ -97,7 +97,7 @@ export async function hydrateRecovery(raw: unknown): Promise<RecoverySnapshot> {
           const parts: ArrayBuffer[] = [];
           let offset = 0;
           while (true) {
-            const result = await window.nodeBananaDesktop!.recovery.readAsset({ asset, offset });
+            const result = await window.forkPineappleDesktop!.recovery.readAsset({ asset, offset });
             if (!result.ok) throw new Error(result.error);
             const { bytes, size } = result.value;
             if (size > 256 * 1024 * 1024 || offset + bytes.length > size || (!bytes.length && offset < size)) throw new Error('Invalid recovery media');

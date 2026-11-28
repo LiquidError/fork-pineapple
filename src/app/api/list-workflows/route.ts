@@ -101,7 +101,7 @@ async function probeWorkflow(
   return null;
 }
 
-// Answers only Node Banana's own page (see guard.ts).
+// Answers only Fork Pineapple's own page (see guard.ts).
 export async function GET(request: NextRequest) {
   const refused = guardAssetRequest(request);
   if (refused) return refused;

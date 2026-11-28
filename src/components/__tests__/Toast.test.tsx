@@ -229,7 +229,7 @@ describe("Toast", () => {
       const onShow = vi.fn();
       const onChange = vi.fn();
       act(() => {
-        useToast.getState().show("Saved to Pictures › Node Banana", "info", false, null, [
+        useToast.getState().show("Saved to Pictures › Fork Pineapple", "info", false, null, [
           { label: "Show", onClick: onShow },
           { label: "Change…", onClick: onChange },
         ]);
@@ -240,7 +240,7 @@ describe("Toast", () => {
       fireEvent.click(screen.getByRole("button", { name: "Change…" }));
       expect(onChange).toHaveBeenCalledTimes(1);
       expect(onShow).not.toHaveBeenCalled();
-      expect(screen.queryByText("Saved to Pictures › Node Banana")).not.toBeInTheDocument();
+      expect(screen.queryByText("Saved to Pictures › Fork Pineapple")).not.toBeInTheDocument();
     });
 
     it("stays up longer when it has actions", () => {

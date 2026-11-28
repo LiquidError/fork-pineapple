@@ -26,7 +26,7 @@ vi.mock("@/components/Toast", () => ({ useToast: { getState: () => ({ show: api.
 const ID = "ed0000000000a1";
 const editor = () => useStitchEditorStore.getState();
 const document: EditDocument = {
-  kind: "node-banana-edit",
+  kind: "fork-pineapple-edit",
   version: 1,
   id: ID,
   name: "Trip",

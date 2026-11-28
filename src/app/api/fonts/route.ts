@@ -1,5 +1,5 @@
 /**
- * Font files for text layers: `<Node Banana folder>/Fonts/`.
+ * Font files for text layers: `<Fork Pineapple folder>/Fonts/`.
  *
  * GET                           → FontList (503 "unavailable" with no library)
  * POST ?name=<file name>, bytes → 201 { font }; 200 { font } when a file of that name already holds these bytes

@@ -19,8 +19,8 @@ describe("low detail", () => {
   });
 
   it("starts from what was saved", async () => {
-    localStorage.setItem("node-banana-low-detail", "off");
-    localStorage.setItem("node-banana-low-detail-zoom", "0.4");
+    localStorage.setItem("fork-pineapple-low-detail", "off");
+    localStorage.setItem("fork-pineapple-low-detail-zoom", "0.4");
     const { getLowDetailSettings } = await load();
     expect(getLowDetailSettings()).toEqual({ enabled: false, zoom: 0.4 });
   });
@@ -29,8 +29,8 @@ describe("low detail", () => {
     const { getLowDetailSettings, setLowDetailEnabled, setLowDetailZoom } = await load();
     setLowDetailEnabled(false);
     setLowDetailZoom(0.35);
-    expect(localStorage.getItem("node-banana-low-detail")).toBe("off");
-    expect(localStorage.getItem("node-banana-low-detail-zoom")).toBe("0.35");
+    expect(localStorage.getItem("fork-pineapple-low-detail")).toBe("off");
+    expect(localStorage.getItem("fork-pineapple-low-detail-zoom")).toBe("0.35");
     expect(getLowDetailSettings()).toEqual({ enabled: false, zoom: 0.35 });
     setLowDetailZoom(5);
     expect(getLowDetailSettings().zoom).toBe(0.25);

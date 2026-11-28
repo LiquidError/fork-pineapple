@@ -36,7 +36,7 @@ beforeEach(async () => {
   base = tempDir("nb-edits-");
   root = path.join(base, "Library");
   edits = path.join(root, "Edits");
-  process.env.NODE_BANANA_ASSET_LIBRARY = root;
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = root;
   bridge = installBridge(path.join(base, "OS Trash"));
   now = 1_000_000;
   __resetEditsForTests();
@@ -47,7 +47,7 @@ afterEach(async () => {
   vi.restoreAllMocks();
   await __resetAssetLibraryForTests();
   bridge.remove();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   delete process.env.VERCEL;
   fs.rmSync(base, { recursive: true, force: true });
 });
@@ -85,11 +85,11 @@ describe("creating (T-SRV-1, T-SRV-7, T-SRV-14)", () => {
     expect([first.name, second.name]).toEqual(["Untitled edit", "Untitled edit 2"]);
     expect(first.id).toMatch(/^ed[0-9a-z]{12,32}$/);
     expect(second.id).not.toBe(first.id);
-    expect(files()).toEqual(["Untitled edit 2.nbedit", "Untitled edit.nbedit"]);
-    expect(stored("Untitled edit.nbedit")).toEqual(first);
-    const text = fs.readFileSync(path.join(edits, "Untitled edit.nbedit"), "utf8");
+    expect(files()).toEqual(["Untitled edit 2.fpedit", "Untitled edit.fpedit"]);
+    expect(stored("Untitled edit.fpedit")).toEqual(first);
+    const text = fs.readFileSync(path.join(edits, "Untitled edit.fpedit"), "utf8");
     expect(text.endsWith("}\n")).toBe(true);
-    expect(text).toContain('\n  "kind": "node-banana-edit"');
+    expect(text).toContain('\n  "kind": "fork-pineapple-edit"');
   });
 
   it("gives two edits created at the same moment their own names and files", async () => {
@@ -101,7 +101,7 @@ describe("creating (T-SRV-1, T-SRV-7, T-SRV-14)", () => {
   it("takes a name, numbered when its file is taken in any case", async () => {
     await createEdit({ name: " Holiday  cut " }, deps);
     expect((await createEdit({ name: "holiday cut" }, deps)).name).toBe("holiday cut 2");
-    expect(files()).toEqual(["Holiday cut.nbedit", "holiday cut 2.nbedit"]);
+    expect(files()).toEqual(["Holiday cut.fpedit", "holiday cut 2.fpedit"]);
   });
 
   it("duplicates: a new id, '<name> copy', the sequence and snapshot copied, the renders not", async () => {
@@ -154,7 +154,7 @@ describe("listing (T-SRV-2, T-SRV-10)", () => {
       durationSec: 0.6,
       posterAssetId: assetId,
       renderCount: 0,
-      fileName: "Older.nbedit",
+      fileName: "Older.fpedit",
       poster: { sha256: sha256(TINY_MP4), hasPoster: false },
     });
     expect(list.edits[0].poster).toBeNull();
@@ -172,22 +172,22 @@ describe("listing (T-SRV-2, T-SRV-10)", () => {
 
   it("lists unreadable and newer files as problems and never writes them", async () => {
     const edit = await createEdit({ name: "Fine" }, deps);
-    fs.writeFileSync(path.join(edits, "Broken.nbedit"), "{ not json");
-    fs.writeFileSync(path.join(edits, "Future.nbedit"), JSON.stringify({ ...edit, id: "ed0000000000000077", name: "From the future", version: 2 }));
+    fs.writeFileSync(path.join(edits, "Broken.fpedit"), "{ not json");
+    fs.writeFileSync(path.join(edits, "Future.fpedit"), JSON.stringify({ ...edit, id: "ed0000000000000077", name: "From the future", version: 2 }));
     fs.writeFileSync(path.join(edits, "notes.txt"), "not an edit");
-    const before = ["Broken.nbedit", "Future.nbedit"].map(stamp);
+    const before = ["Broken.fpedit", "Future.fpedit"].map(stamp);
     const list = await listEdits();
     expect(list.edits.map((e) => e.name)).toEqual(["Fine"]);
     expect(list.problems).toEqual([
-      { fileName: "Broken.nbedit", problem: "unreadable", name: null },
-      { fileName: "Future.nbedit", problem: "newer", name: "From the future" },
+      { fileName: "Broken.fpedit", problem: "unreadable", name: null },
+      { fileName: "Future.fpedit", problem: "newer", name: "From the future" },
     ]);
     await createEdit({}, deps);
     await saveEdit(edit.id, saveOf(edit), deps);
-    expect(["Broken.nbedit", "Future.nbedit"].map(stamp)).toEqual(before);
+    expect(["Broken.fpedit", "Future.fpedit"].map(stamp)).toEqual(before);
     await expect(readEdit("ed0000000000000077")).rejects.toMatchObject({ status: 422, code: "newer_version" });
     await expect(saveEdit("ed0000000000000077", saveOf(edit, { force: true }), deps)).rejects.toMatchObject({ status: 422 });
-    expect(["Broken.nbedit", "Future.nbedit"].map(stamp)).toEqual(before);
+    expect(["Broken.fpedit", "Future.fpedit"].map(stamp)).toEqual(before);
   });
 });
 
@@ -202,7 +202,7 @@ describe("saving (T-SRV-3, T-SRV-4, T-SRV-5, T-SRV-14)", () => {
     const again = await saveEdit(edit.id, saveOf(saved), deps);
     expect(again.updatedAt).toBe(saved.updatedAt + 1);
     expect(await readEdit(edit.id)).toEqual(again);
-    expect(stored("Untitled edit.nbedit")).toEqual(again);
+    expect(stored("Untitled edit.fpedit")).toEqual(again);
   });
 
   it("lets one of two saves sent at once on the same base win, and refuses the other with 409", async () => {
@@ -226,7 +226,7 @@ describe("saving (T-SRV-3, T-SRV-4, T-SRV-5, T-SRV-14)", () => {
     await saveEdit(edit.id, saveOf(edit, { sequence: sequenceOf(B) }), deps).catch((error) => (caught = error));
     expect(caught).toMatchObject({ status: 409, code: "conflict" });
     expect(editConflictOf(caught)).toEqual(theirs);
-    expect(stored("Untitled edit.nbedit")).toEqual(theirs);
+    expect(stored("Untitled edit.fpedit")).toEqual(theirs);
 
     now += 1;
     const mine = await saveEdit(edit.id, saveOf(edit, { sequence: sequenceOf(B), force: true }), deps);
@@ -252,7 +252,7 @@ describe("saving (T-SRV-3, T-SRV-4, T-SRV-5, T-SRV-14)", () => {
 
   it("answers 404 for an edit with no file, with and without force", async () => {
     const edit = await createEdit({}, deps);
-    fs.rmSync(path.join(edits, "Untitled edit.nbedit"));
+    fs.rmSync(path.join(edits, "Untitled edit.fpedit"));
     await expect(saveEdit(edit.id, saveOf(edit), deps)).rejects.toMatchObject({ status: 404, code: "not_found" });
     await expect(saveEdit(edit.id, saveOf(edit, { force: true }), deps)).rejects.toMatchObject({ status: 404 });
     expect(files()).toEqual([]);
@@ -271,16 +271,16 @@ describe("overlays", () => {
     now += 1;
     const saved = await saveEdit(edit.id, saveOf(edit, { sequence: withOverlays(A) }), deps);
     expect(saved.sequence.overlays).toEqual(overlays);
-    expect(stored("Titles.nbedit").sequence).toEqual(withOverlays(A));
+    expect(stored("Titles.fpedit").sequence).toEqual(withOverlays(A));
 
     const copy = await createEdit({ from: edit.id }, deps);
     expect(copy.sequence.overlays).toEqual(overlays);
-    expect(stored("Titles copy.nbedit").sequence.overlays).toEqual(overlays);
+    expect(stored("Titles copy.fpedit").sequence.overlays).toEqual(overlays);
 
     now += 1;
     const renamed = await patchEdit(edit.id, { op: "rename", name: "Opening titles" }, deps);
     expect(renamed.document.sequence.overlays).toEqual(overlays);
-    expect(stored("Opening titles.nbedit").sequence.overlays).toEqual(overlays);
+    expect(stored("Opening titles.fpedit").sequence.overlays).toEqual(overlays);
     expect((await readEdit(edit.id)).sequence.overlays).toEqual(overlays);
   });
 
@@ -294,7 +294,7 @@ describe("overlays", () => {
     now += 1;
     const cleared = await saveEdit(fresh.id, saveOf(saved, { sequence: sequenceOf(A) }), deps);
     expect(cleared.sequence).not.toHaveProperty("overlays");
-    expect(stored("Fresh.nbedit").sequence).not.toHaveProperty("overlays");
+    expect(stored("Fresh.fpedit").sequence).not.toHaveProperty("overlays");
   });
 });
 
@@ -318,14 +318,14 @@ describe("warps", () => {
     now += 1;
     const saved = await saveEdit(edit.id, saveOf(edit, { sequence: warped() }), deps);
     expect(JSON.stringify(saved.sequence.timeline)).toBe(sent);
-    expect(timelineText("Ramps.nbedit")).toBe(sent);
+    expect(timelineText("Ramps.fpedit")).toBe(sent);
 
     await createEdit({ from: edit.id }, deps);
-    expect(timelineText("Ramps copy.nbedit")).toBe(sent);
+    expect(timelineText("Ramps copy.fpedit")).toBe(sent);
 
     now += 1;
     await patchEdit(edit.id, { op: "rename", name: "Speed ramps" }, deps);
-    expect(timelineText("Speed ramps.nbedit")).toBe(sent);
+    expect(timelineText("Speed ramps.fpedit")).toBe(sent);
     expect(JSON.stringify((await readEdit(edit.id)).sequence.timeline)).toBe(sent);
   });
 });
@@ -337,29 +337,29 @@ describe("renaming (T-SRV-6)", () => {
     const renamed = await patchEdit(edit.id, { op: "rename", name: "Summer: trip" }, deps);
     expect(renamed.previousUpdatedAt).toBe(edit.updatedAt);
     expect(renamed.document).toMatchObject({ name: "Summer: trip", updatedAt: edit.updatedAt + 1 });
-    expect(files()).toEqual(["Summer trip.nbedit"]);
+    expect(files()).toEqual(["Summer trip.fpedit"]);
     now += 1;
     await patchEdit(edit.id, { op: "rename", name: "summer: TRIP" }, deps);
-    expect(files()).toEqual(["summer TRIP.nbedit"]);
-    expect(stored("summer TRIP.nbedit").name).toBe("summer: TRIP");
+    expect(files()).toEqual(["summer TRIP.fpedit"]);
+    expect(stored("summer TRIP.fpedit").name).toBe("summer: TRIP");
   });
 
   it("refuses a name another edit's file has, in any case", async () => {
     await createEdit({ name: "Taken" }, deps);
     const edit = await createEdit({ name: "Mine" }, deps);
     await expect(patchEdit(edit.id, { op: "rename", name: "taken" }, deps)).rejects.toMatchObject({ status: 409, code: "name_taken" });
-    expect(files()).toEqual(["Mine.nbedit", "Taken.nbedit"]);
+    expect(files()).toEqual(["Mine.fpedit", "Taken.fpedit"]);
   });
 
   it("names the file again at the next save when a rename stopped before the file moved", async () => {
     const edit = await createEdit({ name: "Before" }, deps);
-    const file = path.join(edits, "Before.nbedit");
-    const interrupted = { ...stored("Before.nbedit"), name: "After", updatedAt: edit.updatedAt + 1 };
+    const file = path.join(edits, "Before.fpedit");
+    const interrupted = { ...stored("Before.fpedit"), name: "After", updatedAt: edit.updatedAt + 1 };
     fs.writeFileSync(file, JSON.stringify(interrupted));
     __resetEditsForTests();
     now += 5;
     await saveEdit(edit.id, saveOf(interrupted), deps);
-    expect(files()).toEqual(["After.nbedit"]);
+    expect(files()).toEqual(["After.fpedit"]);
   });
 });
 
@@ -373,7 +373,7 @@ describe("deleting and revealing (T-SRV-8, T-SRV-9)", () => {
         fs.rmSync(file);
       },
     });
-    expect(trashed).toEqual([path.join(edits, "Gone soon.nbedit")]);
+    expect(trashed).toEqual([path.join(edits, "Gone soon.fpedit")]);
     await expect(readEdit(edit.id)).rejects.toMatchObject({ status: 404 });
     await expect(deleteEdit(edit.id, { trash: async () => {} })).rejects.toMatchObject({ status: 404 });
   });
@@ -381,13 +381,13 @@ describe("deleting and revealing (T-SRV-8, T-SRV-9)", () => {
   it("uses the OS trash by default", async () => {
     const edit = await createEdit({ name: "Binned" }, deps);
     await deleteEdit(edit.id);
-    expect(bridge.calls).toContainEqual({ type: "trash", path: path.join(edits, "Binned.nbedit") });
+    expect(bridge.calls).toContainEqual({ type: "trash", path: path.join(edits, "Binned.fpedit") });
     expect(files()).toEqual([]);
   });
 
   it("keeps the file when no trash route moves it, never unlinking it", async () => {
     const edit = await createEdit({ name: "Trip" }, deps);
-    const file = path.join(edits, "Trip.nbedit");
+    const file = path.join(edits, "Trip.fpedit");
     const missing = Object.assign(new Error("spawn gio ENOENT"), { code: "ENOENT" });
     const commands: string[] = [];
     const linux = { platform: "linux" as const, bridge: null, exec: async (command: string) => {
@@ -419,50 +419,50 @@ describe("deleting and revealing (T-SRV-8, T-SRV-9)", () => {
     const edit = await createEdit({}, deps);
     const revealed: string[] = [];
     await revealEdit(edit.id, { reveal: async (file) => void revealed.push(file) });
-    expect(revealed).toEqual([path.join(edits, "Untitled edit.nbedit")]);
+    expect(revealed).toEqual([path.join(edits, "Untitled edit.fpedit")]);
   });
 });
 
 describe("copies made outside the app (T-SRV-11)", () => {
   it("lists a copy as a duplicate without writing, and makes it a separate edit on request", async () => {
     const edit = await createEdit({ name: "Trip" }, deps);
-    const copy = path.join(edits, "Trip copy.nbedit");
-    fs.copyFileSync(path.join(edits, "Trip.nbedit"), copy);
+    const copy = path.join(edits, "Trip copy.fpedit");
+    fs.copyFileSync(path.join(edits, "Trip.fpedit"), copy);
     // Copied later, but also as Finder does it: the same modified time.
-    const original = fs.statSync(path.join(edits, "Trip.nbedit"));
+    const original = fs.statSync(path.join(edits, "Trip.fpedit"));
     fs.utimesSync(copy, original.atime, original.mtime);
-    const before = ["Trip.nbedit", "Trip copy.nbedit"].map(stamp);
+    const before = ["Trip.fpedit", "Trip copy.fpedit"].map(stamp);
 
     const list = await listEdits();
-    expect(list.edits.map((e) => [e.name, e.fileName])).toEqual([["Trip", "Trip.nbedit"]]);
-    expect(list.problems).toEqual([{ fileName: "Trip copy.nbedit", problem: "duplicate", name: "Trip" }]);
-    expect(["Trip.nbedit", "Trip copy.nbedit"].map(stamp)).toEqual(before);
+    expect(list.edits.map((e) => [e.name, e.fileName])).toEqual([["Trip", "Trip.fpedit"]]);
+    expect(list.problems).toEqual([{ fileName: "Trip copy.fpedit", problem: "duplicate", name: "Trip" }]);
+    expect(["Trip.fpedit", "Trip copy.fpedit"].map(stamp)).toEqual(before);
 
     // Saving the edit writes its own file, and it stays the edit.
     now += 1;
     await saveEdit(edit.id, saveOf(edit, { sequence: sequenceOf(A) }), deps);
-    expect(stamp("Trip copy.nbedit")).toBe(before[1]);
-    expect((await listEdits()).edits.map((e) => e.fileName)).toEqual(["Trip.nbedit"]);
+    expect(stamp("Trip copy.fpedit")).toBe(before[1]);
+    expect((await listEdits()).edits.map((e) => e.fileName)).toEqual(["Trip.fpedit"]);
 
     now += 1;
-    const separate = await createEdit({ separate: "Trip copy.nbedit" }, deps);
+    const separate = await createEdit({ separate: "Trip copy.fpedit" }, deps);
     expect(separate.id).not.toBe(edit.id);
     expect(separate.name).toBe("Trip copy");
     const after = await listEdits();
     expect(after.problems).toEqual([]);
     expect(after.edits.map((e) => [e.name, e.fileName])).toEqual([
-      ["Trip copy", "Trip copy.nbedit"],
-      ["Trip", "Trip.nbedit"],
+      ["Trip copy", "Trip copy.fpedit"],
+      ["Trip", "Trip.fpedit"],
     ]);
 
-    await expect(createEdit({ separate: "Trip copy.nbedit" }, deps)).rejects.toMatchObject({ status: 409, code: "not_duplicate" });
+    await expect(createEdit({ separate: "Trip copy.fpedit" }, deps)).rejects.toMatchObject({ status: 409, code: "not_duplicate" });
   });
 
   it("refuses a separate request that names anything but one edit file", async () => {
-    for (const separate of ["../x.nbedit", "x.json", ".hidden.nbedit"]) {
+    for (const separate of ["../x.fpedit", "x.json", ".hidden.fpedit"]) {
       await expect(createEdit({ separate }, deps)).rejects.toMatchObject({ status: 400 });
     }
-    await expect(createEdit({ separate: "x.nbedit", name: "y" }, deps)).rejects.toMatchObject({ status: 400 });
+    await expect(createEdit({ separate: "x.fpedit", name: "y" }, deps)).rejects.toMatchObject({ status: 400 });
   });
 });
 
@@ -475,7 +475,7 @@ describe("refusals (T-SRV-12, T-SRV-13)", () => {
 
     const huge = sequenceOf(...Array.from({ length: 8000 }, () => A));
     await expect(saveEdit(edit.id, saveOf(edit, { sequence: huge }), deps)).rejects.toMatchObject({ status: 413, code: "too_large" });
-    expect(stored("Untitled edit.nbedit")).toEqual(edit);
+    expect(stored("Untitled edit.fpedit")).toEqual(edit);
 
     for (const id of ["folder", "ed", "../x", "EDXXXXXXXXXXXXXX"]) {
       await expect(readEdit(id)).rejects.toMatchObject({ status: 400 });
@@ -488,7 +488,7 @@ describe("refusals (T-SRV-12, T-SRV-13)", () => {
 
   it("refuses writes with paused while a move copies the library, and reads carry on", async () => {
     const edit = await createEdit({}, deps);
-    const rt = (globalThis as { __nodeBananaAssetLibrary?: { paused: boolean } }).__nodeBananaAssetLibrary!;
+    const rt = (globalThis as { __forkPineappleAssetLibrary?: { paused: boolean } }).__forkPineappleAssetLibrary!;
     rt.paused = true;
     try {
       const paused = { status: 503, code: "paused", retryAfter: expect.any(Number) };
@@ -521,7 +521,7 @@ describe("media (T-SRV-16)", () => {
     );
     expect(fresh.media).toEqual([C, A]);
     expect(fresh.assets).toEqual({ [C]: snapshot("c.mp4"), [A]: snapshot("a.mp4") });
-    expect(stored("Trip.nbedit").media).toEqual([C, A]);
+    expect(stored("Trip.fpedit").media).toEqual([C, A]);
     expect((await createEdit({ name: "Older", sequence: sequenceOf(B, A) }, deps)).media).toEqual([B, A]);
   });
 
@@ -542,7 +542,7 @@ describe("media (T-SRV-16)", () => {
     const saved = await saveEdit(edit.id, saveOf(edit, { sequence: sequenceOf(A, B), media: [C, "aclip", B], assets: { [C]: snapshot("c.mp4") } }), deps);
     expect(saved.media).toEqual([C, B, A]);
     expect(saved.assets).toEqual({ [C]: snapshot("c.mp4") });
-    expect(stored("Untitled edit.nbedit")).toEqual(saved);
+    expect(stored("Untitled edit.fpedit")).toEqual(saved);
     expect(await readEdit(edit.id)).toEqual(saved);
   });
 
@@ -560,7 +560,7 @@ describe("media (T-SRV-16)", () => {
       await expect(saveEdit(edit.id, { ...saveOf(edit), media }, deps)).rejects.toMatchObject({ status: 400, message: "Invalid media." });
       await expect(createEdit({ sequence: sequenceOf(A), media }, deps)).rejects.toMatchObject({ status: 400, message: "Invalid media." });
     }
-    expect(stored("Untitled edit.nbedit")).toEqual(edit);
+    expect(stored("Untitled edit.fpedit")).toEqual(edit);
   });
 });
 
@@ -583,9 +583,9 @@ describe("the library's first scan (T-SRV-15)", () => {
     });
     await new Promise((resolve) => setTimeout(resolve, 100));
     expect(settled).toBe(false);
-    expect(stored("Untitled edit.nbedit")).toEqual(edit);
+    expect(stored("Untitled edit.fpedit")).toEqual(edit);
     release();
     const saved = await saving;
-    expect(stored("Untitled edit.nbedit")).toEqual(saved);
+    expect(stored("Untitled edit.fpedit")).toEqual(saved);
   });
 });

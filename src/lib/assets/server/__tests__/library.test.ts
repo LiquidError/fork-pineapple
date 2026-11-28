@@ -38,7 +38,7 @@ let bridge: ReturnType<typeof installBridge>;
 beforeEach(async () => {
   base = tempDir();
   root = path.join(base, "Library");
-  process.env.NODE_BANANA_ASSET_LIBRARY = root;
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = root;
   bridge = installBridge(path.join(base, "OS Trash"));
   await __resetAssetLibraryForTests();
 });
@@ -46,7 +46,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await __resetAssetLibraryForTests();
   bridge.remove();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   fs.rmSync(base, { recursive: true, force: true });
 });
 
@@ -254,14 +254,14 @@ describe("mutations", () => {
     expect(await patchAsset("a0000000000000", { favorite: true })).toBeNull();
 
     // The sidecar on disk is the source of truth.
-    const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "assets", `${r.asset.id}.json`), "utf8"));
+    const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "assets", `${r.asset.id}.json`), "utf8"));
     expect(sidecar).toMatchObject({ tags: ["hero", "final"], favorite: true });
     expect(sidecar.trashedAt).toBeUndefined();
   });
 
   it("names an asset, finds it by that name, and clears the name with an empty one", async () => {
     const r = await record({ prompt: "A cat in a hat" });
-    const sidecarPath = path.join(root, ".nodebanana", "assets", `${r.asset.id}.json`);
+    const sidecarPath = path.join(root, ".fork-pineapple", "assets", `${r.asset.id}.json`);
     const renamed = await patchAsset(r.asset.id, { name: "  Sunset over the bay " });
     expect(renamed).toMatchObject({ name: "Sunset over the bay", filename: r.asset.filename });
     expect((await getAsset(r.asset.id))?.name).toBe("Sunset over the bay");
@@ -333,8 +333,8 @@ describe("permanent delete", () => {
     expect(result).toMatchObject({ affected: 1, errors: [] });
     expect(trashedPaths()).toEqual([file]);
     expect(fs.existsSync(file)).toBe(false);
-    expect(fs.existsSync(path.join(root, ".nodebanana", "assets", `${r.asset.id}.json`))).toBe(false);
-    const journal = fs.readFileSync(path.join(root, ".nodebanana", "journal.ndjson"), "utf8");
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "assets", `${r.asset.id}.json`))).toBe(false);
+    const journal = fs.readFileSync(path.join(root, ".fork-pineapple", "journal.ndjson"), "utf8");
     expect(journal).toContain(`"op":"del","id":"${r.asset.id}"`);
   });
 
@@ -400,7 +400,7 @@ describe("permanent delete", () => {
   }
 
   function runFile(runId: string): string {
-    return path.join(root, ".nodebanana", "runs", `${runId}.json.gz`);
+    return path.join(root, ".fork-pineapple", "runs", `${runId}.json.gz`);
   }
 
   it("moves bytes a surviving run's snapshot references into media/", async () => {
@@ -413,7 +413,7 @@ describe("permanent delete", () => {
     await deleteForGood([r.asset.id]);
     expect(trashedPaths()).toEqual([]);
     expect(fs.existsSync(r.asset.displayPath)).toBe(false);
-    const kept = path.join(root, ".nodebanana", "media", `${sha}.png`);
+    const kept = path.join(root, ".fork-pineapple", "media", `${sha}.png`);
     expect(fs.readFileSync(kept).equals(png)).toBe(true);
     expect(await openMedia(sha)).toMatchObject({ path: kept, mime: "image/png", bytes: png.length });
   });
@@ -427,7 +427,7 @@ describe("permanent delete", () => {
     await deleteForGood([r.asset.id]);
     expect(trashedPaths()).toEqual([r.asset.displayPath]);
     expect(fs.existsSync(runFile(r.asset.runId))).toBe(false);
-    expect(fs.existsSync(path.join(root, ".nodebanana", "media", `${sha256(png)}.png`))).toBe(false);
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "media", `${sha256(png)}.png`))).toBe(false);
     expect(await openMedia(sha256(png))).toBeNull();
   });
 
@@ -457,7 +457,7 @@ describe("permanent delete", () => {
     await deleteForGood([inProject.asset.id]);
     expect(fs.existsSync(file)).toBe(true);
     expect(trashedPaths()).toEqual([]);
-    const media = path.join(root, ".nodebanana", "media");
+    const media = path.join(root, ".fork-pineapple", "media");
     expect(fs.readdirSync(media)).toEqual([`${sha}.ref`]);
     expect(await openMedia(sha)).toMatchObject({ path: file, mime: "image/png", bytes: png.length });
     expect(await mediaHas([sha])).toEqual([]);
@@ -489,7 +489,7 @@ describe("permanent delete", () => {
     await storeRun(later, [sha256(png)]);
     await patchAsset(r.asset.id, { trashed: true });
     // Another process, with nothing cached, meets a snapshot it can't read (and no usable hash list).
-    fs.rmSync(path.join(root, ".nodebanana", "runs", `${later.asset.runId}.hashes.json`));
+    fs.rmSync(path.join(root, ".fork-pineapple", "runs", `${later.asset.runId}.hashes.json`));
     const readFile = fs.promises.readFile;
     vi.spyOn(fs.promises, "readFile").mockImplementation(((file: fs.PathLike, ...rest: unknown[]) =>
       String(file) === runFile(later.asset.runId)
@@ -499,7 +499,7 @@ describe("permanent delete", () => {
     await other.deleteRecords([r.asset.id]);
     await other.drain();
     vi.restoreAllMocks();
-    expect(fs.existsSync(path.join(root, ".nodebanana", "media", `${sha256(png)}.png`))).toBe(true);
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "media", `${sha256(png)}.png`))).toBe(true);
     // Not remembered as "references nothing": once readable, the reference is there.
     expect((await other.runs.referencedHashes()).hashes.has(sha256(png))).toBe(true);
   });
@@ -540,7 +540,7 @@ describe("permanent delete", () => {
     const recent = await record();
     await patchAsset(old.asset.id, { trashed: true });
     await patchAsset(recent.asset.id, { trashed: true });
-    const sidecarPath = path.join(root, ".nodebanana", "assets", `${old.asset.id}.json`);
+    const sidecarPath = path.join(root, ".fork-pineapple", "assets", `${old.asset.id}.json`);
     const sidecar = JSON.parse(fs.readFileSync(sidecarPath, "utf8"));
     sidecar.trashedAt = Date.now() - 31 * 24 * 60 * 60 * 1000;
     fs.writeFileSync(sidecarPath, JSON.stringify(sidecar));
@@ -759,7 +759,7 @@ describe("two processes on one library", () => {
     await other.patch(r.asset.id, { trashed: true });
     await other.deleteRecords([r.asset.id]);
     expect(await other.compactJournal()).toBe(true);
-    const journal = fs.readFileSync(path.join(root, ".nodebanana", "journal.ndjson"), "utf8").trim().split("\n");
+    const journal = fs.readFileSync(path.join(root, ".fork-pineapple", "journal.ndjson"), "utf8").trim().split("\n");
     // A fresh generation marker, then the tombstones.
     expect(typeof JSON.parse(journal[0]).gen).toBe("string");
     expect(journal.slice(1).map((line) => JSON.parse(line).op)).toEqual(["del"]);
@@ -831,7 +831,7 @@ describe("unreadable sidecars", () => {
         : (readFile as (...args: unknown[]) => Promise<unknown>)(file, ...rest)) as typeof readFile);
   }
 
-  const sidecarOf = (id: string) => path.join(root, ".nodebanana", "assets", `${id}.json`);
+  const sidecarOf = (id: string) => path.join(root, ".fork-pineapple", "assets", `${id}.json`);
 
   it("keeps the run, media and poster of a record it couldn't read at startup through a cleanup", async () => {
     const r = await record();
@@ -843,10 +843,10 @@ describe("unreadable sidecars", () => {
       workflow: snapshot(),
       mediaHashes: [sha256(input), r.asset.sha256],
     });
-    const run = path.join(root, ".nodebanana", "runs", `${r.asset.runId}.json.gz`);
+    const run = path.join(root, ".fork-pineapple", "runs", `${r.asset.runId}.json.gz`);
     const longAgo = new Date(Date.now() - 2 * HOUR);
     fs.utimesSync(run, longAgo, longAgo);
-    const poster = path.join(root, ".nodebanana", "posters", `${r.asset.sha256}.webp`);
+    const poster = path.join(root, ".fork-pineapple", "posters", `${r.asset.sha256}.webp`);
     fs.mkdirSync(path.dirname(poster), { recursive: true });
     fs.writeFileSync(poster, "poster");
 
@@ -858,7 +858,7 @@ describe("unreadable sidecars", () => {
     const job: JobContext = { signal: new AbortController().signal, update: () => {}, addBytes: () => {}, step: () => {}, checkCancelled: () => {} };
     expect(await runCleanup(job, { library: fresh, thumbs: null }, { unusedMedia: true })).toMatch(/couldn't be read/);
     expect(fs.existsSync(run)).toBe(true);
-    expect(fs.existsSync(path.join(root, ".nodebanana", "media", `${sha256(input)}.png`))).toBe(true);
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "media", `${sha256(input)}.png`))).toBe(true);
     expect(fs.existsSync(poster)).toBe(true);
 
     // Readable again: the record comes back.
@@ -889,14 +889,14 @@ describe("unreadable sidecars", () => {
     expect(await fresh.deleteRecords([deleted.asset.id])).toMatchObject({ affected: 1 });
     expect(trashed).toEqual([]);
     expect(fs.existsSync(sharing.asset.displayPath)).toBe(true);
-    expect(fs.existsSync(path.join(root, ".nodebanana", "runs", `${run}.json.gz`))).toBe(true);
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "runs", `${run}.json.gz`))).toBe(true);
 
     // Readable again, and it did share them: the release noted for later leaves both where they are.
     vi.restoreAllMocks();
     expect(await runCleanup(jobContext(), { library: fresh, thumbs: null }, { unusedMedia: true })).toBe("Nothing to clean up.");
     expect(trashed).toEqual([]);
     expect(fs.existsSync(sharing.asset.displayPath)).toBe(true);
-    expect(fs.existsSync(path.join(root, ".nodebanana", "runs", `${run}.json.gz`))).toBe(true);
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "runs", `${run}.json.gz`))).toBe(true);
     expect(pendingReleases()).toEqual([]);
     await fresh.drain();
   });
@@ -904,7 +904,7 @@ describe("unreadable sidecars", () => {
   const jobContext = (): JobContext => ({ signal: new AbortController().signal, update: () => {}, addBytes: () => {}, step: () => {}, checkCancelled: () => {} });
 
   function pendingReleases(): string[] {
-    const dir = path.join(root, ".nodebanana", "pending-release");
+    const dir = path.join(root, ".fork-pineapple", "pending-release");
     return fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   }
 
@@ -980,7 +980,7 @@ describe("unreadable sidecars", () => {
 
   it("reports an error for a sidecar it can't read right now, without dropping the record", async () => {
     const r = await record();
-    const sidecar = path.join(root, ".nodebanana", "assets", `${r.asset.id}.json`);
+    const sidecar = path.join(root, ".fork-pineapple", "assets", `${r.asset.id}.json`);
     const readFile = fs.promises.readFile;
     vi.spyOn(fs.promises, "readFile").mockImplementation(((file: fs.PathLike, ...rest: unknown[]) =>
       String(file) === sidecar
@@ -998,7 +998,7 @@ describe("unreadable sidecars", () => {
 describe("loading sidecars", () => {
   it("accepts only exact sidecar names and drops records that point outside the library", async () => {
     const r = await record();
-    const assets = path.join(root, ".nodebanana", "assets");
+    const assets = path.join(root, ".fork-pineapple", "assets");
     const sidecar = JSON.parse(fs.readFileSync(path.join(assets, `${r.asset.id}.json`), "utf8"));
     // Sync-conflict copies and temp files are not records.
     fs.writeFileSync(path.join(assets, `${r.asset.id}-DESKTOP-1.json`), JSON.stringify({ ...sidecar, id: `${r.asset.id}-DESKTOP-1` }));
@@ -1016,11 +1016,11 @@ describe("loading sidecars", () => {
     const intoData = "a" + "g".repeat(13);
     fs.writeFileSync(
       path.join(assets, `${intoData}.json`),
-      JSON.stringify({ ...sidecar, id: intoData, file: { root: "library", rel: ".nodebanana/journal.ndjson" } }),
+      JSON.stringify({ ...sidecar, id: intoData, file: { root: "library", rel: ".fork-pineapple/journal.ndjson" } }),
     );
     fs.writeFileSync(path.join(assets, `${"a" + "h".repeat(13)}.json`), "not json");
     // A torn journal line from a crash is ignored.
-    fs.appendFileSync(path.join(root, ".nodebanana", "journal.ndjson"), '{"op":"put","id":');
+    fs.appendFileSync(path.join(root, ".fork-pineapple", "journal.ndjson"), '{"op":"put","id":');
 
     const fresh = new AssetLibrary(root);
     await fresh.ready();
@@ -1035,7 +1035,7 @@ describe("loading sidecars", () => {
 
 describe("loading a display name", () => {
   it("keeps one a rename could have set, trimmed, and drops any other without dropping the record", async () => {
-    const assets = path.join(root, ".nodebanana", "assets");
+    const assets = path.join(root, ".fork-pineapple", "assets");
     const names: unknown[] = ["  Sunset ", "Sun\nset", "x".repeat(121), "", 7];
     const recorded: RecordAssetResult[] = [];
     for (let i = 0; i < names.length; i++) recorded.push(await record());
@@ -1081,7 +1081,7 @@ describe("run snapshots and media", () => {
     const opened = await getAssetWorkflow(r.asset.id);
     expect(opened).toMatchObject({ which: "final", workflow: { name: "Final" }, run: { id: run, startedAt: 1000 } });
 
-    const stored = JSON.parse(gunzipSync(fs.readFileSync(path.join(root, ".nodebanana", "runs", `${run}.json.gz`))).toString());
+    const stored = JSON.parse(gunzipSync(fs.readFileSync(path.join(root, ".fork-pineapple", "runs", `${run}.json.gz`))).toString());
     expect(stored.start.name).toBe("Start");
     expect(stored.mediaHashes.sort()).toEqual([r.asset.sha256, other].sort());
   });
@@ -1096,7 +1096,7 @@ describe("run snapshots and media", () => {
     const sha = sha256(png);
     expect(await mediaHas([sha])).toEqual([sha]);
     await expect(putMedia("0".repeat(64), streamOf(png), "image/png")).rejects.toMatchObject({ code: "hash_mismatch" });
-    expect(fs.readdirSync(path.join(root, ".nodebanana", "media"))).toEqual([]);
+    expect(fs.readdirSync(path.join(root, ".fork-pineapple", "media"))).toEqual([]);
     expect(await putMedia(sha, streamOf(png), "image/png")).toEqual({ sha256: sha, bytes: png.length });
     expect(await mediaHas([sha])).toEqual([]);
     expect(await openMedia(sha)).toMatchObject({ mime: "image/png", bytes: png.length });
@@ -1118,7 +1118,7 @@ describe("run snapshots and media", () => {
 
 describe("workflows table", () => {
   it("upserts without rewriting when nothing changed, and records forks", async () => {
-    const file = path.join(root, ".nodebanana", "workflows.json");
+    const file = path.join(root, ".fork-pineapple", "workflows.json");
     const project = path.join(base, "Proj");
     const entry = await upsertWorkflowEntry("wf_a", { name: "A", projectPath: `${project}/` });
     expect(entry).toMatchObject({ id: "wf_a", name: "A", projectPath: project });
@@ -1152,7 +1152,7 @@ describe("workflows table", () => {
     // The video lands and its run sends what the canvas knew when it started.
     const late = await upsertWorkflowEntry("wf_run", { name: "Fox", projectPath: fox, asOf: runStarted });
     expect(late).toMatchObject({ name: "Wolf", projectPath: wolf });
-    expect(JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "workflows.json"), "utf8")).wf_run).toMatchObject({
+    expect(JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "workflows.json"), "utf8")).wf_run).toMatchObject({
       name: "Wolf",
       projectPath: wolf,
     });

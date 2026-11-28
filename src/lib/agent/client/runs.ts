@@ -22,7 +22,7 @@ import { clampRunCount, type RunBatch, type RunScope } from "@/store/utils/runBa
 import type { NodeType, WorkflowNode } from "@/types";
 import type { AgentRunOffer, AgentRunOption, AgentRunOutput, AgentRunRecord, AgentRunStatus } from "../types";
 
-export const AGENT_RUNS_KEY = "node-banana-agent-runs";
+export const AGENT_RUNS_KEY = "fork-pineapple-agent-runs";
 export const MAX_RUN_RECORDS = 100;
 export const MAX_RUN_OUTPUTS = 24;
 /** Characters of one text output kept in a record. */

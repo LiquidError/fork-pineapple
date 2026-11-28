@@ -20,7 +20,7 @@ just to tidy wiring.
 
 One place to customise noodles: line style (curved / angular / straight),
 thickness, faded-connection opacity, and gradient and loading-pulse on/off.
-Persisted as a user default in localStorage (`node-banana-edge-appearance`)
+Persisted as a user default in localStorage (`fork-pineapple-edge-appearance`)
 with a per-workflow override in the workflow file, mirroring how `edgeStyle`
 and the generation defaults already split.
 

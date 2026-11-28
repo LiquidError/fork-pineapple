@@ -48,7 +48,7 @@ export interface FTUXState {
   loadTutorialSampleImage: () => Promise<void>;
 }
 
-const FTUX_COMPLETED_KEY = "node-banana-ftux-completed";
+const FTUX_COMPLETED_KEY = "fork-pineapple-ftux-completed";
 
 /**
  * Marks FTUX as completed in localStorage.
@@ -211,7 +211,7 @@ const initialTutorialSteps: TutorialStep[] = [
     position: "left",
     waitForClick: true,
     links: [
-      { text: "Join our Discord community", url: "https://discord.gg/node-banana" },
+      { text: "Report issues on GitHub", url: "https://github.com/LiquidError/fork-pineapple/issues" },
     ],
     completed: false,
   },

@@ -52,7 +52,7 @@ This is not built here. It adds a tool definition, which the brief puts out of s
 
 ### (b) Across chats: project memory
 
-1. Storage: one small JSON file per project in the library, at `<project>/.nodebanana/agent-memory.json`, or `<library>/.nodebanana/agent-memory.json` for unsaved workflows. It is on disk, not in localStorage, so the desktop and web origins share it, as the asset library does.
+1. Storage: one small JSON file per project in the library, at `<project>/.fork-pineapple/agent-memory.json`, or `<library>/.fork-pineapple/agent-memory.json` for unsaved workflows. It is on disk, not in localStorage, so the desktop and web origins share it, as the asset library does.
 2. Content: a short list of lines (at most 20, 200 characters each), each with its source chat and date.
 3. Writing: the agent only proposes. A "remember for this project" action on a standing-instruction chip promotes it, and the user confirms. The agent never writes the file without that confirmation, because a wrong line then affects every later chat.
 4. Display and edit: a section in the agent panel menu lists the lines, with edit and delete.

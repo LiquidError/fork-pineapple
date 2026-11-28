@@ -8,25 +8,25 @@
  * workflow store, `src/components/assets`). Design notes live in
  * `docs/asset-library.md`.
  *
- * On disk, under the library root — the "Node Banana folder" (default
- * `~/Documents/Node Banana`), which also holds projects (`<root>/<Project>/`):
+ * On disk, under the library root — the "Fork Pineapple folder" (default
+ * `~/Documents/Fork Pineapple`), which also holds projects (`<root>/<Project>/`):
  *
  *   Generations/YYYY-MM-DD/HHMMSS_<snippet>_<sha8>.<ext>   assets of workflows with no project
- *   .nodebanana/assets/<assetId>.json                      one sidecar per asset (AssetRecord)
- *   .nodebanana/runs/<runId>.json.gz                       StoredRun: workflow snapshots of one run
- *   .nodebanana/media/<sha256>.<ext>                       snapshot media not held by any asset
- *   .nodebanana/media/<sha256>.ref                         checked pointer to a kept project file a snapshot uses
- *   .nodebanana/posters/<sha256>.webp                      browser-made posters for video/3D
- *   .nodebanana/workflows.json                             LibraryWorkflowEntry table
- *   .nodebanana/journal.ndjson                             mutation log (cross-process freshness, tombstones)
- *   .nodebanana/writers/<pid>-<instance>.json              in-flight writes of each server (a move waits for them)
- *   .nodebanana/pending-release/<uuid>.json                files a delete kept while a record couldn't be read; released later
- *   .nodebanana/lock, move.json, move-copied.ndjson        a running move, and what to undo if it stops part-way
+ *   .fork-pineapple/assets/<assetId>.json                      one sidecar per asset (AssetRecord)
+ *   .fork-pineapple/runs/<runId>.json.gz                       StoredRun: workflow snapshots of one run
+ *   .fork-pineapple/media/<sha256>.<ext>                       snapshot media not held by any asset
+ *   .fork-pineapple/media/<sha256>.ref                         checked pointer to a kept project file a snapshot uses
+ *   .fork-pineapple/posters/<sha256>.webp                      browser-made posters for video/3D
+ *   .fork-pineapple/workflows.json                             LibraryWorkflowEntry table
+ *   .fork-pineapple/journal.ndjson                             mutation log (cross-process freshness, tombstones)
+ *   .fork-pineapple/writers/<pid>-<instance>.json              in-flight writes of each server (a move waits for them)
+ *   .fork-pineapple/pending-release/<uuid>.json                files a delete kept while a record couldn't be read; released later
+ *   .fork-pineapple/lock, move.json, move-copied.ndjson        a running move, and what to undo if it stops part-way
  *
  * Assets of project-bound workflows are written to `<project>/generations/`
  * with the legacy `<snippet>_<md5>.<ext>` name and indexed in place. The
  * projects the app knows about, wherever they are, are listed in
- * `~/.node-banana/projects.json` (the project registry).
+ * `~/.fork-pineapple/projects.json` (the project registry).
  */
 
 /* ------------------------------------------------------------------ */
@@ -46,7 +46,7 @@ export type AssetKind = "image" | "video" | "audio" | "3d";
 /**
  * `uploaded`: a video or audio file the user added from their computer, through Add media (in the Edit video view,
  * and in an Edit Video node's editor, where it goes under "Uploads") or a drop on the view's media pane
- * (`src/lib/assets/client/upload.ts`). Node Banana 2.2.0 and earlier can't read records of this origin.
+ * (`src/lib/assets/client/upload.ts`). Fork Pineapple 2.2.0 and earlier can't read records of this origin.
  */
 export type AssetOrigin = "generated" | "edited" | "uploaded";
 
@@ -97,7 +97,7 @@ export interface AssetProducer {
   batchIndex?: number;
 }
 
-/** The sidecar written to `.nodebanana/assets/<id>.json`. Capped at 64 KB; no data:/blob: strings. */
+/** The sidecar written to `.fork-pineapple/assets/<id>.json`. Capped at 64 KB; no data:/blob: strings. */
 export interface AssetRecord {
   v: 1;
   id: string;
@@ -137,7 +137,7 @@ export interface AssetRecord {
   favorite: boolean;
   /** Set when the asset is in the in-app Trash. */
   trashedAt?: number;
-  /** A browser-made poster exists in `.nodebanana/posters/<sha256>.webp`. */
+  /** A browser-made poster exists in `.fork-pineapple/posters/<sha256>.webp`. */
   hasPoster?: boolean;
   /** The asset came from "Import existing projects" rather than a live run (no run snapshot). */
   imported?: boolean;
@@ -158,7 +158,7 @@ export interface WorkflowEntryUpdate {
   asOf?: number;
 }
 
-/** One row per workflow in `.nodebanana/workflows.json`. Classification is a single write here. */
+/** One row per workflow in `.fork-pineapple/workflows.json`. Classification is a single write here. */
 export interface LibraryWorkflowEntry {
   id: string;
   name: string | null;
@@ -269,7 +269,7 @@ export type AssetBulkOp =
   /**
    * Remove from the library for good. Library-owned files go to the OS
    * Trash/Recycle Bin unless another record or a stored workflow snapshot
-   * still uses the bytes (then they move to `.nodebanana/media`). Files in
+   * still uses the bytes (then they move to `.fork-pineapple/media`). Files in
    * project folders stay unless `deleteProjectFiles` is set.
    */
   | { action: "delete"; deleteProjectFiles?: boolean };
@@ -386,7 +386,7 @@ export interface RunMeta {
   updatedAt: number;
 }
 
-/** `.nodebanana/runs/<runId>.json.gz`. `start` is the graph when the run began; `final` the graph when it ended (only written if the canvas was not replaced mid-run). */
+/** `.fork-pineapple/runs/<runId>.json.gz`. `start` is the graph when the run began; `final` the graph when it ended (only written if the canvas was not replaced mid-run). */
 export interface StoredRun extends RunMeta {
   start?: SnapshotWorkflow;
   final?: SnapshotWorkflow;
@@ -459,7 +459,7 @@ export interface SetLibraryRootRequest {
   projects?: string[];
 }
 
-/** `projects`: move project folders into the Node Banana folder. */
+/** `projects`: move project folders into the Fork Pineapple folder. */
 export type LibraryJobType = "move" | "import" | "cleanup" | "export" | "projects";
 
 export interface LibraryJobStatus {
@@ -494,7 +494,7 @@ export interface ImportProjectsRequest {
 /** Most project folders one import takes, and one search reports. */
 export const MAX_IMPORT_PROJECTS = 500;
 
-/** POST /api/assets/import/scan: find the Node Banana projects under a folder, nested ones included. */
+/** POST /api/assets/import/scan: find the Fork Pineapple projects under a folder, nested ones included. */
 export interface ScanProjectsRequest {
   root: string;
 }
@@ -526,7 +526,7 @@ export interface ScanProjectsResult {
   /**
    * Every visible entry at the top of the folder is a project, holds
    * projects, or is a loose workflow file: the folder looks like a Node
-   * Banana folder already, so "Make this my Node Banana folder" is the
+   * Banana folder already, so "Make this my Fork Pineapple folder" is the
    * suggestion.
    */
   recommendUse?: boolean;
@@ -537,7 +537,7 @@ export interface ScanProjectsResult {
 /* ------------------------------------------------------------------ */
 
 /**
- * A project the app knows about: a folder under the Node Banana folder,
+ * A project the app knows about: a folder under the Fork Pineapple folder,
  * one the registry (`projects.json`) lists, or one a workflow row names.
  */
 export interface KnownProject {
@@ -545,7 +545,7 @@ export interface KnownProject {
   dir: string;
   /** The name in its newest workflow file, else the folder's own name. */
   name: string;
-  /** Relative to the Node Banana folder ("/"-separated) when it is inside it, else null. */
+  /** Relative to the Fork Pineapple folder ("/"-separated) when it is inside it, else null. */
   relativePath: string | null;
   inRoot: boolean;
   /** mtime of its newest workflow file (ms), else of the folder. */
@@ -554,7 +554,7 @@ export interface KnownProject {
   mediaCount: number;
 }
 
-/** Known projects outside the Node Banana folder: what "Move them in" would move. */
+/** Known projects outside the Fork Pineapple folder: what "Move them in" would move. */
 export interface ProjectsElsewhere {
   /** Outermost folders only: a project inside another moves with it. */
   count: number;
@@ -572,19 +572,19 @@ export interface ProjectsOverview {
   projects: KnownProject[];
   elsewhere: ProjectsElsewhere | null;
   offerDismissed: boolean;
-  /** Bytes in the projects inside the Node Banana folder (what "Move everything there" carries besides the library). */
+  /** Bytes in the projects inside the Fork Pineapple folder (what "Move everything there" carries besides the library). */
   rootBytes?: number;
 }
 
 /** POST /api/assets/projects/report: what this browser's localStorage knows, sent once per page load. */
 export interface ReportProjectsRequest {
-  /** The old default workflows folder (`node-banana-workflows-directory`). */
+  /** The old default workflows folder (`fork-pineapple-workflows-directory`). */
   workflowsDir?: string | null;
   projects: { dir: string; name?: string | null; lastOpenedAt?: number | null }[];
 }
 
 export interface ReportProjectsResult {
-  /** The Node Banana folder became (or is moving to) `workflowsDir`. */
+  /** The Fork Pineapple folder became (or is moving to) `workflowsDir`. */
   adopted: boolean;
   root: string | null;
 }
@@ -689,7 +689,7 @@ export interface RecordedAssetHandle {
 /* ------------------------------------------------------------------ */
 
 /**
- * Installed on `globalThis.__nodeBananaDesktop` by electron/server.cjs so
+ * Installed on `globalThis.__forkPineappleDesktop` by electron/server.cjs so
  * route code can ask the Electron main process for native actions. Absent in
  * web mode, where the server uses OS tools instead.
  */

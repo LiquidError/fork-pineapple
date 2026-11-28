@@ -705,14 +705,14 @@ describe("library jobs and switches", () => {
     useAssetStore.getState().toggleSelect("a2");
     useAssetStore.getState().openDetail("a1");
     api.fetchAssetPage.mockResolvedValueOnce(page([asset("b1")]));
-    useAssetStore.getState().setLibrary(status({ root: "/Volumes/Other/Node Banana" }));
+    useAssetStore.getState().setLibrary(status({ root: "/Volumes/Other/Fork Pineapple" }));
     expect(useAssetStore.getState()).toMatchObject({ selection: { mode: "ids", ids: [] }, detailId: null });
     await vi.waitFor(() => expect(ids()).toEqual(["b1"]));
-    expect(useAssetStore.getState().loadedRoot).toBe("/Volumes/Other/Node Banana");
+    expect(useAssetStore.getState().loadedRoot).toBe("/Volumes/Other/Fork Pineapple");
     expect(api.fetchFacets).toHaveBeenCalled();
 
     // The same folder again changes nothing
-    useAssetStore.getState().setLibrary(status({ root: "/Volumes/Other/Node Banana" }));
+    useAssetStore.getState().setLibrary(status({ root: "/Volumes/Other/Fork Pineapple" }));
     expect(api.fetchAssetPage).toHaveBeenCalledTimes(2);
   });
 
@@ -815,6 +815,6 @@ describe("app view", () => {
 
   it("remembers the tile size per viewer", () => {
     useAssetStore.getState().setTileSize("l");
-    expect(window.localStorage.getItem("node-banana-assets-tile-size")).toBe("l");
+    expect(window.localStorage.getItem("fork-pineapple-assets-tile-size")).toBe("l");
   });
 });

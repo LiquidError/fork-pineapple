@@ -47,45 +47,45 @@ describe("resolution order", () => {
     expect(result.ok).toBe(true);
     if (!result.ok) return;
     expect(result.location.source).toBe("default");
-    expect(result.location.root).toBe(path.posix.join(home, "Documents", "Node Banana"));
-    expect(result.location.cacheDir).toBe(path.posix.join(home, "Library", "Caches", "Node Banana"));
-    expect(result.location.configFile).toBe(path.posix.join(home, ".node-banana", "library.json"));
-    expect(result.location.registryFile).toBe(path.posix.join(home, ".node-banana", "projects.json"));
+    expect(result.location.root).toBe(path.posix.join(home, "Documents", "Fork Pineapple"));
+    expect(result.location.cacheDir).toBe(path.posix.join(home, "Library", "Caches", "Fork Pineapple"));
+    expect(result.location.configFile).toBe(path.posix.join(home, ".fork-pineapple", "library.json"));
+    expect(result.location.registryFile).toBe(path.posix.join(home, ".fork-pineapple", "projects.json"));
   });
 
   it("prefers library.json over the default, and the env override over both", async () => {
     const chosen = path.join(home, "Chosen");
-    fs.mkdirSync(path.join(home, ".node-banana"), { recursive: true });
-    fs.writeFileSync(path.join(home, ".node-banana", "library.json"), JSON.stringify({ root: chosen, setBy: "user" }));
+    fs.mkdirSync(path.join(home, ".fork-pineapple"), { recursive: true });
+    fs.writeFileSync(path.join(home, ".fork-pineapple", "library.json"), JSON.stringify({ root: chosen, setBy: "user" }));
 
     const fromConfig = await resolveLibraryLocation(ctx());
     expect(fromConfig.ok && fromConfig.location).toMatchObject({ root: chosen, source: "config", persisted: true });
 
     const override = path.join(home, "Override");
-    const fromEnv = await resolveLibraryLocation(ctx({ env: { NODE_BANANA_ASSET_LIBRARY: override } }));
+    const fromEnv = await resolveLibraryLocation(ctx({ env: { FORK_PINEAPPLE_ASSET_LIBRARY: override } }));
     expect(fromEnv.ok && fromEnv.location).toMatchObject({ root: override, source: "env" });
   });
 
   it("keeps config and cache under an env override, never under the home folder", async () => {
     const override = path.join(home, "Isolated");
-    const result = await initLibraryLocation(ctx({ env: { NODE_BANANA_ASSET_LIBRARY: override } }));
+    const result = await initLibraryLocation(ctx({ env: { FORK_PINEAPPLE_ASSET_LIBRARY: override } }));
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.location.cacheDir).toBe(path.join(override, ".nodebanana", "cache"));
-    expect(result.location.configFile).toBe(path.join(override, ".nodebanana", "config.json"));
-    expect(result.location.registryFile).toBe(path.join(override, ".nodebanana", "projects.json"));
-    expect(fs.existsSync(path.join(home, ".node-banana"))).toBe(false);
-    expect(fs.existsSync(path.join(override, ".nodebanana"))).toBe(true);
+    expect(result.location.cacheDir).toBe(path.join(override, ".fork-pineapple", "cache"));
+    expect(result.location.configFile).toBe(path.join(override, ".fork-pineapple", "config.json"));
+    expect(result.location.registryFile).toBe(path.join(override, ".fork-pineapple", "projects.json"));
+    expect(fs.existsSync(path.join(home, ".fork-pineapple"))).toBe(false);
+    expect(fs.existsSync(path.join(override, ".fork-pineapple"))).toBe(true);
   });
 
   it("refuses a relative env override", async () => {
-    const result = await resolveLibraryLocation(ctx({ env: { NODE_BANANA_ASSET_LIBRARY: "relative/lib" } }));
+    const result = await resolveLibraryLocation(ctx({ env: { FORK_PINEAPPLE_ASSET_LIBRARY: "relative/lib" } }));
     expect(result.ok).toBe(false);
   });
 
-  it("honours NODE_BANANA_DEFAULT_LIBRARY from Electron main as the default", async () => {
+  it("honours FORK_PINEAPPLE_DEFAULT_LIBRARY from Electron main as the default", async () => {
     const provided = path.join(home, "FromElectron");
-    const result = await resolveLibraryLocation(ctx({ env: { NODE_BANANA_DEFAULT_LIBRARY: provided } }));
+    const result = await resolveLibraryLocation(ctx({ env: { FORK_PINEAPPLE_DEFAULT_LIBRARY: provided } }));
     expect(result.ok && result.location).toMatchObject({ root: provided, source: "default" });
   });
 });
@@ -96,9 +96,9 @@ describe("first init", () => {
     const result = await initLibraryLocation(c);
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    const expected = path.join(home, "Documents", "Node Banana");
+    const expected = path.join(home, "Documents", "Fork Pineapple");
     expect(result.location.root).toBe(expected);
-    expect(fs.existsSync(path.join(expected, ".nodebanana"))).toBe(true);
+    expect(fs.existsSync(path.join(expected, ".fork-pineapple"))).toBe(true);
     const stored = await readLibraryConfig(userConfigFile(c), c);
     expect(stored).toMatchObject({ root: expected, setBy: "default" });
 
@@ -108,7 +108,7 @@ describe("first init", () => {
   });
 
   it.skipIf(process.platform === "win32" || process.getuid?.() === 0)(
-    "falls back to ~/Node Banana when the default cannot be written, and remembers why",
+    "falls back to ~/Fork Pineapple when the default cannot be written, and remembers why",
     async () => {
       const documents = path.join(home, "Documents");
       fs.mkdirSync(documents);
@@ -118,10 +118,10 @@ describe("first init", () => {
       expect(result.ok).toBe(true);
       if (!result.ok) return;
       expect(result.location.source).toBe("fallback");
-      expect(result.location.root).toBe(path.join(home, "Node Banana"));
+      expect(result.location.root).toBe(path.join(home, "Fork Pineapple"));
       expect(result.location.fallbackReason).toMatch(/isn't allowed to write/);
       const stored = await readLibraryConfig(userConfigFile(c), c);
-      expect(stored).toMatchObject({ root: path.join(home, "Node Banana"), setBy: "fallback" });
+      expect(stored).toMatchObject({ root: path.join(home, "Fork Pineapple"), setBy: "fallback" });
 
       const again = await resolveLibraryLocation(c);
       expect(again.ok && again.location.source).toBe("fallback");
@@ -134,14 +134,14 @@ describe("first init", () => {
       const locked = path.join(home, "Locked");
       fs.mkdirSync(locked);
       fs.chmodSync(locked, 0o500);
-      fs.mkdirSync(path.join(home, ".node-banana"));
-      fs.writeFileSync(path.join(home, ".node-banana", "library.json"), JSON.stringify({ root: path.join(locked, "Lib"), setBy: "user" }));
+      fs.mkdirSync(path.join(home, ".fork-pineapple"));
+      fs.writeFileSync(path.join(home, ".fork-pineapple", "library.json"), JSON.stringify({ root: path.join(locked, "Lib"), setBy: "user" }));
       const result = await initLibraryLocation(ctx({ platform: "darwin" }));
       fs.chmodSync(locked, 0o755);
       expect(result.ok).toBe(false);
       if (result.ok) return;
       expect(result.reason).toMatch(/Settings → Library/);
-      expect(fs.existsSync(path.join(home, "Node Banana"))).toBe(false);
+      expect(fs.existsSync(path.join(home, "Fork Pineapple"))).toBe(false);
     },
   );
 });
@@ -155,42 +155,42 @@ describe("Windows defaults (simulated)", () => {
   });
 
   it("uses the Documents known folder", async () => {
-    expect(await platformDefaultRoot(win({}, "D:\\Media\\Documents"))).toBe("D:\\Media\\Documents\\Node Banana");
+    expect(await platformDefaultRoot(win({}, "D:\\Media\\Documents"))).toBe("D:\\Media\\Documents\\Fork Pineapple");
   });
 
   it("expands %VAR% in the registry value", async () => {
-    expect(await platformDefaultRoot(win({}, "%USERPROFILE%\\Documents"))).toBe("C:\\Users\\ada\\Documents\\Node Banana");
+    expect(await platformDefaultRoot(win({}, "%USERPROFILE%\\Documents"))).toBe("C:\\Users\\ada\\Documents\\Fork Pineapple");
   });
 
   it("falls back to %USERPROFILE%\\Documents when the registry has nothing", async () => {
-    expect(await platformDefaultRoot(win({}, null))).toBe("C:\\Users\\ada\\Documents\\Node Banana");
+    expect(await platformDefaultRoot(win({}, null))).toBe("C:\\Users\\ada\\Documents\\Fork Pineapple");
   });
 
   it("skips a Documents folder redirected into OneDrive", async () => {
     const env = { OneDrive: "C:\\Users\\ada\\OneDrive" };
-    expect(await platformDefaultRoot(win(env, "C:\\Users\\ada\\OneDrive\\Documents"))).toBe("C:\\Users\\ada\\Node Banana");
+    expect(await platformDefaultRoot(win(env, "C:\\Users\\ada\\OneDrive\\Documents"))).toBe("C:\\Users\\ada\\Fork Pineapple");
     // Case differs from the env value: Windows paths compare case-insensitively.
     const commercial = { OneDriveCommercial: "C:\\Users\\ada\\OneDrive - Contoso" };
     expect(await platformDefaultRoot(win(commercial, "c:\\users\\ADA\\onedrive - contoso\\Documents"))).toBe(
-      "C:\\Users\\ada\\Node Banana",
+      "C:\\Users\\ada\\Fork Pineapple",
     );
   });
 
   it("keeps Documents when OneDrive is installed but Documents is not inside it", async () => {
     const env = { OneDrive: "C:\\Users\\ada\\OneDrive" };
-    expect(await platformDefaultRoot(win(env, "C:\\Users\\ada\\Documents"))).toBe("C:\\Users\\ada\\Documents\\Node Banana");
+    expect(await platformDefaultRoot(win(env, "C:\\Users\\ada\\Documents"))).toBe("C:\\Users\\ada\\Documents\\Fork Pineapple");
   });
 
   it("puts the cache in LOCALAPPDATA and the fallback in the profile", () => {
-    expect(platformCacheDir(win({}))).toBe("C:\\Users\\ada\\AppData\\Local\\Node Banana\\Cache");
-    expect(fallbackRoot(win({}))).toBe("C:\\Users\\ada\\Node Banana");
+    expect(platformCacheDir(win({}))).toBe("C:\\Users\\ada\\AppData\\Local\\Fork Pineapple\\Cache");
+    expect(fallbackRoot(win({}))).toBe("C:\\Users\\ada\\Fork Pineapple");
   });
 
   it("reports a OneDrive root as synced", () => {
-    expect(detectSynced("C:\\Users\\ada\\OneDrive\\Documents\\Node Banana", win({ OneDrive: "C:\\Users\\ada\\OneDrive" }))).toBe(
+    expect(detectSynced("C:\\Users\\ada\\OneDrive\\Documents\\Fork Pineapple", win({ OneDrive: "C:\\Users\\ada\\OneDrive" }))).toBe(
       "onedrive",
     );
-    expect(detectSynced("C:\\Users\\ada\\Documents\\Node Banana", win({ OneDrive: "C:\\Users\\ada\\OneDrive" }))).toBeNull();
+    expect(detectSynced("C:\\Users\\ada\\Documents\\Fork Pineapple", win({ OneDrive: "C:\\Users\\ada\\OneDrive" }))).toBeNull();
   });
 
   it("parses reg query output and expands env references", () => {
@@ -231,7 +231,7 @@ describe("Windows defaults (simulated)", () => {
       command === "powershell.exe" ? "" : "    Personal    REG_SZ    D:\\M\uFFFDdias\\Images\r\n",
     );
     expect(mangled).toBeNull();
-    expect(await platformDefaultRoot(win({}, "D:\\M\uFFFDdias\\Images"))).toBe("C:\\Users\\ada\\Documents\\Node Banana");
+    expect(await platformDefaultRoot(win({}, "D:\\M\uFFFDdias\\Images"))).toBe("C:\\Users\\ada\\Documents\\Fork Pineapple");
   });
 });
 
@@ -243,22 +243,25 @@ describe("other platforms", () => {
     expect(parseXdgDocuments('XDG_DOCUMENTS_DIR="$HOME/"', "/home/ada")).toBeNull();
   });
 
-  it("uses the user-dirs file on Linux", async () => {
+  // This simulates a POSIX home on the host filesystem. On Windows the
+  // XDG parsing would see a `C:\…` home, which is not a POSIX path; skip it
+  // there rather than create paths outside the temp folder.
+  it.skipIf(process.platform === "win32")("uses the user-dirs file on Linux", async () => {
     const config = path.join(home, ".config");
     fs.mkdirSync(config);
     fs.writeFileSync(path.join(config, "user-dirs.dirs"), 'XDG_DOCUMENTS_DIR="$HOME/Fotos"\n');
-    expect(await platformDefaultRoot(ctx({ platform: "linux" }))).toBe(path.posix.join(home, "Fotos", "Node Banana"));
+    expect(await platformDefaultRoot(ctx({ platform: "linux" }))).toBe(path.posix.join(home, "Fotos", "Fork Pineapple"));
     expect(platformCacheDir(ctx({ platform: "linux", env: { XDG_CACHE_HOME: "/var/cache/ada" } }))).toBe(
-      "/var/cache/ada/node-banana",
+      "/var/cache/ada/fork-pineapple",
     );
-    expect(platformCacheDir(ctx({ platform: "linux" }))).toBe(path.posix.join(home, ".cache", "node-banana"));
+    expect(platformCacheDir(ctx({ platform: "linux" }))).toBe(path.posix.join(home, ".cache", "fork-pineapple"));
   });
 
   it("flags iCloud and Dropbox folders on macOS", () => {
     const mac = ctx({ platform: "darwin", homedir: "/Users/ada" });
     expect(detectSynced("/Users/ada/Library/Mobile Documents/com~apple~CloudDocs/NB", mac)).toBe("icloud");
-    expect(detectSynced("/Users/ada/Dropbox/Node Banana", mac)).toBe("dropbox");
+    expect(detectSynced("/Users/ada/Dropbox/Fork Pineapple", mac)).toBe("dropbox");
     expect(detectSynced("/Users/ada/Library/CloudStorage/OneDrive-Personal/NB", mac)).toBe("onedrive");
-    expect(detectSynced("/Users/ada/Documents/Node Banana", mac)).toBeNull();
+    expect(detectSynced("/Users/ada/Documents/Fork Pineapple", mac)).toBeNull();
   });
 });

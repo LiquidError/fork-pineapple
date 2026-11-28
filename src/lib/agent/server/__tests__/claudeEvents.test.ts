@@ -37,7 +37,7 @@ function init(overrides: Record<string, unknown> = {}) {
     subtype: "init",
     session_id: "s-1",
     uuid: "u-init",
-    cwd: "/Users/user/.node-banana/agent",
+    cwd: "/Users/user/.fork-pineapple/agent",
     tools: ["mcp__node_banana__add_numbers"],
     mcp_servers: [{ name: "node_banana", status: "connected" }],
     model: "claude-haiku",

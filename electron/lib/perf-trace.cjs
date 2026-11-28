@@ -1,5 +1,5 @@
 // Chromium tracing for canvas smoothness: what the perf runner records around
-// its gestures, and what NODE_BANANA_PERF_TRACE records during real use. The
+// its gestures, and what FORK_PINEAPPLE_PERF_TRACE records during real use. The
 // categories are the smallest set that still carries frame presentation
 // (PipelineReporter), input timing (EventLatency) and per-thread task time;
 // broader sets grow traces by ~10 MB a second.
@@ -38,7 +38,7 @@ const PAGE_PROBE = `(() => {
   } catch {}
 })();`;
 
-// NODE_BANANA_PERF_TRACE=<dir>: trace the session from launch into a ring
+// FORK_PINEAPPLE_PERF_TRACE=<dir>: trace the session from launch into a ring
 // buffer holding about the last minute and a half, and write it to <dir> as
 // the app quits. Use the app as normal, make it stutter, then quit; npm run
 // perf:analyze reads the file. Nothing is recorded unless the variable is set.
@@ -57,7 +57,7 @@ function createSessionTrace({ dir, contentTracing, log = () => {} }) {
       if (saved || !recording) return;
       event.preventDefault();
       saved = true;
-      const file = require('node:path').join(dir, `node-banana-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+      const file = require('node:path').join(dir, `fork-pineapple-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
       require('node:fs').mkdirSync(dir, { recursive: true });
       recording.then(() => contentTracing.stopRecording(file)).then(written => log(`Performance trace written to ${written}`), log).finally(quit);
     },

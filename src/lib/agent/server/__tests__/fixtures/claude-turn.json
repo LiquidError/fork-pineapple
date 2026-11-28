@@ -2,7 +2,7 @@
  {
   "type": "system",
   "subtype": "init",
-  "cwd": "/Users/user/.node-banana/agent",
+  "cwd": "/Users/user/.fork-pineapple/agent",
   "session_id": "42aeca93-6672-48dd-897c-3b62f633dd55",
   "tools": [
    "mcp__node_banana__add_numbers"
@@ -131,7 +131,7 @@
   "product_feedback_disabled": false,
   "uuid": "05ba7e90-1203-47f4-aa1d-6b8fccfe90d0",
   "memory_paths": {
-   "auto": "/Users/user/.claude-claude2/projects/-Users-user--node-banana-agent/memory/"
+   "auto": "/Users/user/.claude-claude2/projects/-Users-user--fork-pineapple-agent/memory/"
   },
   "messaging_socket_path": "/tmp/cc-socks/53787.sock",
   "fast_mode_state": "off",

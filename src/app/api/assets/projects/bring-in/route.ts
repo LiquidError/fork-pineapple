@@ -1,6 +1,6 @@
 /**
  * Bring projects in from a folder the user picked: use that folder as the
- * Node Banana folder, move the projects into it, or leave them where they
+ * Fork Pineapple folder, move the projects into it, or leave them where they
  * are. POST BringInProjectsRequest → BringInProjectsResult (202 when a move
  * started; follow it at /api/assets/jobs/[id]).
  */

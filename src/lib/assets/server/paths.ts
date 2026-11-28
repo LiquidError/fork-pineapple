@@ -2,13 +2,13 @@
  * Where the library lives.
  *
  * Resolution order:
- *   1. `NODE_BANANA_ASSET_LIBRARY` (source `env`) — tests and Electron test
+ *   1. `FORK_PINEAPPLE_ASSET_LIBRARY` (source `env`) — tests and Electron test
  *      profiles; config and cache then live under the override too, so an
- *      isolated run never touches `~/.node-banana` or the OS cache folder.
- *   2. `~/.node-banana/library.json` (source `config`, or `default`/`fallback`
+ *      isolated run never touches `~/.fork-pineapple` or the OS cache folder.
+ *   2. `~/.fork-pineapple/library.json` (source `config`, or `default`/`fallback`
  *      when that is how the saved root was chosen) — shared by the desktop
  *      app and the browser build, whose localStorage origins differ.
- *   3. `NODE_BANANA_DEFAULT_LIBRARY` (set by Electron main) or the platform
+ *   3. `FORK_PINEAPPLE_DEFAULT_LIBRARY` (set by Electron main) or the platform
  *      default (source `default`), persisted on first successful use.
  *
  * Every function takes a {@link PathContext} so tests can simulate another
@@ -24,8 +24,8 @@ import type { LibraryRootSource, LibraryStatus } from "../types";
 import { errnoCode } from "./errors";
 import { atomicWriteFile, isInsideRoot } from "./fsutil";
 
-export const LIBRARY_FOLDER_NAME = "Node Banana";
-export const DATA_DIR_NAME = ".nodebanana";
+export const LIBRARY_FOLDER_NAME = "Fork Pineapple";
+export const DATA_DIR_NAME = ".fork-pineapple";
 
 /** Environment variables as a plain map (`process.env` fits; tests pass their own). */
 export type EnvMap = Readonly<Record<string, string | undefined>>;
@@ -201,7 +201,7 @@ export function isSameOrInside(root: string, candidate: string, platform: NodeJS
  */
 export async function platformDefaultRoot(ctx: PathContext): Promise<string> {
   const api = pathApi(ctx.platform);
-  const provided = envVar(ctx, "NODE_BANANA_DEFAULT_LIBRARY");
+  const provided = envVar(ctx, "FORK_PINEAPPLE_DEFAULT_LIBRARY");
   if (provided && api.isAbsolute(provided)) return api.resolve(provided);
   const documents = await platformDocumentsDir(ctx);
   if (ctx.platform === "win32" && oneDriveRoots(ctx).some((root) => isSameOrInside(root, documents, "win32"))) {
@@ -225,18 +225,18 @@ export function platformCacheDir(ctx: PathContext): string {
   }
   const cacheHome = envVar(ctx, "XDG_CACHE_HOME");
   return cacheHome && api.isAbsolute(cacheHome)
-    ? api.join(cacheHome, "node-banana")
-    : api.join(ctx.homedir, ".cache", "node-banana");
+    ? api.join(cacheHome, "fork-pineapple")
+    : api.join(ctx.homedir, ".cache", "fork-pineapple");
 }
 
-/** `~/.node-banana/library.json`. */
+/** `~/.fork-pineapple/library.json`. */
 export function userConfigFile(ctx: PathContext): string {
-  return pathApi(ctx.platform).join(ctx.homedir, ".node-banana", "library.json");
+  return pathApi(ctx.platform).join(ctx.homedir, ".fork-pineapple", "library.json");
 }
 
-/** `~/.node-banana/projects.json`: the project registry, shared by both builds like library.json. */
+/** `~/.fork-pineapple/projects.json`: the project registry, shared by both builds like library.json. */
 export function userRegistryFile(ctx: PathContext): string {
-  return pathApi(ctx.platform).join(ctx.homedir, ".node-banana", "projects.json");
+  return pathApi(ctx.platform).join(ctx.homedir, ".fork-pineapple", "projects.json");
 }
 
 /** Which cloud-sync client (if any) owns a folder, for the status warning. */
@@ -262,7 +262,7 @@ export function detectSynced(root: string, ctx: PathContext): LibraryStatus["syn
 /* Persisted choice                                                    */
 /* ------------------------------------------------------------------ */
 
-/** `~/.node-banana/library.json`. `setBy` records how the root was chosen, so the status can say so. */
+/** `~/.fork-pineapple/library.json`. `setBy` records how the root was chosen, so the status can say so. */
 export interface StoredLibraryConfig {
   v: 1;
   root: string;
@@ -333,13 +333,13 @@ export type LocationResult =
 export async function resolveLibraryLocation(ctx: PathContext): Promise<LocationResult> {
   const api = pathApi(ctx.platform);
   const defaultRoot = await platformDefaultRoot(ctx);
-  const override = envVar(ctx, "NODE_BANANA_ASSET_LIBRARY");
+  const override = envVar(ctx, "FORK_PINEAPPLE_ASSET_LIBRARY");
   if (override) {
     if (!api.isAbsolute(override)) {
       return {
         ok: false,
         location: null,
-        reason: "NODE_BANANA_ASSET_LIBRARY must be an absolute path.",
+        reason: "FORK_PINEAPPLE_ASSET_LIBRARY must be an absolute path.",
         code: "unavailable",
       };
     }
@@ -407,7 +407,7 @@ function describeProbeFailure(root: string, failure: ProbeFailure): string {
   switch (failure.code) {
     case "EPERM":
     case "EACCES":
-      return `Node Banana isn't allowed to write to "${root}".`;
+      return `Fork Pineapple isn't allowed to write to "${root}".`;
     case "EROFS":
       return `"${root}" is on a read-only disk.`;
     case "ENOSPC":
@@ -418,14 +418,14 @@ function describeProbeFailure(root: string, failure: ProbeFailure): string {
     case "EEXIST":
       return `"${root}" is a file, not a folder.`;
     default:
-      return `Node Banana can't write to "${root}" (${failure.code}).`;
+      return `Fork Pineapple can't write to "${root}" (${failure.code}).`;
   }
 }
 
 /**
  * Resolves the root, proves it writable, and persists a default so both
  * builds agree from then on. A default that cannot be written falls back to
- * `~/Node Banana`; a folder the user (or the env) chose is reported instead.
+ * `~/Fork Pineapple`; a folder the user (or the env) chose is reported instead.
  */
 export async function initLibraryLocation(ctx: PathContext): Promise<LocationResult> {
   const resolved = await resolveLibraryLocation(ctx);
@@ -448,7 +448,7 @@ export async function initLibraryLocation(ctx: PathContext): Promise<LocationRes
   const isDefault = location.source === "default" || location.source === "fallback";
   if (!isDefault || !FALLBACK_CODES.has(failure.code)) {
     const hint = location.source === "env"
-      ? " It is set by NODE_BANANA_ASSET_LIBRARY."
+      ? " It is set by FORK_PINEAPPLE_ASSET_LIBRARY."
       : " Choose another folder in Settings → Library.";
     return { ok: false, location, reason: reason + hint, code: "unwritable" };
   }

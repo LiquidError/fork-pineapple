@@ -97,7 +97,7 @@ describe("every /api/edits route", () => {
 
 describe("/api/edits", () => {
   it("lists", async () => {
-    const list: EditList = { edits: [], problems: [{ fileName: "x.nbedit", problem: "unreadable", name: null }], folder: "/Lib/Edits" };
+    const list: EditList = { edits: [], problems: [{ fileName: "x.fpedit", problem: "unreadable", name: null }], folder: "/Lib/Edits" };
     vi.mocked(edits.listEdits).mockResolvedValue(list);
     const response = await root.GET(page("/api/edits"));
     expect(response.status).toBe(200);
@@ -128,7 +128,7 @@ describe("/api/edits", () => {
     expect(await response.json()).toEqual({ error: "Edits hold media by library id only.", code: "bad_request" });
 
     vi.mocked(edits.createEdit).mockRejectedValue(new LibraryError("That file is no longer a copy of another edit.", 409, "not_duplicate"));
-    const separate = await root.POST(page("/api/edits", { json: { separate: "x.nbedit" } }));
+    const separate = await root.POST(page("/api/edits", { json: { separate: "x.fpedit" } }));
     expect(separate.status).toBe(409);
     expect(await separate.json()).toMatchObject({ code: "not_duplicate" });
   });

@@ -134,7 +134,7 @@ jobs:
           fi
       - name: Verify the signature and the notarisation ticket
         run: |
-          app="dist-electron/mac-arm64/Node Banana.app"
+          app="dist-electron/mac-arm64/Fork Pineapple.app"
           codesign --verify --deep --strict --verbose=2 "$app"
           spctl --assess --type execute --verbose=2 "$app"
           xcrun stapler validate "$app"
@@ -147,8 +147,8 @@ jobs:
           TAG: ${{ needs.check.outputs.tag }}
           VERSION: ${{ needs.check.outputs.version }}
         run: |
-          cp "dist-electron/Node-Banana-$VERSION-arm64.dmg" "$RUNNER_TEMP/Node-Banana-mac-arm64.dmg"
-          gh release upload "$TAG" "$RUNNER_TEMP/Node-Banana-mac-arm64.dmg" --clobber --repo "$GITHUB_REPOSITORY"
+          cp "dist-electron/Fork-Pineapple-$VERSION-arm64.dmg" "$RUNNER_TEMP/Fork-Pineapple-mac-arm64.dmg"
+          gh release upload "$TAG" "$RUNNER_TEMP/Fork-Pineapple-mac-arm64.dmg" --clobber --repo "$GITHUB_REPOSITORY"
       # So a download can be checked against what the build produced.
       - name: Checksums
         if: ${{ env.PUBLISH == 'true' }}
@@ -161,7 +161,7 @@ jobs:
           gh release upload "$TAG" "$RUNNER_TEMP/SHA256SUMS-mac-arm64.txt" --clobber --repo "$GITHUB_REPOSITORY"
       - name: Smoke test the packaged app
         continue-on-error: true
-        run: npm run electron:smoke -- --executable "dist-electron/mac-arm64/Node Banana.app/Contents/MacOS/Node Banana"
+        run: npm run electron:smoke -- --executable "dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple"
       - name: Keep the installers
         uses: actions/upload-artifact@v4
         with:
@@ -222,8 +222,8 @@ jobs:
           TAG: ${{ needs.check.outputs.tag }}
           VERSION: ${{ needs.check.outputs.version }}
         run: |
-          $copy = Join-Path $env:RUNNER_TEMP 'Node-Banana-windows-x64.exe'
-          Copy-Item "dist-electron/Node-Banana-$env:VERSION-x64.exe" $copy
+          $copy = Join-Path $env:RUNNER_TEMP 'Fork-Pineapple-windows-x64.exe'
+          Copy-Item "dist-electron/Fork-Pineapple-$env:VERSION-x64.exe" $copy
           gh release upload $env:TAG $copy --clobber --repo $env:GITHUB_REPOSITORY
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Checksums

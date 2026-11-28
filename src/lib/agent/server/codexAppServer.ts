@@ -24,7 +24,7 @@ import os from "node:os";
 import path from "node:path";
 import readline from "node:readline";
 import type { Readable, Writable } from "node:stream";
-import { NODE_BANANA_VERSION } from "./env";
+import { FORK_PINEAPPLE_VERSION } from "./env";
 
 /** `-c key=value` overrides applied to the app-server process. */
 export const CODEX_LOCKDOWN_CONFIG: readonly string[] = [
@@ -223,7 +223,7 @@ export class CodexAppServer {
 
     try {
       const init = (await this.requestOn(child, "initialize", {
-        clientInfo: { name: "node_banana", title: "Node Banana", version: NODE_BANANA_VERSION },
+        clientInfo: { name: "node_banana", title: "Fork Pineapple", version: FORK_PINEAPPLE_VERSION },
         capabilities: { experimentalApi: true, requestAttestation: false },
       })) as { userAgent?: string; codexHome?: string };
       this.info = {
@@ -238,7 +238,7 @@ export class CodexAppServer {
       };
       this.userMcpServers = Object.keys(read.config?.mcp_servers ?? {});
       this.modelProvider = read.config?.model_provider ?? null;
-      this.workDir ??= await (this.options.makeWorkDir ?? (() => mkdtemp(path.join(os.tmpdir(), "node-banana-codex-"))))();
+      this.workDir ??= await (this.options.makeWorkDir ?? (() => mkdtemp(path.join(os.tmpdir(), "fork-pineapple-codex-"))))();
     } catch (error) {
       child.kill("SIGTERM");
       this.handleExit(child, (error as Error).message);
@@ -390,7 +390,7 @@ export class CodexAppServer {
     if (!child) return;
     const handler = this.requestHandlers.get(method);
     if (!handler) {
-      this.write(child, { id, error: { code: -32601, message: `Node Banana doesn't support "${method}".` } });
+      this.write(child, { id, error: { code: -32601, message: `Fork Pineapple doesn't support "${method}".` } });
       return;
     }
     try {
@@ -404,17 +404,17 @@ export class CodexAppServer {
 
 /* ── the shared instance ───────────────────────────────────────── */
 
-const globalState = globalThis as typeof globalThis & { __nodeBananaCodexAppServer?: CodexAppServer };
+const globalState = globalThis as typeof globalThis & { __forkPineappleCodexAppServer?: CodexAppServer };
 
 /**
  * The process-wide app-server for this binary. A different binary (e.g.
- * NB_CODEX_BIN changed) replaces it.
+ * FORK_PINEAPPLE_CODEX_BIN changed) replaces it.
  */
 export function getCodexAppServer(bin: string, env: Record<string, string>): CodexAppServer {
-  const current = globalState.__nodeBananaCodexAppServer;
+  const current = globalState.__forkPineappleCodexAppServer;
   if (current && current.bin === bin) return current;
   current?.stop();
   const server = new CodexAppServer({ bin, env });
-  globalState.__nodeBananaCodexAppServer = server;
+  globalState.__forkPineappleCodexAppServer = server;
   return server;
 }

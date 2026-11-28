@@ -25,7 +25,7 @@ COMFY_API_KEY=your_comfy_api_key    # Optional, for ComfyUI-hosted models via Co
 
 ## Architecture Overview
 
-Node Banana is a node-based visual workflow editor for AI image generation. Users drag nodes onto a React Flow canvas, connect them via typed handles, and execute pipelines that call AI APIs.
+Fork Pineapple is a node-based visual workflow editor for AI image generation. Users drag nodes onto a React Flow canvas, connect them via typed handles, and execute pipelines that call AI APIs.
 
 ### Core Stack
 - **Next.js 16** (App Router) with TypeScript
@@ -231,14 +231,34 @@ All routes in `src/app/api/`:
 
 ## localStorage Keys
 
-- `node-banana-workflow-configs` - Project metadata (paths)
-- `node-banana-provider-settings` - Provider API keys and enabled flags (the `comfy` entry falls back to `node-banana-comfy-settings`' cloud key)
-- `node-banana-workflow-costs` - Cost tracking per workflow
-- `node-banana-nanoBanana-defaults` - Sticky generation settings
+- `fork-pineapple-workflow-configs` - Project metadata (paths)
+- `fork-pineapple-provider-settings` - Provider API keys and enabled flags (the `comfy` entry falls back to `fork-pineapple-comfy-settings`' cloud key)
+- `fork-pineapple-workflow-costs` - Cost tracking per workflow
+- `fork-pineapple-nanoBanana-defaults` - Sticky generation settings
+
+## Pull Request Size and CodeRabbit
+
+CodeRabbit's OSS plan reviews at most **100 files per pull request**, counted
+after its path filters. Keep every PR under that limit.
+
+- Before opening a PR, count the changed files:
+  `git diff --name-only origin/develop...HEAD | Measure-Object` on Windows, or
+  `git diff --name-only origin/develop...HEAD | wc -l` on macOS/Linux.
+- If the work would exceed 100 files, split it into sequential or stacked PRs
+  by area (for example: state/API, UI, site, docs). Do not add a broad
+  `.coderabbit.yaml` path filter just to hide files from review.
+- Mechanical repo-wide changes are the main risk. Land the tooling/policy PR
+  first, then split the rename or migration by area so each PR is reviewable.
+- The permanent CodeRabbit configuration is `.coderabbit.yaml` (V3). It already
+  excludes tests, docs, assets, lockfiles, and build output; those exclusions
+  count toward the 100-file limit, so verify the remaining count.
+- The initial fork identity PR is the only exception: it is a one-off repo-wide
+  rebrand and used a temporary review scope.
 
 ## Git Workflow
 
 - The primary development branch is `develop`, NOT `main` or `master`
+- The GitHub default branch is `develop`; `master` is release-only
 - Always checkout `develop` before creating feature branches: `git checkout develop`
 - Create feature branches from `develop` using: `feature/<short-description>` or `fix/<short-description>`
 - All PRs MUST target `develop`: use `gh pr create --base develop`

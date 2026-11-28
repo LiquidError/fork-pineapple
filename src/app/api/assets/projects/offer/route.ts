@@ -1,6 +1,6 @@
 /**
  * "Keep where they are": the offer to move projects that live in other
- * folders into the Node Banana folder is not made again.
+ * folders into the Fork Pineapple folder is not made again.
  * POST ProjectsOfferRequest → { ok }
  */
 

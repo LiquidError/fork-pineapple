@@ -149,7 +149,7 @@ function params(overrides: Partial<HarnessTurnParams> = {}): HarnessTurnParams {
   return {
     history: [],
     prompt: "<canvas/>\n<user>add 2 and 3</user>",
-    systemPrompt: "You are Node Banana's workflow agent.",
+    systemPrompt: "You are Fork Pineapple's workflow agent.",
     tools: runtime(),
     signal: new AbortController().signal,
     ...overrides,
@@ -251,7 +251,7 @@ describe("Claude harness runTurn", () => {
       tools: [],
       allowedTools: ["mcp__node_banana__add_numbers"],
       permissionMode: "dontAsk",
-      systemPrompt: "You are Node Banana's workflow agent.",
+      systemPrompt: "You are Fork Pineapple's workflow agent.",
       model: "haiku",
       thinking: { type: "adaptive", display: "summarized" },
       includePartialMessages: true,

@@ -56,7 +56,7 @@ describe("PromptNode", () => {
   };
 
   it("checkpoints desktop prompt edits before blur", () => {
-    Object.defineProperty(window, "nodeBananaDesktop", { configurable: true, value: {} });
+    Object.defineProperty(window, "forkPineappleDesktop", { configurable: true, value: {} });
     try {
       render(<PromptNode {...defaultProps} />, { wrapper: TestWrapper });
       const input = screen.getByPlaceholderText("Describe what to generate...");
@@ -64,7 +64,7 @@ describe("PromptNode", () => {
       fireEvent.change(input, { target: { value: "Still typing at the crash" } });
       expect(mockUpdateNodeData).toHaveBeenCalledWith("test-prompt-1", { prompt: "Still typing at the crash" });
     } finally {
-      delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop;
+      delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop;
     }
   });
 

@@ -110,7 +110,7 @@ async function main() {
   const workflowFile = option('--workflow');
   const restoreTab = option('--restore-tab');
   const recoveryFrom = option('--recovery-from', path.join(process.platform === 'win32' ? process.env.APPDATA
-    : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support') : path.join(os.homedir(), '.config'), 'Node Banana'));
+    : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support') : path.join(os.homedir(), '.config'), 'Fork Pineapple'));
   const zoom = Number(option('--zoom', 45));
   const tabs = Number(option('--tabs', 1));
   const gestureNames = (option('--gestures') || (inputMode === 'os'
@@ -126,7 +126,7 @@ async function main() {
   const strays = strayElectron();
   if (strays.length && !process.argv.includes('--allow-others')) {
     const list = strays.map(p => `  ${p.pid} ${p.path}`).join('\n');
-    throw new Error(`Electron is still running from a Node Banana checkout, which would skew the measurement:\n${list}\nClose it (or pass --allow-others).`);
+    throw new Error(`Electron is still running from a Fork Pineapple checkout, which would skew the measurement:\n${list}\nClose it (or pass --allow-others).`);
   }
   const osInput = inputMode === 'os' ? createOsInput() : undefined;
   assert.ok(!osInput || osInput.available, '--input os needs Windows or macOS');
@@ -146,7 +146,7 @@ async function main() {
     // --chromium-flags passes switches to Chromium, e.g. "--enable-features=SkiaGraphite", to try one without changing the app.
     const flags = option('--chromium-flags', '').split(' ').filter(Boolean);
     app = await launchElectron({ executable: executable || require('electron'), args: executable ? flags : [...flags, root], cwd: executable ? undefined : root,
-      env: { ...process.env, NODE_BANANA_ELECTRON_USER_DATA: profile, NODE_BANANA_ELECTRON_PORT: String(port) } });
+      env: { ...process.env, FORK_PINEAPPLE_ELECTRON_USER_DATA: profile, FORK_PINEAPPLE_ELECTRON_PORT: String(port) } });
     const { page } = app;
     await app.run(({ dialog }) => { dialog.showMessageBoxSync = () => 1; });
     await app.window();

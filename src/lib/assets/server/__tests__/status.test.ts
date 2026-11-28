@@ -11,7 +11,7 @@ let bridge: ReturnType<typeof installBridge>;
 
 beforeEach(async () => {
   base = tempDir();
-  process.env.NODE_BANANA_ASSET_LIBRARY = path.join(base, "Library");
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = path.join(base, "Library");
   bridge = installBridge(path.join(base, "OS Trash"));
   await __resetAssetLibraryForTests();
 });
@@ -20,7 +20,7 @@ afterEach(async () => {
   vi.restoreAllMocks();
   await __resetAssetLibraryForTests();
   bridge.remove();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   fs.rmSync(base, { recursive: true, force: true });
 });
 
@@ -85,11 +85,11 @@ describe("getLibraryStatus when the library is off", () => {
 
     // A folder the env names that can't be created: a file stands where its parent should be.
     fs.writeFileSync(path.join(base, "not-a-folder"), "x");
-    process.env.NODE_BANANA_ASSET_LIBRARY = path.join(base, "not-a-folder", "Library");
+    process.env.FORK_PINEAPPLE_ASSET_LIBRARY = path.join(base, "not-a-folder", "Library");
     await __resetAssetLibraryForTests();
     expect(await getLibraryStatus()).toMatchObject({ available: false, reasonCode: "unwritable" });
 
-    process.env.NODE_BANANA_ASSET_LIBRARY = "relative/Library";
+    process.env.FORK_PINEAPPLE_ASSET_LIBRARY = "relative/Library";
     await __resetAssetLibraryForTests();
     expect(await getLibraryStatus()).toMatchObject({ available: false, reasonCode: "unavailable" });
   });

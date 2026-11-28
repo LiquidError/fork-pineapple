@@ -417,12 +417,12 @@ export function TemplateExplorerView({
               >
                 <DialogEyebrow>Community Workflows</DialogEyebrow>
                 <a
-                  href="https://discord.com/invite/89Nr6EKkTf"
+                  href="https://github.com/LiquidError/fork-pineapple/issues"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono text-[11px] leading-4 tracking-eyebrow uppercase text-neutral-400 hover:text-neutral-100 transition-colors whitespace-nowrap"
                 >
-                  Share yours on Discord
+                  Share yours in an issue
                 </a>
               </div>
 

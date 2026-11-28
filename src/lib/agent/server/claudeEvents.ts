@@ -197,7 +197,7 @@ export class ClaudeEventMapper {
       events.push(
         this.error(
           "harness_error",
-          `Node Banana's tools failed to load in Claude Code (missing: ${missing.join(", ")}). ` +
+          `Fork Pineapple's tools failed to load in Claude Code (missing: ${missing.join(", ")}). ` +
             "The turn was stopped before the model could act without them.",
         ),
       );

@@ -67,7 +67,7 @@ describe("validateWorkflowPath (Windows)", () => {
       resolved: "C:\\Users\\me\\proj\\generations",
     });
     expect(check("C:/Users/me/proj")).toEqual({ valid: true, resolved: "C:\\Users\\me\\proj" });
-    expect(check("D:\\Library\\Node Banana\\")).toEqual({ valid: true, resolved: "D:\\Library\\Node Banana" });
+    expect(check("D:\\Library\\Fork Pineapple\\")).toEqual({ valid: true, resolved: "D:\\Library\\Fork Pineapple" });
   });
 
   it("accepts UNC shares", () => {

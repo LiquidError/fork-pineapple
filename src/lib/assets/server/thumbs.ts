@@ -10,7 +10,7 @@
  * open (an open handle blocks renames and deletes on Windows).
  *
  * Video and 3D thumbnails come from a poster the browser captures and
- * uploads (`.nodebanana/posters/<sha256>.webp`): Node has no video decoder.
+ * uploads (`.fork-pineapple/posters/<sha256>.webp`): Node has no video decoder.
  *
  * An image asset's file sharp can't decode at all is reported through
  * `onUndecodable`, and the facade checks whether its records are unreadable

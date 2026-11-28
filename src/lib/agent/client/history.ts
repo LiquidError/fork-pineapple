@@ -12,7 +12,7 @@
 import type { AgentHarnessId, AgentUIMessage } from "../types";
 import { builtWorkflows, outputWithoutGraph } from "./messages";
 
-export const AGENT_HISTORY_KEY = "node-banana-agent-conversations";
+export const AGENT_HISTORY_KEY = "fork-pineapple-agent-conversations";
 export const MAX_CONVERSATIONS = 50;
 /** Characters of JSON, well inside a typical 5MB localStorage quota shared with the rest of the app. */
 export const HISTORY_BUDGET = 2_000_000;

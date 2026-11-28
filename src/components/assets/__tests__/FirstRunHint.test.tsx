@@ -21,9 +21,9 @@ import { FIRST_RUN_KEY, watchFirstRecording } from "../FirstRunHint";
 
 const status = (overrides: Partial<LibraryStatus> = {}): LibraryStatus => ({
   available: true,
-  root: "/Users/me/Pictures/Node Banana",
+  root: "/Users/me/Pictures/Fork Pineapple",
   source: "default",
-  defaultRoot: "/Users/me/Pictures/Node Banana",
+  defaultRoot: "/Users/me/Pictures/Fork Pineapple",
   cacheDir: "/c",
   platform: "darwin",
   synced: null,
@@ -86,14 +86,14 @@ describe("first-run hint", () => {
 
     record(inLibrary);
     expect(sonner.custom).toHaveBeenCalledTimes(1);
-    expect(shownRoot()).toBe("/Users/me/Pictures/Node Banana");
+    expect(shownRoot()).toBe("/Users/me/Pictures/Fork Pineapple");
   });
 
   it("names the library where it is now, if it was switched after the page loaded", () => {
     watchFirstRecording(status());
-    recorder.status = status({ root: "/Volumes/Work/Node Banana", empty: false });
+    recorder.status = status({ root: "/Volumes/Work/Fork Pineapple", empty: false });
     record();
-    expect(shownRoot()).toBe("/Volumes/Work/Node Banana");
+    expect(shownRoot()).toBe("/Volumes/Work/Fork Pineapple");
   });
 
   it("still shows once per page when web storage is blocked", () => {

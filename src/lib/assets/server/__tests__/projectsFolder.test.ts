@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * The Node Banana folder's projects through the facade: the registry a page
+ * The Fork Pineapple folder's projects through the facade: the registry a page
  * load reports into, adopting the old workflows folder, bringing projects
  * in (use, move, leave), the projects move job, the auto-index, the offer
  * and new-project folder names.
@@ -42,12 +42,21 @@ beforeEach(async () => {
   base = tempDir("nb-folder-");
   home = path.join(base, "home");
   fs.mkdirSync(home);
-  defaultRoot = path.join(home, "Documents", "Node Banana");
-  registryFile = path.join(home, ".node-banana", "projects.json");
+  defaultRoot = path.join(home, "Documents", "Fork Pineapple");
+  registryFile = path.join(home, ".fork-pineapple", "projects.json");
   bridge = installBridge(path.join(base, "OS Trash"));
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   // No env override: the default root under a fake home, so it can be switched and moved.
-  await __resetAssetLibraryForTests({ pathContext: { platform: process.platform, env: {}, homedir: home } });
+  // On Windows, pin the Documents known folder too; otherwise the test would
+  // write into the real %USERPROFILE%\Documents.
+  await __resetAssetLibraryForTests({
+    pathContext: {
+      platform: process.platform,
+      env: process.platform === "win32" ? { USERPROFILE: home, LOCALAPPDATA: path.join(home, "AppData", "Local") } : {},
+      homedir: home,
+      winDocumentsDir: process.platform === "win32" ? path.join(home, "Documents") : undefined,
+    },
+  });
 });
 
 afterEach(async () => {
@@ -99,7 +108,7 @@ describe("the projects move", () => {
     const job = await finished((await bringInProjects({ dirs: [source], mode: "move" })).job);
     const dest = path.join(defaultRoot, "Cats");
     expect(job).toMatchObject({ type: "projects", state: "done", moved: [{ from: source, to: dest }] });
-    expect(job.message).toBe("Moved 1 project into Node Banana.");
+    expect(job.message).toBe("Moved 1 project into Fork Pineapple.");
     expect(job.total).toBe(3);
     expect(fs.existsSync(source)).toBe(false);
     expect(fs.readFileSync(path.join(dest, "inputs", "deep", "ref.txt"), "utf8")).toBe("reference");
@@ -111,7 +120,7 @@ describe("the projects move", () => {
     expect(await library.runs.referencedFile(sha256(bytes))).toMatchObject({ path: path.join(dest, "generations", recorded.filename) });
     expect((await readRegistry(registryFile)).projects.map((entry) => entry.dir)).toEqual([dest]);
 
-    // Listed as a project of the Node Banana folder now
+    // Listed as a project of the Fork Pineapple folder now
     const overview = await listProjects();
     expect(overview.projects).toMatchObject([{ dir: dest, name: "Cats", relativePath: "Cats", inRoot: true }]);
     expect(overview.elsewhere).toBeNull();
@@ -132,10 +141,10 @@ describe("the projects move", () => {
       [other, "Project 3"],
     ]);
     expect(fs.existsSync(path.join(defaultRoot, "Project 2", "Nested", "Nested.json"))).toBe(true);
-    expect(job.message).toBe("Moved 2 projects into Node Banana.");
+    expect(job.message).toBe("Moved 2 projects into Fork Pineapple.");
   });
 
-  it("refuses a folder that holds the Node Banana folder, and has nothing to do for one inside it", async () => {
+  it("refuses a folder that holds the Fork Pineapple folder, and has nothing to do for one inside it", async () => {
     await getLibraryStatus();
     await expect(bringInProjects({ dirs: [home], mode: "move" })).rejects.toMatchObject({ status: 400 });
     const inside = project(path.join(defaultRoot, "Here"), "Here");
@@ -239,7 +248,7 @@ describe("the projects move", () => {
     expect(fs.existsSync(path.join(source, "Paused.json"))).toBe(true);
     expect((await getAsset(recorded.asset.id))?.file).toEqual({ root: "external", path: path.join(source, "generations", recorded.filename) });
     expect((await readRegistry(registryFile)).projects.map((entry) => entry.dir)).toEqual([source]);
-    expect(fs.existsSync(path.join(defaultRoot, ".nodebanana", PROJECT_MOVE_MARKER))).toBe(false);
+    expect(fs.existsSync(path.join(defaultRoot, ".fork-pineapple", PROJECT_MOVE_MARKER))).toBe(false);
   });
 
   // The status call starts the root's initialisation in the background and
@@ -252,7 +261,7 @@ describe("the projects move", () => {
     await __drainAssetLibraryForTests();
     const source = project(path.join(base, "Old", "Half"), "Half", 2);
     const dest = project(path.join(defaultRoot, "Half"), "Half", 1);
-    const marker = path.join(defaultRoot, ".nodebanana", PROJECT_MOVE_MARKER);
+    const marker = path.join(defaultRoot, ".fork-pineapple", PROJECT_MOVE_MARKER);
     fs.writeFileSync(marker, JSON.stringify({ from: source, dest, phase: "copying" }));
     const listed = (await listProjects()).projects.map((known) => known.dir);
     expect(listed).not.toContain(dest);
@@ -267,7 +276,7 @@ describe("the projects move", () => {
     await getLibraryStatus();
     const source = project(path.join(base, "Old", "Kept"), "Kept");
     const dest = project(path.join(defaultRoot, "Kept"), "Kept");
-    const marker = path.join(defaultRoot, ".nodebanana", PROJECT_MOVE_MARKER);
+    const marker = path.join(defaultRoot, ".fork-pineapple", PROJECT_MOVE_MARKER);
     fs.writeFileSync(marker, JSON.stringify({ from: source, dest, phase: "relocated" }));
     await recoverProjectMove(defaultRoot);
     expect(fs.existsSync(path.join(dest, "Kept.json"))).toBe(true);
@@ -306,7 +315,7 @@ describe("reportProjects", () => {
     expect((await readRegistry(registryFile)).adoption.done).toBe(false);
   });
 
-  it("makes the old workflows folder the Node Banana folder when nothing is saved yet", async () => {
+  it("makes the old workflows folder the Fork Pineapple folder when nothing is saved yet", async () => {
     const workflows = path.join(base, "My Workflows");
     project(path.join(workflows, "One"), "One");
     const result = await reportProjects({ workflowsDir: workflows, projects: [] });
@@ -399,7 +408,7 @@ describe("bringing projects in", () => {
 
     const overview = await listProjects();
     expect(overview.projects).toMatchObject([{ dir: kept, inRoot: false, relativePath: null, mediaCount: 2 }]);
-    expect(overview.elsewhere).toMatchObject({ count: 1, groups: [{ label: "../Kept".replace("..", path.join(base)), count: 1 }] });
+    expect(overview.elsewhere).toMatchObject({ count: 1, groups: [{ label: path.join(base, "Kept"), count: 1 }] });
 
     // Nothing changed: reporting it again starts no job
     await reportProjects({ projects: [{ dir: kept }] });
@@ -423,7 +432,7 @@ describe("the offer and folder names", () => {
     expect((await listProjects()).offerDismissed).toBe(true);
   });
 
-  it("names a new project's folder in the Node Banana folder", async () => {
+  it("names a new project's folder in the Fork Pineapple folder", async () => {
     await getLibraryStatus();
     fs.mkdirSync(path.join(defaultRoot, "Cats"), { recursive: true });
     expect(await getProjectFolderName("Cats")).toEqual({ folder: "Cats 2", path: path.join(defaultRoot, "Cats 2"), taken: true });

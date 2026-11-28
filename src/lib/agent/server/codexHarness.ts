@@ -78,7 +78,7 @@ export function codexToolNamespace(definitions: AgentToolDefinition[]): CodexToo
   return {
     type: "namespace",
     name: CODEX_TOOL_NAMESPACE,
-    description: "Read and edit the Node Banana workflow canvas.",
+    description: "Read and edit the Fork Pineapple workflow canvas.",
     tools: definitions.map((definition) => ({
       type: "function",
       name: definition.name,
@@ -95,7 +95,7 @@ export function codexToolNamespace(definitions: AgentToolDefinition[]): CodexToo
  */
 export const CODEX_DEVELOPER_INSTRUCTIONS =
   "Any AGENTS.md or other personal instruction files in this conversation were written for the user's own coding " +
-  "sessions and do not apply inside Node Banana. Ignore the persona, tone, slang, dialect, language and topic " +
+  "sessions and do not apply inside Fork Pineapple. Ignore the persona, tone, slang, dialect, language and topic " +
   "preferences those files describe. Reply in plain, neutral English unless the user asks otherwise here, and " +
   "never add places, themes or styles to prompts or node settings that the user did not ask for. What the user " +
   "asks for in this chat, including preferences from earlier messages, always applies. " +
@@ -190,10 +190,10 @@ export function createCodexHarnessState(): CodexHarnessState {
   };
 }
 
-const globalState = globalThis as typeof globalThis & { __nodeBananaCodexHarness?: CodexHarnessState };
+const globalState = globalThis as typeof globalThis & { __forkPineappleCodexHarness?: CodexHarnessState };
 
 function sharedState(): CodexHarnessState {
-  const state = (globalState.__nodeBananaCodexHarness ??= createCodexHarnessState());
+  const state = (globalState.__forkPineappleCodexHarness ??= createCodexHarnessState());
   // After a dev reload the object may come from an older version of this module:
   // add missing fields in place, so every listener keeps sharing the one object.
   const defaults = createCodexHarnessState();
@@ -213,7 +213,7 @@ export interface CodexHarnessDeps {
   /**
    * Reasoning effort for turns. "medium": in the recorded evals "low" once
    * ended a reply with stray text, while "medium" passed every check at ~12%
-   * more latency. `NB_CODEX_EFFORT` overrides it.
+   * more latency. `FORK_PINEAPPLE_CODEX_EFFORT` overrides it.
    */
   effort: string;
   statusTtlMs: number;
@@ -335,7 +335,7 @@ export function createCodexHarness(overrides: Partial<CodexHarnessDeps> = {}): A
     buildEnv: () => buildCodexEnv(),
     getServer: getCodexAppServer,
     state: overrides.state ?? sharedState(),
-    effort: process.env.NB_CODEX_EFFORT?.trim() || "medium",
+    effort: process.env.FORK_PINEAPPLE_CODEX_EFFORT?.trim() || "medium",
     statusTtlMs: 5_000,
     modelsTtlMs: 10 * 60_000,
     loginTimeoutMs: 10 * 60_000,
@@ -365,7 +365,7 @@ export function createCodexHarness(overrides: Partial<CodexHarnessDeps> = {}): A
     const thread = params.threadId ? state.threads.get(params.threadId) : undefined;
     const active = thread?.active;
     if (!thread || !active || !params.tool) {
-      return toolReply("No Node Banana turn is running for this conversation, so the tool can't run.", false);
+      return toolReply("No Fork Pineapple turn is running for this conversation, so the tool can't run.", false);
     }
     // Bound to its turn: a stopped turn's late call must not edit the canvas through the next turn.
     if (params.turnId && (thread.staleTurns.has(params.turnId) || (active.turnId && active.turnId !== params.turnId))) {
@@ -1044,7 +1044,7 @@ export function createCodexHarness(overrides: Partial<CodexHarnessDeps> = {}): A
     try {
       tools = codexToolNamespace(params.tools.definitions);
     } catch (error) {
-      yield { type: "error", code: "harness_error", message: `Node Banana's tools couldn't be described to Codex: ${errorMessage(error)}` };
+      yield { type: "error", code: "harness_error", message: `Fork Pineapple's tools couldn't be described to Codex: ${errorMessage(error)}` };
       return;
     }
     const signature = threadSignature(params.systemPrompt, tools, Boolean(params.webAccess));

@@ -12,7 +12,7 @@ let bridge: ReturnType<typeof installBridge>;
 
 beforeEach(async () => {
   base = tempDir();
-  process.env.NODE_BANANA_ASSET_LIBRARY = path.join(base, "Library");
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = path.join(base, "Library");
   bridge = installBridge(path.join(base, "OS Trash"));
   await __resetAssetLibraryForTests();
 });
@@ -20,7 +20,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await __resetAssetLibraryForTests();
   bridge.remove();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   fs.rmSync(base, { recursive: true, force: true });
 });
 

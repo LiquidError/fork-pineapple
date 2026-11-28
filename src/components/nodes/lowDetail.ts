@@ -14,7 +14,7 @@
  * and nodes read it here, so a pan frame runs no per-node selector.
  *
  * On by default; both the switch and the zoom are in Settings › Canvas,
- * kept in localStorage ("node-banana-low-detail", "node-banana-low-detail-zoom").
+ * kept in localStorage ("fork-pineapple-low-detail", "fork-pineapple-low-detail-zoom").
  * For comparing from the console: __bananaLowDetail(false),
  * __bananaLowDetailZoom(0.3).
  */
@@ -23,8 +23,8 @@ import { useSyncExternalStore } from "react";
 /** Below this zoom the canvas draws nodes at low detail, unless changed. */
 export const LOW_DETAIL_ZOOM = 0.25;
 
-const STORAGE_KEY = "node-banana-low-detail";
-const ZOOM_STORAGE_KEY = "node-banana-low-detail-zoom";
+const STORAGE_KEY = "fork-pineapple-low-detail";
+const ZOOM_STORAGE_KEY = "fork-pineapple-low-detail-zoom";
 
 function readEnabled(): boolean {
   try {

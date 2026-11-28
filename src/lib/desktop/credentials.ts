@@ -1,7 +1,7 @@
 import type { CredentialName, DesktopCredentials } from '@/types/desktop';
 
-const PROVIDERS = 'node-banana-provider-settings';
-const COMFY = 'node-banana-comfy-settings';
+const PROVIDERS = 'fork-pineapple-provider-settings';
+const COMFY = 'fork-pineapple-comfy-settings';
 export const comfySecretFields = ['cloudApiKey', 'remoteApiKey', 'comfyOrgApiKey', 'cloudUrl', 'localUrl', 'remoteUrl'] as const;
 let memory: DesktopCredentials = {};
 let initialized = false;
@@ -11,7 +11,7 @@ let initialization: Promise<void> | undefined;
 let writes = Promise.resolve();
 const pending: DesktopCredentials = {};
 
-export const isDesktop = () => typeof window !== 'undefined' && !!window.nodeBananaDesktop;
+export const isDesktop = () => typeof window !== 'undefined' && !!window.forkPineappleDesktop;
 export const desktopCredentialsReady = () => !isDesktop() || initialized;
 export const desktopCredential = (name: CredentialName) => memory[name];
 export const desktopCredentialsMigrated = () => migrated;
@@ -48,7 +48,7 @@ export function initializeDesktopCredentials(): Promise<void> {
   initialization = (async () => {
     const legacy = legacyCredentials();
     memory = { ...legacy, ...memory };
-    const bridge = window.nodeBananaDesktop!.credentials;
+    const bridge = window.forkPineappleDesktop!.credentials;
     const result = await bridge.read();
     // The code survives so the dialog can offer a reset only when the store is
     // truly undecryptable, never for a locked keychain or an unwritable file.
@@ -78,7 +78,7 @@ export function saveDesktopCredentials(patch: DesktopCredentials) {
   if (sessionOnly) return;
   // Serialize patches so rapid updates/deletes cannot finish out of order.
   writes = writes.then(async () => {
-    const result = await window.nodeBananaDesktop!.credentials.write(patch);
+    const result = await window.forkPineappleDesktop!.credentials.write(patch);
     if (!result.ok) throw new Error(result.error);
     for (const [key, value] of Object.entries(patch)) {
       if (pending[key as CredentialName] === value) delete pending[key as CredentialName];
@@ -90,7 +90,7 @@ export function saveDesktopCredentials(patch: DesktopCredentials) {
 export async function importDesktopEnvironment() {
   await initializeDesktopCredentials();
   await writes;
-  const result = await window.nodeBananaDesktop!.credentials.importEnvironment();
+  const result = await window.forkPineappleDesktop!.credentials.importEnvironment();
   if (!result.ok) throw new Error(result.error);
   if (result.value.cancelled) return result.value;
   // Edits made while the picker was open still win in renderer memory.

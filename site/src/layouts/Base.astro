@@ -4,27 +4,29 @@ import "../styles/global.css";
 import { version } from "../lib/release";
 
 // Astro.site comes from astro.config.mjs (SITE_URL or the production domain).
-const site = Astro.site ?? new URL("https://nodebanana.app");
+const site = Astro.site ?? new URL("https://forkpineapple.app");
 const pageUrl = new URL(Astro.url.pathname, site).href;
 const ogImage = new URL("/assets/og.png", site).href;
 
-const title = "Node Banana: free, open source generative media canvas for Mac and Windows";
+const title = "Fork Pineapple: an experimental, open source AI workflow canvas";
 const description =
-  "Node Banana is a free, open source generative media canvas for Mac and Windows. Bring your own API keys and generate images, video, audio and 3D on one node graph, with an agent that builds workflows for you.";
+  "Fork Pineapple is an experimental, open-source fork of Node Banana: a node-based canvas for AI image, video, audio, 3D and text workflows. Bring your own API keys, or build it from source and make it yours.";
 
-// What search engines show beside the result: a free desktop app, its platforms, where it comes from.
+// What search engines show beside the result: an open-source project, where it
+// comes from, and how to get the code.
 const structuredData = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Node Banana",
+  name: "Fork Pineapple",
+  alternateName: "A fork of Node Banana",
   url: site.href,
   description,
   applicationCategory: "MultimediaApplication",
-  operatingSystem: "macOS 13 or later (Apple Silicon), Windows 10 or later (x64)",
+  operatingSystem: "macOS 13 or later (Apple Silicon), Windows 10 or later (x64), or any OS that runs Node.js",
   softwareVersion: version,
-  downloadUrl: [new URL("/download/mac", site).href, new URL("/download/windows", site).href],
+  codeRepository: "https://github.com/LiquidError/fork-pineapple",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-  license: "https://github.com/shrimbly/node-banana/blob/master/LICENSE",
+  license: "https://github.com/LiquidError/fork-pineapple/blob/develop/LICENSE",
   screenshot: ogImage,
   image: ogImage,
   featureList: [
@@ -33,9 +35,9 @@ const structuredData = {
     "An agent that builds and edits workflows on your Claude Code or Codex subscription",
     "ComfyUI workflows run as nodes",
     "Every generated asset saved and browsable in an asset library",
-    "Automatic updates on Mac and Windows",
+    "Runs from source; the desktop app can be built locally",
   ],
-  sameAs: ["https://github.com/shrimbly/node-banana", "https://discord.com/invite/89Nr6EKkTf", "https://node-banana-docs.vercel.app/"],
+  sameAs: ["https://github.com/LiquidError/fork-pineapple"],
 };
 ---
 <!DOCTYPE html>
@@ -49,27 +51,27 @@ const structuredData = {
   <meta name="theme-color" content="#0a0a0a">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Node Banana">
+  <meta property="og:site_name" content="Fork Pineapple">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Node Banana">
-  <meta property="og:description" content="Free, open source, bring your own key. A generative media canvas for Mac and Windows.">
+  <meta property="og:title" content="Fork Pineapple">
+  <meta property="og:description" content="An experimental, open-source fork of Node Banana. Bring your own key, build it from source, make it yours.">
   <link rel="canonical" href={pageUrl}>
   <meta property="og:url" content={pageUrl}>
   <meta property="og:image" content={ogImage}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Node Banana app window: a car photo feeds Generate Image and Generate Video nodes, above the NODE BANANA wordmark.">
+  <meta property="og:image:alt" content="The Fork Pineapple pineapple icon beside the Fork Pineapple wordmark on a dark background.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Node Banana">
-  <meta name="twitter:description" content="Free, open source, bring your own key. A generative media canvas for Mac and Windows.">
+  <meta name="twitter:title" content="Fork Pineapple">
+  <meta name="twitter:description" content="An experimental, open-source fork of Node Banana. Bring your own key, build it from source, make it yours.">
   <meta name="twitter:image" content={ogImage}>
-  <meta name="twitter:image:alt" content="The Node Banana app window: a car photo feeds Generate Image and Generate Video nodes, above the NODE BANANA wordmark.">
+  <meta name="twitter:image:alt" content="The Fork Pineapple pineapple icon beside the Fork Pineapple wordmark on a dark background.">
 
   <link rel="sitemap" href="/sitemap-index.xml">
-  <link rel="alternate" type="text/plain" href="/llms.txt" title="Node Banana for language models">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="Fork Pineapple for language models">
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)}></script>
-  <link rel="icon" type="image/png" href="/assets/banana.png">
-  <link rel="apple-touch-icon" href="/assets/banana.png">
+  <link rel="icon" type="image/png" href="/assets/fork-pineapple-icon.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

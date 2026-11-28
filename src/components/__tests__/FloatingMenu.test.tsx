@@ -279,8 +279,8 @@ describe("FloatingMenu", () => {
         "API keys",
         "Welcome screen",
         "Keyboard shortcuts",
-        "Discord",
-        "Made by Willie",
+        "GitHub",
+        "Upstream: Node Banana",
       ]);
     });
 
@@ -401,16 +401,16 @@ describe("FloatingMenu", () => {
       expect(screen.getByTestId("shortcuts-dialog")).toBeInTheDocument();
     });
 
-    it("links to Discord and to Willie in new tabs", () => {
+    it("links to GitHub and the upstream project in new tabs", () => {
       render(<FloatingMenu />);
       openMenu();
-      const discord = menuItem(/Discord/);
-      expect(discord).toHaveAttribute("href", "https://discord.com/invite/89Nr6EKkTf");
-      expect(discord).toHaveAttribute("target", "_blank");
-      expect(discord).toHaveAttribute("rel", "noopener noreferrer");
-      const willie = menuItem(/Made by Willie/);
-      expect(willie).toHaveAttribute("href", "https://x.com/ReflctWillie");
-      expect(willie).toHaveAttribute("target", "_blank");
+      const github = menuItem(/GitHub/);
+      expect(github).toHaveAttribute("href", "https://github.com/LiquidError/fork-pineapple");
+      expect(github).toHaveAttribute("target", "_blank");
+      expect(github).toHaveAttribute("rel", "noopener noreferrer");
+      const upstream = menuItem(/Upstream: Node Banana/);
+      expect(upstream).toHaveAttribute("href", "https://github.com/shrimbly/node-banana");
+      expect(upstream).toHaveAttribute("target", "_blank");
     });
   });
 

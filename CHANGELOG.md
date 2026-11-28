@@ -1,8 +1,26 @@
 # Changelog
 
-All notable changes to Node Banana will be documented in this file.
+All notable changes to Fork Pineapple will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [Fork] - 2026-11-28
+
+Forked from Node Banana 2.3.0 at
+[`6ab9ae89`](https://github.com/shrimbly/node-banana/commit/6ab9ae89).
+
+### Changed
+
+- Renamed the public identity to Fork Pineapple (`forkpineapple.app`).
+- Updated repository, issue and website links to this fork.
+- Added `NOTICE` and `THIRD_PARTY_NOTICES.md`; documented the AGPL-3.0
+  background-removal component.
+- Disabled the upstream community-workflow catalog by default; set
+  `COMMUNITY_WORKFLOWS_API_URL` to use your own endpoint.
+- Desktop update checks now target this fork's GitHub Releases.
+
+The entries below this point are the upstream Node Banana history at the fork
+point, kept for attribution and reference.
 
 ## [2.3.0] - 2026-10-24
 

@@ -39,7 +39,7 @@ const KEPT_AGENT = { ok: false, reason: "The agent is still working", kept: true
  * tabs after a restart, and the copy tab should still be found then. An
  * entry only ever points at a tab that is open, so a stale one is harmless.
  */
-export const OPENED_COPIES_KEY = "node-banana-assets-opened-copies";
+export const OPENED_COPIES_KEY = "fork-pineapple-assets-opened-copies";
 const OPENED_COPIES_LIMIT = 50;
 let openedCopies: Map<string, string> | null = null;
 /** One open per run or project at a time; a second click waits for the first. */

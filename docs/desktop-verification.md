@@ -57,7 +57,7 @@ The large-workflow harness now supplies a file by path through the editor's drop
 
 The final icon/layout rebuild passed the isolated production TypeScript build and packaged visual checks in a clean profile. The broader functional results below were obtained during the foundation, recovery and environment-import work; they were not repeated for these visual changes.
 
-Native controls were tested with `cliclick` against an app copied from the final read-only DMG into a temporary Applications directory, after ejecting the image. The app ran with only system tools on PATH and no developer provider environment variables. Test profiles were isolated from the normal Node Banana profile.
+Native controls were tested with `cliclick` against an app copied from the final read-only DMG into a temporary Applications directory, after ejecting the image. The app ran with only system tools on PATH and no developer provider environment variables. Test profiles were isolated from the normal Fork Pineapple profile.
 
 The packaged provider check made a real Google LLM request with a synthetic key and received the expected authentication error. **A successful request with a valid tester-entered credential is still pending:** no test credential was supplied. No successful generation or provider billing has been claimed.
 
@@ -82,8 +82,8 @@ A subsequent user run passed input validation and created a Replicate prediction
 ## Release checksums (SHA-256)
 
 ```text
-ec98e2492668d0fa543817ea41cf6971f3731bb47d648484fcbf151b5bc0e644  Node Banana-1.9.0-arm64.dmg
-309fb12b0ca2c7338f3389dd6dcacfb8e8de6ce73ba058bd1560a59a0c7d8884  Node Banana-1.9.0-arm64.zip
+ec98e2492668d0fa543817ea41cf6971f3731bb47d648484fcbf151b5bc0e644  Fork Pineapple-1.9.0-arm64.dmg
+309fb12b0ca2c7338f3389dd6dcacfb8e8de6ce73ba058bd1560a59a0c7d8884  Fork Pineapple-1.9.0-arm64.zip
 ```
 
 The app remains unsigned and unnotarised. Installation and tester steps are in [desktop-preview.md](desktop-preview.md).

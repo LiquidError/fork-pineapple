@@ -9,7 +9,7 @@ import { validateWorkflowPath } from "@/utils/pathValidation";
 
 export const maxDuration = 300; // 5 minute timeout for large image operations
 
-// Both handlers answer only Node Banana's own page (see guard.ts).
+// Both handlers answer only Fork Pineapple's own page (see guard.ts).
 
 const IMAGES_FOLDER = "inputs";
 const LEGACY_IMAGES_FOLDER = ".images"; // For backward compatibility

@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { buildClaudeEnv, buildCodexEnv, isAllowedForCodex, isStrippedForClaude, NODE_BANANA_VERSION } from "../env";
+import { buildClaudeEnv, buildCodexEnv, isAllowedForCodex, isStrippedForClaude, FORK_PINEAPPLE_VERSION } from "../env";
 
 /** Everything that could make Claude Code bill something other than the user's subscription. */
 const CLAUDE_BILLING_VARIABLES = [
@@ -34,7 +34,7 @@ const CLAUDE_BILLING_VARIABLES = [
   "GOOGLE_APPLICATION_CREDENTIALS",
 ];
 
-/** Set when Node Banana itself runs inside a Claude Code session (as in this repo's dev shells). */
+/** Set when Fork Pineapple itself runs inside a Claude Code session (as in this repo's dev shells). */
 const NESTED_SESSION_VARIABLES = [
   "CLAUDECODE",
   "CLAUDE_CODE_ENTRYPOINT",
@@ -96,7 +96,7 @@ const KEEP_FOR_CLAUDE: Record<string, string> = {
   NODE_EXTRA_CA_CERTS: "/certs/ca.pem",
   SSL_CERT_FILE: "/certs/ca.pem",
   CODEX_CA_CERTIFICATE: "/certs/corp.pem",
-  NB_CLAUDE_BIN: "/opt/claude",
+  FORK_PINEAPPLE_CLAUDE_BIN: "/opt/claude",
 };
 
 function fill(names: string[]): Record<string, string> {
@@ -137,8 +137,8 @@ describe("buildClaudeEnv", () => {
   });
 
   it("identifies the app and turns off auto memory and hyperlinks", () => {
-    expect(env.CLAUDE_AGENT_SDK_CLIENT_APP).toBe(`node-banana/${NODE_BANANA_VERSION}`);
-    expect(NODE_BANANA_VERSION).toMatch(/^\d+\.\d+\.\d+/);
+    expect(env.CLAUDE_AGENT_SDK_CLIENT_APP).toBe(`fork-pineapple/${FORK_PINEAPPLE_VERSION}`);
+    expect(FORK_PINEAPPLE_VERSION).toMatch(/^\d+\.\d+\.\d+/);
     expect(env.CLAUDE_CODE_DISABLE_AUTO_MEMORY).toBe("1");
     expect(env.FORCE_HYPERLINK).toBe("0");
   });
@@ -164,31 +164,31 @@ describe("buildClaudeEnv", () => {
 describe("server.js's loopback stamp secret", () => {
   // server.js sets it on process.env before Next starts; a CLI that could read
   // it could vouch for requests from another machine (sameOrigin.ts).
-  const source = { ...EVERYTHING, NB_AGENT_LOCAL_SECRET: "a".repeat(64), NB_AGENT_ALLOWED_HOSTS: "192.168.4.22" };
+  const source = { ...EVERYTHING, FORK_PINEAPPLE_AGENT_LOCAL_SECRET: "a".repeat(64), FORK_PINEAPPLE_AGENT_ALLOWED_HOSTS: "192.168.4.22" };
 
   it("never reaches the Claude Code child", () => {
-    expect(isStrippedForClaude("NB_AGENT_LOCAL_SECRET")).toBe(true);
+    expect(isStrippedForClaude("FORK_PINEAPPLE_AGENT_LOCAL_SECRET")).toBe(true);
     const env = buildClaudeEnv(source);
-    expect(env).not.toHaveProperty("NB_AGENT_LOCAL_SECRET");
+    expect(env).not.toHaveProperty("FORK_PINEAPPLE_AGENT_LOCAL_SECRET");
     expect(Object.values(env)).not.toContain("a".repeat(64));
   });
 
   it("never reaches the Codex child", () => {
-    expect(isAllowedForCodex("NB_AGENT_LOCAL_SECRET")).toBe(false);
+    expect(isAllowedForCodex("FORK_PINEAPPLE_AGENT_LOCAL_SECRET")).toBe(false);
     const env = buildCodexEnv(source);
-    expect(env).not.toHaveProperty("NB_AGENT_LOCAL_SECRET");
+    expect(env).not.toHaveProperty("FORK_PINEAPPLE_AGENT_LOCAL_SECRET");
     expect(Object.values(env)).not.toContain("a".repeat(64));
   });
 
   it("stays out of both when read from process.env, as in the running server", () => {
-    const before = process.env.NB_AGENT_LOCAL_SECRET;
-    process.env.NB_AGENT_LOCAL_SECRET = "b".repeat(64);
+    const before = process.env.FORK_PINEAPPLE_AGENT_LOCAL_SECRET;
+    process.env.FORK_PINEAPPLE_AGENT_LOCAL_SECRET = "b".repeat(64);
     try {
-      expect(buildClaudeEnv()).not.toHaveProperty("NB_AGENT_LOCAL_SECRET");
-      expect(buildCodexEnv()).not.toHaveProperty("NB_AGENT_LOCAL_SECRET");
+      expect(buildClaudeEnv()).not.toHaveProperty("FORK_PINEAPPLE_AGENT_LOCAL_SECRET");
+      expect(buildCodexEnv()).not.toHaveProperty("FORK_PINEAPPLE_AGENT_LOCAL_SECRET");
     } finally {
-      if (before === undefined) delete process.env.NB_AGENT_LOCAL_SECRET;
-      else process.env.NB_AGENT_LOCAL_SECRET = before;
+      if (before === undefined) delete process.env.FORK_PINEAPPLE_AGENT_LOCAL_SECRET;
+      else process.env.FORK_PINEAPPLE_AGENT_LOCAL_SECRET = before;
     }
   });
 });

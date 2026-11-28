@@ -207,7 +207,7 @@ export function assetEyebrow(asset: Pick<AssetView, "kind" | "origin" | "created
 /** The platform the library's server runs on, else the browser's. */
 export function resolvePlatform(status?: Pick<LibraryStatus, "platform"> | null): string {
   if (status?.platform) return status.platform;
-  if (typeof window !== "undefined" && window.nodeBananaDesktop?.platform) return window.nodeBananaDesktop.platform;
+  if (typeof window !== "undefined" && window.forkPineappleDesktop?.platform) return window.forkPineappleDesktop.platform;
   if (typeof navigator !== "undefined") {
     const agent = navigator.userAgent;
     if (/Mac|iPhone|iPad/.test(agent)) return "darwin";
@@ -224,7 +224,7 @@ export function revealLabel(platform: string): string {
   return "Show in folder";
 }
 
-/** "~/Pictures/Node Banana" → "Pictures › Node Banana": the last two folders, for a one-line hint. */
+/** "~/Pictures/Fork Pineapple" → "Pictures › Fork Pineapple": the last two folders, for a one-line hint. */
 export function shortLibraryPath(root: string): string {
   const parts = root.replace(/[\\/]+$/, "").split(/[\\/]/).filter(Boolean);
   return parts.slice(-2).join(" › ") || root;

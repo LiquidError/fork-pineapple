@@ -9,7 +9,7 @@ function createBackend({ fork, options, entry, onMessage, onDisconnected, diagno
     stopping = true;
     const current = child;
     stopPromise = new Promise((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error('The previous local server has not stopped. Quit Node Banana before retrying.')), 5000);
+      const timer = setTimeout(() => reject(new Error('The previous local server has not stopped. Quit Fork Pineapple before retrying.')), 5000);
       current.once('exit', () => { clearTimeout(timer); resolve(); });
       current.kill();
     });

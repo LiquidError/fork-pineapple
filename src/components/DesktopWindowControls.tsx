@@ -31,7 +31,7 @@ export function DesktopStartupDragRegion() {
  */
 function useDesktopPlatform() {
   const [platform, setPlatform] = useState<string | undefined>();
-  useEffect(() => { setPlatform(window.nodeBananaDesktop?.platform ?? document.documentElement.dataset.desktopPlatform); }, []);
+  useEffect(() => { setPlatform(window.forkPineappleDesktop?.platform ?? document.documentElement.dataset.desktopPlatform); }, []);
   return platform;
 }
 
@@ -46,7 +46,7 @@ function WindowControlButtons({ className, controls }: { className?: string; con
           className={`desktop-window-control ${className}`}
           aria-label={label}
           title={title ?? label}
-          onClick={onClick ?? (() => window.nodeBananaWindow?.[action]())}
+          onClick={onClick ?? (() => window.forkPineappleWindow?.[action]())}
         >
           {glyph}
         </button>
@@ -61,7 +61,7 @@ function MacWindowControls() {
     action, label, className,
     title: action === "toggleFullscreen" ? `${label} (Option-click to zoom)` : undefined,
     onClick: action === "toggleFullscreen"
-      ? (event) => { if (event.altKey) window.nodeBananaWindow?.toggleMaximize(); else window.nodeBananaWindow?.toggleFullscreen(); }
+      ? (event) => { if (event.altKey) window.forkPineappleWindow?.toggleMaximize(); else window.forkPineappleWindow?.toggleFullscreen(); }
       : undefined,
     glyph: <span className="desktop-window-control-dot"><svg viewBox="0 0 14 14" aria-hidden="true"><path d={icon} /></svg></span>,
   }));
@@ -75,7 +75,7 @@ function MacWindowControls() {
  */
 function WindowsWindowControls() {
   const [maximized, setMaximized] = useState(false);
-  useEffect(() => window.nodeBananaWindow?.onMaximized?.(setMaximized), []);
+  useEffect(() => window.forkPineappleWindow?.onMaximized?.(setMaximized), []);
   const glyph = (path: string) => <svg viewBox="0 0 10 10" aria-hidden="true"><path d={path} /></svg>;
   const controls: WindowControl[] = [
     { action: "minimize", label: "Minimise window", className: "desktop-window-minimize", glyph: glyph(windowsGlyphs.minimize) },

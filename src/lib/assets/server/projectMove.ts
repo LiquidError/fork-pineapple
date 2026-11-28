@@ -1,5 +1,5 @@
 /**
- * Moving project folders into the Node Banana folder (the "projects" job).
+ * Moving project folders into the Fork Pineapple folder (the "projects" job).
  *
  * One project at a time: copy the folder to `<root>/<name>` (numbered past
  * a taken name), checking every file's size; copy again whatever changed
@@ -11,7 +11,7 @@
  * between files and removes the copy of the project in progress; projects
  * already moved stay moved.
  *
- * The project in progress is named in `<root>/.nodebanana/project-move.json`
+ * The project in progress is named in `<root>/.fork-pineapple/project-move.json`
  * (from, dest, phase), so a copy cut short by quitting is never listed or
  * indexed, and is removed at the next start while its source is still there.
  */
@@ -28,7 +28,7 @@ import type { AssetLibrary } from "./library";
 import type { ProjectRegistry } from "./registry";
 import { normaliseProjectDir } from "./validate";
 
-/** In the Node Banana folder's data folder: the project a move is copying or has just relocated. */
+/** In the Fork Pineapple folder's data folder: the project a move is copying or has just relocated. */
 export const PROJECT_MOVE_MARKER = "project-move.json";
 
 /** `copying`: the copy isn't whole and nothing points at it yet. `relocated`: the library follows the copy. */
@@ -45,7 +45,7 @@ const RESCAN_PASSES = 3;
 
 export interface ProjectsMoveDeps {
   library: AssetLibrary;
-  /** The Node Banana folder. */
+  /** The Fork Pineapple folder. */
   root: string;
   registry: ProjectRegistry;
   platform?: NodeJS.Platform;
@@ -61,7 +61,7 @@ interface Entry {
 
 /**
  * Checks and normalises the folders of a move: absolute, existing folders,
- * outside the Node Banana folder and not holding it, and nothing but a
+ * outside the Fork Pineapple folder and not holding it, and nothing but a
  * project (never a personal folder such as Downloads, or one holding other
  * files: the move deletes the original); a folder inside another in the
  * list moves with it, so only the outermost are kept.
@@ -84,9 +84,9 @@ export async function normaliseMoveDirs(
     if (seen.has(key)) continue;
     seen.add(key);
     if (isInsideRoot(dir, root, { platform, allowEqual: true })) {
-      throw new LibraryError(`"${dir}" holds the Node Banana folder, so it can't move into it.`, 400, "bad_request");
+      throw new LibraryError(`"${dir}" holds the Fork Pineapple folder, so it can't move into it.`, 400, "bad_request");
     }
-    // Already in the Node Banana folder: nothing to move.
+    // Already in the Fork Pineapple folder: nothing to move.
     if (isInsideRoot(root, dir, { platform })) continue;
     let stat: import("fs").Stats;
     try {
@@ -248,14 +248,14 @@ async function claimDestination(root: string, dir: string): Promise<string> {
       if (errnoCode(error) !== "EEXIST") throw error;
     }
   }
-  throw new LibraryError(`There's no free folder name for "${base}" in the Node Banana folder.`, 409, "conflict");
+  throw new LibraryError(`There's no free folder name for "${base}" in the Fork Pineapple folder.`, 409, "conflict");
 }
 
 function plural(count: number, one: string, many: string): string {
   return `${count} ${count === 1 ? one : many}`;
 }
 
-/** Moves each folder into the Node Banana folder in turn; see the file comment. */
+/** Moves each folder into the Fork Pineapple folder in turn; see the file comment. */
 export async function runProjectsMove(ctx: JobContext, deps: ProjectsMoveDeps, dirs: readonly string[]): Promise<string> {
   const { library, root, registry } = deps;
   await library.ready();

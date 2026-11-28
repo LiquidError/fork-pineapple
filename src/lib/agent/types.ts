@@ -1,5 +1,5 @@
 /**
- * Node Banana agent: shared contracts.
+ * Fork Pineapple agent: shared contracts.
  *
  * The agent is a chat window on the canvas. Each turn runs on the user's own
  * Claude Code or Codex (ChatGPT) login through the official CLI, never on API

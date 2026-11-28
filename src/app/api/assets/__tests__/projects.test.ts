@@ -20,7 +20,7 @@ import { POST as report } from "../projects/report/route";
 import { GET as list } from "../projects/route";
 import { jobStatus, page, unvouch, vouch } from "./support";
 
-const ROOT = path.resolve("/tmp-nb-assets", "Node Banana");
+const ROOT = path.resolve("/tmp-nb-assets", "Fork Pineapple");
 const OLD = path.resolve("/tmp-nb-assets", "Old");
 
 beforeEach(vouch);

@@ -1,5 +1,5 @@
 // Reports canvas smoothness from a Chromium trace: one written by
-// NODE_BANANA_PERF_TRACE during real use, or kept by the perf runner
+// FORK_PINEAPPLE_PERF_TRACE during real use, or kept by the perf runner
 // (--keep-traces). See docs/canvas-performance.md.
 //   npm run perf:analyze -- <trace.json> [--json <report.json>]
 const fs = require('node:fs');

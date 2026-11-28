@@ -22,9 +22,9 @@
  *   COMFY_SMOKE_MODE   cloud | local | remote          (default cloud)
  *   COMFY_SMOKE_URL    base URL                        (default per mode)
  *   COMFY_SMOKE_KEY    API key; required for cloud
- *   COMFY_SMOKE_BASE   Node Banana dev server          (default localhost:3000)
+ *   COMFY_SMOKE_BASE   Fork Pineapple dev server          (default localhost:3000)
  *
- * `run` drives Node Banana's own API routes rather than the engine directly, so
+ * `run` drives Fork Pineapple's own API routes rather than the engine directly, so
  * it exercises the same path the browser does — the import pipeline, the run
  * graph builder, and output collection included.
  */
@@ -79,7 +79,7 @@ const MODE = flag("mode", process.env.COMFY_SMOKE_MODE || "cloud");
 const DEFAULT_URL = MODE === "cloud" ? "https://cloud.comfy.org" : "http://127.0.0.1:8188";
 const ENGINE_URL = (flag("url", process.env.COMFY_SMOKE_URL || DEFAULT_URL)).replace(/\/+$/, "");
 const KEY = flag("key", process.env.COMFY_SMOKE_KEY || "");
-const NB_BASE = (flag("base", process.env.COMFY_SMOKE_BASE || "http://localhost:3000")).replace(/\/+$/, "");
+const FORK_PINEAPPLE_BASE = (flag("base", process.env.COMFY_SMOKE_BASE || "http://localhost:3000")).replace(/\/+$/, "");
 // A stock ComfyUI has no /api/v2 routes, so only Cloud gets the SDK engine
 // unless the caller says the endpoint is proxied.
 const USE_SDK = MODE === "cloud" || has("api-v2");
@@ -94,7 +94,7 @@ const nbHeaders = () => ({
   ...(KEY ? { "X-Comfy-Api-Key": KEY, "X-Comfy-Org-Key": KEY } : {}),
 });
 
-/** Auth for a direct call to the engine, bypassing Node Banana. */
+/** Auth for a direct call to the engine, bypassing Fork Pineapple. */
 const engineHeaders = () =>
   KEY ? (USE_SDK ? { Authorization: `Bearer ${KEY}` } : { "X-API-Key": KEY }) : {};
 
@@ -249,7 +249,7 @@ function textFor(input) {
 }
 
 async function nb(path, body, timeoutMs) {
-  const res = await fetch(`${NB_BASE}${path}`, {
+  const res = await fetch(`${FORK_PINEAPPLE_BASE}${path}`, {
     method: "POST",
     headers: nbHeaders(),
     body: JSON.stringify(body),
@@ -371,7 +371,7 @@ async function run() {
   const timeoutMs = Number(flag("timeout-ms", 900_000));
 
   console.log(`Running ${ids.length} blueprint(s) against ${ENGINE_URL} (${MODE})`);
-  console.log(`through Node Banana at ${NB_BASE}\n`);
+  console.log(`through Fork Pineapple at ${FORK_PINEAPPLE_BASE}\n`);
 
   const results = [];
   for (const id of ids) {
@@ -404,7 +404,7 @@ Options
   --mode cloud|local|remote   engine kind                (COMFY_SMOKE_MODE, default cloud)
   --url  <base>               engine URL                 (COMFY_SMOKE_URL)
   --key  <key>                engine API key             (COMFY_SMOKE_KEY)
-  --base <url>                Node Banana dev server     (COMFY_SMOKE_BASE, default :3000)
+  --base <url>                Fork Pineapple dev server     (COMFY_SMOKE_BASE, default :3000)
   --only a,b                  run just these blueprints
   --timeout-ms <n>            per-run limit              (default 900000)
   --api-v2                    local/remote endpoint speaks Comfy API v2

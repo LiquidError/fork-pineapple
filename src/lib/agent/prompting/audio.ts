@@ -21,7 +21,7 @@ export const AUDIO_GUIDE: ModalityGuide = {
       example: {
         request: "a friendly welcome for our app",
         weak: "Welcome to our app, it's great, enjoy!",
-        strong: "Hi, and welcome to Node Banana. Let's build your first workflow together. It only takes a minute.",
+        strong: "Hi, and welcome to Fork Pineapple. Let's build your first workflow together. It only takes a minute.",
       },
     },
     {

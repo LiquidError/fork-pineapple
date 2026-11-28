@@ -311,7 +311,7 @@ export function TextField({ label, hint, value, onChange, placeholder, disabled,
         onFocus={onFocus}
         onChange={(e) => {
           setText(e.target.value);
-          if (window.nodeBananaDesktop) onChange(e.target.value || undefined);
+          if (window.forkPineappleDesktop) onChange(e.target.value || undefined);
         }}
         onBlur={() => {
           onBlur();
@@ -355,7 +355,7 @@ export function TextareaField({ label, hint, value, onChange, placeholder, rows 
         onFocus={onFocus}
         onChange={(e) => {
           setText(e.target.value);
-          if (window.nodeBananaDesktop) onChange(e.target.value || undefined);
+          if (window.forkPineappleDesktop) onChange(e.target.value || undefined);
         }}
         onBlur={() => {
           onBlur();

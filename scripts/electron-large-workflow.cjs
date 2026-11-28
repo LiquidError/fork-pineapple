@@ -23,7 +23,7 @@ async function main() {
   const workflow = JSON.parse(contents);
   workflow.directoryPath = path.dirname(path.resolve(workflowFile));
   const expectedNodes = workflow.nodes.length;
-  const executable = path.resolve(option('--executable') || 'dist-electron/mac-arm64/Node Banana.app/Contents/MacOS/Node Banana');
+  const executable = path.resolve(option('--executable') || 'dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple');
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'banana-large-workflow-'));
   const portProbe = net.createServer();
   await new Promise(resolve => portProbe.listen(0, '127.0.0.1', resolve));
@@ -37,7 +37,7 @@ async function main() {
   };
   const attach = async () => {
     app = await _electron.launch({ executablePath: executable, cwd: os.tmpdir(), timeout: 120000,
-      env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: os.homedir(), TMPDIR: os.tmpdir(), NODE_BANANA_ELECTRON_USER_DATA: profile, NODE_BANANA_ELECTRON_PORT: String(port) } });
+      env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: os.homedir(), TMPDIR: os.tmpdir(), FORK_PINEAPPLE_ELECTRON_USER_DATA: profile, FORK_PINEAPPLE_ELECTRON_PORT: String(port) } });
     child = app.process();
     child.stderr.on('data', data => { if (/OOM|FATAL|heap out of memory/i.test(String(data))) process.stderr.write(data); });
     await app.evaluate(({ dialog }) => { dialog.showMessageBoxSync = () => 0; });

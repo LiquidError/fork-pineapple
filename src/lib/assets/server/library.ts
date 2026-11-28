@@ -1,10 +1,10 @@
 /**
  * The asset index for one library root.
  *
- * Sidecars (`.nodebanana/assets/<id>.json`) are the source of truth. This
+ * Sidecars (`.fork-pineapple/assets/<id>.json`) are the source of truth. This
  * class holds all of them in memory — records, a newest-first array, and
  * hash→ids / path→ids maps — built lazily by one scan. Every mutation writes
- * its sidecar and then appends a line to `.nodebanana/journal.ndjson`; each
+ * its sidecar and then appends a line to `.fork-pineapple/journal.ndjson`; each
  * process remembers how far into the journal it has read, so before serving
  * a query it replays only the tail (another process's writes). The journal's
  * first line is a generation marker (`{"gen":…}`) that compaction rewrites,
@@ -139,7 +139,7 @@ function isAbsent(error: unknown): boolean {
 /* Sidecar parsing                                                     */
 /* ------------------------------------------------------------------ */
 
-/** Absolute path of a library-relative location, or null when it would leave the root or enter `.nodebanana`. */
+/** Absolute path of a library-relative location, or null when it would leave the root or enter `.fork-pineapple`. */
 export function libraryRelToPath(root: string, rel: unknown): string | null {
   if (typeof rel !== "string" || rel.length === 0 || rel.length > 1024) return null;
   const segments = rel.split("/");
@@ -285,7 +285,7 @@ interface FileRelease {
   keep: boolean;
 }
 
-/** `.nodebanana/pending-release/<uuid>.json`: what one delete had to keep while a record couldn't be read. */
+/** `.fork-pineapple/pending-release/<uuid>.json`: what one delete had to keep while a record couldn't be read. */
 interface PendingRelease {
   v: 1;
   at: number;
@@ -389,7 +389,7 @@ export class AssetLibrary {
    * file is still used and releasing it, so neither sees the other halfway.
    */
   readonly shaLocks = new KeyedMutex();
-  /** Serialises this process's passes over `.nodebanana/pending-release/`. */
+  /** Serialises this process's passes over `.fork-pineapple/pending-release/`. */
   private readonly pendingLock = new KeyedMutex();
   /** Bumped on every change that can alter a query or facet result. */
   private revision = 0;
@@ -405,7 +405,7 @@ export class AssetLibrary {
   private mutationWaiters: (() => void)[] = [];
   /** Set while a full scan runs; mutations wait for it so none lands in maps the scan is replacing. */
   private scanGate: Promise<void> | null = null;
-  /** Writes through {@link writing} in flight, published in `.nodebanana/writers/` while there are any. */
+  /** Writes through {@link writing} in flight, published in `.fork-pineapple/writers/` while there are any. */
   private writesInFlight = 0;
   /** Serialises writing, refreshing and removing this index's writer file. */
   private writerQueue: Promise<void> = Promise.resolve();
@@ -508,7 +508,7 @@ export class AssetLibrary {
 
   /**
    * Runs a write to this root where a move in the other build can see it.
-   * While any is in flight, a file in `.nodebanana/writers/` names this
+   * While any is in flight, a file in `.fork-pineapple/writers/` names this
    * process (refreshed while the writes last), and a move waits for it to go
    * before it lists what to copy. The file is on disk before this looks at
    * the lock, and a move takes the lock before it looks for writers, so one
@@ -538,7 +538,7 @@ export class AssetLibrary {
 
   /**
    * Waits until no other process — nor another index in this one — has a
-   * write in flight here, as their files in `.nodebanana/writers/` say. A
+   * write in flight here, as their files in `.fork-pineapple/writers/` say. A
    * file whose process is gone, or that was not refreshed for a minute,
    * doesn't count and is removed. False when writes are still going on
    * after `timeoutMs`.
@@ -1550,7 +1550,7 @@ export class AssetLibrary {
    * with `deleteProjectFiles`, project files. A live record's file is never
    * released: it was gone a moment ago, so one there now came back.
    * Bytes a surviving run's snapshot still references move into
-   * `.nodebanana/media` instead of the OS Trash, so "open original workflow"
+   * `.fork-pineapple/media` instead of the OS Trash, so "open original workflow"
    * keeps working; for a kept project file, a reference to it goes there.
    * While some record's sidecar can't be read, those runs and files are
    * kept and noted instead, and a later delete or cleanup releases them
@@ -1632,7 +1632,7 @@ export class AssetLibrary {
 
   /**
    * Notes runs and files a delete had to keep, in a file of its own under
-   * `.nodebanana/pending-release/` (so no two deletes, in any process, write
+   * `.fork-pineapple/pending-release/` (so no two deletes, in any process, write
    * over each other's note).
    */
   private async deferRelease(runIds: string[], files: FileRelease[]): Promise<void> {
@@ -1828,7 +1828,7 @@ export class AssetLibrary {
    * project's generations folder (by index, then by the legacy
    * `_<md5>.<ext>` name). Sizes must match — a truncated file never wins.
    *
-   * Uploads and other recordings never share a file. Node Banana 2.2.0 and
+   * Uploads and other recordings never share a file. Fork Pineapple 2.2.0 and
    * earlier can't read an upload's record, so they would release a file it
    * shares when they delete the other record for good. An upload reuses
    * only a file another upload holds, never one with no record (such a

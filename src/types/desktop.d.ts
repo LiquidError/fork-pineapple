@@ -29,7 +29,7 @@ export interface DesktopUpdateState {
 
 declare global {
   interface Window {
-    readonly nodeBananaDesktop?: {
+    readonly forkPineappleDesktop?: {
       /** Node's `process.platform`; the same value the preload stamps on `<html data-desktop-platform>` at DOMContentLoaded. */
       platform: string;
       backend: {
@@ -71,7 +71,7 @@ declare global {
         reset: () => Promise<DesktopResult<DesktopCredentials>>;
       };
     };
-    readonly nodeBananaWindow?: {
+    readonly forkPineappleWindow?: {
       close: () => void;
       minimize: () => void;
       toggleFullscreen: () => void;

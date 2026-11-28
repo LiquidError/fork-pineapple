@@ -31,8 +31,8 @@ async function* chunks(...parts: (string | Buffer)[]): AsyncGenerator<Uint8Array
 describe("isInsideRoot", () => {
   it("handles Windows paths, mixed separators and case", () => {
     const win = { platform: "win32" as const };
-    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Node Banana", "C:\\Users\\ada\\Pictures\\Node Banana\\Generations\\a.png", win)).toBe(true);
-    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Node Banana", "c:/users/ADA/pictures/node banana/Generations/a.png", win)).toBe(true);
+    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Fork Pineapple", "C:\\Users\\ada\\Pictures\\Fork Pineapple\\Generations\\a.png", win)).toBe(true);
+    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Fork Pineapple", "c:/users/ADA/pictures/node banana/Generations/a.png", win)).toBe(true);
     expect(isInsideRoot("C:\\lib", "C:\\libx\\a.png", win)).toBe(false);
     expect(isInsideRoot("C:\\lib", "C:\\lib\\..\\other\\a.png", win)).toBe(false);
     expect(isInsideRoot("C:\\lib", "D:\\lib\\a.png", win)).toBe(false);
@@ -64,7 +64,7 @@ describe("atomicWriteFile", () => {
   });
 
   it("writes through a short temp name in the same folder when asked", async () => {
-    const file = path.join(dir, `${"日本語".repeat(26)}.nbedit`);
+    const file = path.join(dir, `${"日本語".repeat(26)}.fpedit`);
     const open = vi.spyOn(fs.promises, "open");
     try {
       await atomicWriteFile(file, "one", { fsync: false, shortTemp: true });

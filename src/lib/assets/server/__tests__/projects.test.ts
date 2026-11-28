@@ -197,19 +197,19 @@ describe("findProjects", () => {
   );
 
   it("never enters an excluded folder, and finds nothing when asked to search inside one", async () => {
-    const library = path.join(root, "Node Banana");
+    const library = path.join(root, "Fork Pineapple");
     project(path.join(library, "Generations", "Tucked away"));
     project(path.join(library, "My project"));
 
     const result = await findProjects(root, { exclude: [path.join(library, "Generations")] });
-    expect(dirs(result.projects)).toEqual(["Node Banana/My project"]);
+    expect(dirs(result.projects)).toEqual(["Fork Pineapple/My project"]);
 
     const inside = await findProjects(path.join(library, "Generations"), { exclude: [path.join(library, "Generations")] });
     expect(inside.projects).toEqual([]);
   });
 
   it("leaves an excluded folder out however it is reached, through a link or not", async () => {
-    const library = path.join(root, "Node Banana");
+    const library = path.join(root, "Fork Pineapple");
     const generations = path.join(library, "Generations");
     fs.mkdirSync(generations, { recursive: true });
     // Loose media would make the library itself look like a project.
@@ -220,12 +220,12 @@ describe("findProjects", () => {
 
     // The folder picked through a link (macOS's /tmp), the library as it is
     const viaLink = await findProjects(linked, { exclude: [generations] });
-    expect(viaLink.projects.map((found) => found.dir)).toEqual([path.join(linked, "Node Banana", "Saved here")]);
+    expect(viaLink.projects.map((found) => found.dir)).toEqual([path.join(linked, "Fork Pineapple", "Saved here")]);
     // The library set through a link, the folder as it is
-    const direct = await findProjects(root, { exclude: [path.join(linked, "Node Banana", "Generations")] });
-    expect(dirs(direct.projects)).toEqual(["Node Banana/Saved here"]);
+    const direct = await findProjects(root, { exclude: [path.join(linked, "Fork Pineapple", "Generations")] });
+    expect(dirs(direct.projects)).toEqual(["Fork Pineapple/Saved here"]);
     // And inside the library's own folder, through the link
-    const inside = await findProjects(path.join(linked, "Node Banana", "Generations"), { exclude: [generations] });
+    const inside = await findProjects(path.join(linked, "Fork Pineapple", "Generations"), { exclude: [generations] });
     expect(inside.projects).toEqual([]);
   });
 
@@ -425,12 +425,12 @@ describe("scanProjects", () => {
 
   beforeEach(async () => {
     home = path.join(base, "home");
-    library = path.join(home, "Documents", "Node Banana");
+    library = path.join(home, "Documents", "Fork Pineapple");
     fs.mkdirSync(library, { recursive: true });
     await __resetAssetLibraryForTests({
       pathContext: {
         platform: process.platform,
-        env: { NODE_BANANA_ASSET_LIBRARY: library },
+        env: { FORK_PINEAPPLE_ASSET_LIBRARY: library },
         homedir: home,
         winDocumentsDir: path.join(home, "Documents"),
       },
@@ -449,7 +449,7 @@ describe("scanProjects", () => {
     fs.writeFileSync(path.join(library, "Generations", "loose.png"), makePng());
     fs.writeFileSync(path.join(library, "generations.png"), makePng());
     project(path.join(library, "Generations", "Tucked away"));
-    project(path.join(library, ".nodebanana", "media"));
+    project(path.join(library, ".fork-pineapple", "media"));
     project(path.join(status.cacheDir, "thumbs"));
     project(status.cacheDir);
     // A project saved inside the library folder is still a project.

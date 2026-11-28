@@ -68,7 +68,7 @@ async function send<T>(url: string, init: RequestInit = {}): Promise<T> {
     response = await fetch(url, { cache: "no-store", ...init });
   } catch (error) {
     if (isAbort(error) || init.signal?.aborted) throw error;
-    throw new EditApiError("Couldn't reach Node Banana's server.", 0);
+    throw new EditApiError("Couldn't reach Fork Pineapple's server.", 0);
   }
   if (!response.ok) throw await toApiError(response);
   try {

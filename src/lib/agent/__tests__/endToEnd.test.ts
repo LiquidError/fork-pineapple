@@ -186,7 +186,7 @@ describe("agent end to end (scripted harness, real bridge, runtime, prompts and 
 
     // The harness got the real prompts, with the (empty) canvas in the turn prompt.
     const params1 = first.turns[0];
-    expect(params1.systemPrompt).toContain("Node Banana");
+    expect(params1.systemPrompt).toContain("Fork Pineapple");
     expect(params1.prompt).toContain("<canvas>");
     expect(params1.prompt).toContain("The canvas is empty.");
     expect(params1.tools.definitions.map((d) => d.name)).toContain("create_workflow");

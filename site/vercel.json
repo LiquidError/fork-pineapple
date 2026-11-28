@@ -8,17 +8,17 @@
   "redirects": [
     {
       "source": "/download/mac",
-      "destination": "https://github.com/shrimbly/node-banana/releases/latest/download/Node-Banana-mac-arm64.dmg",
+      "destination": "https://github.com/LiquidError/fork-pineapple/releases/latest/download/Fork-Pineapple-mac-arm64.dmg",
       "statusCode": 302
     },
     {
       "source": "/download/windows",
-      "destination": "https://github.com/shrimbly/node-banana/releases/latest/download/Node-Banana-windows-x64.exe",
+      "destination": "https://github.com/LiquidError/fork-pineapple/releases/latest/download/Fork-Pineapple-windows-x64.exe",
       "statusCode": 302
     },
     {
       "source": "/download",
-      "destination": "https://github.com/shrimbly/node-banana/releases/latest",
+      "destination": "https://github.com/LiquidError/fork-pineapple/releases/latest",
       "statusCode": 302
     }
   ],

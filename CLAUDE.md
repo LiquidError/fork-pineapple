@@ -26,7 +26,7 @@ COMFY_API_KEY=your_comfy_api_key    # Optional, for ComfyUI-hosted models via Co
 
 ## Architecture Overview
 
-Node Banana is a node-based visual workflow editor for AI image generation. Users drag nodes onto a React Flow canvas, connect them via typed handles, and execute pipelines that call AI APIs.
+Fork Pineapple is a node-based visual workflow editor for AI image generation. Users drag nodes onto a React Flow canvas, connect them via typed handles, and execute pipelines that call AI APIs.
 
 ### Core Stack
 - **Next.js 16** (App Router) with TypeScript
@@ -51,7 +51,7 @@ Node Banana is a node-based visual workflow editor for AI image generation. User
 | Grid splitting utility | `src/utils/gridSplitter.ts` |
 | Asset library (always-on saving, Assets view) | `src/lib/assets/`, `src/components/assets/`, `docs/asset-library.md` |
 | Full-screen media viewer (stage, dock-scaled filmstrip, details rail; the recent-generations drop-down and the output gallery node both mount it with their own actions) | `src/components/MediaViewer.tsx`, `src/hooks/useAddMediaNode.ts` |
-| Edit video view and edit projects (`Edits/*.nbedit`) | `src/components/edit/`, `src/store/editProjectStore.ts`, `src/lib/edits/`, `docs/edit-video.md` |
+| Edit video view and edit projects (`Edits/*.fpedit`) | `src/components/edit/`, `src/store/editProjectStore.ts`, `src/lib/edits/`, `docs/edit-video.md` |
 
 ### State Management
 
@@ -60,7 +60,7 @@ All application state lives in `workflowStore.ts` using Zustand. Key patterns:
 - `executeWorkflow(startFromNodeId?)` runs the pipeline via topological sort
 - `getConnectedInputs(nodeId)` retrieves upstream data for a node
 - `updateNodeData(nodeId, partialData)` updates node state
-- Autosave (`src/store/utils/autoSave.ts`) follows the edits: a saved workflow is written 3 s after the last change, at the latest 30 s after the first, never mid-run or while media is still being written, and at once when the window loses focus; a failure is retried once, then backed off with one notice. "Save automatically" in Settings → Project turns it off (`node-banana-autosave`); an open edit in the Edit video view follows the same setting (`src/store/utils/editAutoSave.ts`)
+- Autosave (`src/store/utils/autoSave.ts`) follows the edits: a saved workflow is written 3 s after the last change, at the latest 30 s after the first, never mid-run or while media is still being written, and at once when the window loses focus; a failure is retried once, then backed off with one notice. "Save automatically" in Settings → Project turns it off (`fork-pineapple-autosave`); an open edit in the Edit video view follows the same setting (`src/store/utils/editAutoSave.ts`)
 
 ### Execution Flow
 
@@ -94,8 +94,8 @@ are static catalogs in `src/lib/providers/registry.ts`; Comfy Router offers
 its bound models that the Router's own list says it serves (see "Adding
 Comfy Router Models"); Replicate, fal.ai and WaveSpeed come from the model catalog
 (`src/lib/providers/catalog.ts`): each list is fetched in parallel under its
-own deadline, kept under `~/.node-banana/catalog/<provider>.json`
-(`NODE_BANANA_CATALOG_DIR` moves it; tests must set it), served straight away,
+own deadline, kept under `~/.fork-pineapple/catalog/<provider>.json`
+(`FORK_PINEAPPLE_CATALOG_DIR` moves it; tests must set it), served straight away,
 and refreshed behind the request once older than six hours. A refresh that
 fails keeps the previous list and reports the error in that provider's entry
 (`fetchedAt`, `stale`, `refreshing`, `error`), which the browse dialog shows
@@ -259,14 +259,14 @@ Discovery and settings are live; wire formats are data:
 
 ## ComfyUI Integration
 
-Node Banana can run a ComfyUI workflow as a node (`comfyApp`). The workflow's
+Fork Pineapple can run a ComfyUI workflow as a node (`comfyApp`). The workflow's
 **App Mode** (linear mode) configuration defines the node's surface: the
 author's chosen inputs become typed handles, their widgets become inline
 settings, and their output nodes become typed output handles.
 
 ### Backends
 
-Chosen in Settings → ComfyUI, stored in `node-banana-comfy-settings` and
+Chosen in Settings → ComfyUI, stored in `fork-pineapple-comfy-settings` and
 forwarded per request as `X-Comfy-*` headers (so no server config is needed):
 
 | Mode | Transport | Notes |
@@ -358,7 +358,7 @@ is a real published Blueprint that once broke it in a different way.
 | Command | Cost | What it covers |
 |---------|------|----------------|
 | `npx vitest run src/lib/comfy/__tests__/catalog.test.ts` | none | Hermetic. Runs the real conversion over recorded workflows and a recorded node catalog. Runs in CI. |
-| `npm run comfy:smoke` | credits | Real renders end to end, through Node Banana's own routes. Needs a dev server and `COMFY_SMOKE_KEY`. |
+| `npm run comfy:smoke` | credits | Real renders end to end, through Fork Pineapple's own routes. Needs a dev server and `COMFY_SMOKE_KEY`. |
 | `npm run comfy:record` | none | Re-record the corpus when Comfy Cloud's catalog moves. |
 
 Point the live tier at a local ComfyUI with
@@ -381,12 +381,12 @@ through the vendor's official CLI, never on API credits:
 
 - Both CLIs ship as pinned npm packages (`@anthropic-ai/claude-agent-sdk`,
   `@openai/codex`, in `serverExternalPackages` in `next.config.shared.cjs`).
-  `NB_CLAUDE_BIN` / `NB_CODEX_BIN` point at another binary.
+  `FORK_PINEAPPLE_CLAUDE_BIN` / `FORK_PINEAPPLE_CODEX_BIN` point at another binary.
 - The child environment is stripped of API keys. Before and during a turn the
   harness checks that the login is a subscription and that the plan has room,
   and stops rather than use extra usage or credits.
 - Sign-in only starts the vendor's own flow (`claude auth login`, Codex's
-  app-server login). Node Banana never reads or relays tokens, and never
+  app-server login). Fork Pineapple never reads or relays tokens, and never
   relays Claude's manual-code URL.
 - The agent can only call our tools: Claude has every built-in tool off,
   Codex runs with shell/patch disabled in a read-only sandbox.
@@ -457,7 +457,7 @@ runtime keeps a draft per tab and `switch_workflow`, `new_workflow` and
 `save_workflow` emit workspace steps (`AgentWorkspaceOp`) that `useAgentChat`
 applies in stream order with the graph batches (each batch names its
 `tabId`). The turn's own tab changes never stop it; a user's still do. A first
-save goes into the Node Banana folder by name (`saveLiveWorkflow`). A workflow
+save goes into the Fork Pineapple folder by name (`saveLiveWorkflow`). A workflow
 the agent builds from scratch (on an empty canvas that was never saved, or in a
 tab it opened) it names and saves in the same turn, unless told not to: the
 prompt says so, and that `create_workflow` result reminds it. Other work it
@@ -480,8 +480,8 @@ The agent routes only answer requests the server vouches for: `server.js`
 stamps sockets that really are loopback and `electron/server.cjs` stamps every
 request it has authorised, with a per-process secret `sameOrigin.ts` requires.
 Run the app with `npm run dev` / `npm start` / Electron (plain `next dev` /
-`next start` refuse agent requests). `NB_AGENT_ALLOWED_HOSTS` opts other hosts
-in. `NB_CODEX_EFFORT` overrides Codex's reasoning effort (default `medium`).
+`next start` refuse agent requests). `FORK_PINEAPPLE_AGENT_ALLOWED_HOSTS` opts other hosts
+in. `FORK_PINEAPPLE_CODEX_EFFORT` overrides Codex's reasoning effort (default `medium`).
 When the canvas rules in `WorkflowCanvas.tsx` or a node's sockets change,
 update `src/lib/agent/graph/catalog.ts` / `handles.ts` too (the server's copy).
 
@@ -493,8 +493,8 @@ needs an entry in `PROMPT_NODE_MODALITY`. Tips are looked up only when the
 user asks ("Look up prompting tips" chip, with one generator selected): a
 research turn with the harness's own web search on, no canvas tools, no
 chat history and no session part, whose one tool saves the tips under
-`~/.node-banana/prompt-notes/<provider>/<model>.json`
-(`NODE_BANANA_PROMPT_NOTES_DIR` moves it; tests must set it or pass a
+`~/.fork-pineapple/prompt-notes/<provider>/<model>.json`
+(`FORK_PINEAPPLE_PROMPT_NOTES_DIR` moves it; tests must set it or pass a
 store).
 
 ## Desktop releases and updates
@@ -512,7 +512,7 @@ builds without publishing unless asked.
 `electron/entitlements.mac.plist`), `--publish` uploads the artifacts and the
 updater manifests to a **draft** GitHub release `v<version>` (`GH_TOKEN`).
 Windows builds are unsigned. Artifact names carry no spaces
-(`Node-Banana-<version>-<arch>.<ext>`): GitHub renames assets with spaces and
+(`Fork-Pineapple-<version>-<arch>.<ext>`): GitHub renames assets with spaces and
 the updater would miss them.
 
 The packaged app updates itself with electron-updater, loaded from the bundled
@@ -520,12 +520,12 @@ runtime's `node_modules` (the app package has no dependencies of its own) and
 driven by `electron/lib/updates.cjs`: a check 15 s after launch and every six
 hours, download only on request, install on **Restart to update** or at the
 next quit, a skipped version remembered in `updates-v1.json` under user data.
-The renderer sees it through `window.nodeBananaDesktop.updates`
+The renderer sees it through `window.forkPineappleDesktop.updates`
 (`src/types/desktop.d.ts`) and shows `DesktopUpdateNotice` in the notification
 stack. Squirrel.Mac installs signed builds only, so a Mac release for existing
 users must be built with `--sign`; an install failure falls back to a link to
-the release. Test profiles (`NODE_BANANA_ELECTRON_USER_DATA`) and `electron:dev`
-never check by themselves; `NODE_BANANA_ELECTRON_PREVIEW_UPDATES=1` (or `fail`)
+the release. Test profiles (`FORK_PINEAPPLE_ELECTRON_USER_DATA`) and `electron:dev`
+never check by themselves; `FORK_PINEAPPLE_ELECTRON_PREVIEW_UPDATES=1` (or `fail`)
 gives a dev run a pretend updater so the notice can be seen. The release steps
 are in `docs/desktop-preview.md`.
 
@@ -533,18 +533,18 @@ are in `docs/desktop-preview.md`.
 
 Every generated and edited asset is saved to disk as it is made, with or
 without a project, and indexed for the Assets view (bare `A`). The library
-root is the "Node Banana folder": it defaults to `~/Documents/Node Banana`
-(Windows: `Documents\Node Banana`, or `%USERPROFILE%\Node Banana` when
+root is the "Fork Pineapple folder": it defaults to `~/Documents/Fork Pineapple`
+(Windows: `Documents\Fork Pineapple`, or `%USERPROFILE%\Fork Pineapple` when
 Documents syncs to OneDrive; Linux: `XDG_DOCUMENTS_DIR`) and holds projects
 saved by name (`<root>/<Project>/`), `Generations/` for unsaved workflows
-and the hidden `.nodebanana/` metadata. Edit projects live in `<root>/Edits/`
+and the hidden `.fork-pineapple/` metadata. Edit projects live in `<root>/Edits/`
 and move with the library. Project workflows still write into
 `<project>/generations/` and are indexed in place. See
 `docs/asset-library.md` for the layout, recording, snapshots, deletion and
 projects.
 
 - Known projects (the root's own, the project registry
-  `~/.node-banana/projects.json`, workflow rows) are listed by
+  `~/.fork-pineapple/projects.json`, workflow rows) are listed by
   `GET /api/assets/projects`. Each page load reports its localStorage's
   project folders once (`reportProjects`), which may adopt the old workflows
   folder as the root; known projects' generations are auto-indexed by a quiet
@@ -556,15 +556,15 @@ projects.
   path with the model that actually ran and the resolved prompt, and put the
   returned `assetId` into its carousel entry. Without it, project workflows
   fall back to `/api/save-generation`.
-- `/api/assets/*` answer only Node Banana's own page on this computer
+- `/api/assets/*` answer only Fork Pineapple's own page on this computer
   (`src/lib/assets/server/guard.ts`, same stamp as the agent routes);
-  `NB_LIBRARY_ALLOWED_HOSTS` opts other hosts in. The older routes that
+  `FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS` opts other hosts in. The older routes that
   read, write, list or reveal files by path (`/api/workflow`,
   `/api/workflow-images`, `/api/list-workflows`, `/api/save-generation`,
   `/api/load-generation`, `/api/list-generations`, `/api/open-file`,
   `/api/open-directory`, `/api/browse-directory`) sit behind the same guard,
   so a new route that takes a path should too.
-- `NODE_BANANA_ASSET_LIBRARY` pins the library root (tests must set it, or use
+- `FORK_PINEAPPLE_ASSET_LIBRARY` pins the library root (tests must set it, or use
   the server test hooks; scripted Electron runs get one under their temp
   profile automatically).
 
@@ -608,34 +608,34 @@ All routes in `src/app/api/`:
 
 ## localStorage Keys
 
-- `node-banana-workflow-configs` - Project metadata (paths)
-- `node-banana-autosave` - "Save automatically" (absent or `on` means on)
-- `node-banana-provider-settings` - Provider API keys and enabled flags (the `comfy` entry is the one Comfy key; `node-banana-comfy-settings` no longer stores one)
-- `node-banana-workflow-costs` - Cost tracking per workflow
-- `node-banana-nanoBanana-defaults` - Sticky generation settings
-- `node-banana-comfy-settings` - ComfyUI backend (cloud/local/remote), keys, job timeout
-- `node-banana-edge-appearance` - User default for connection line style and appearance (thickness, faded opacity, gradient, loading pulse)
-- `node-banana-low-detail` - Low detail when zoomed out (absent or `on` means on; Settings › Canvas)
-- `node-banana-low-detail-zoom` - The zoom low detail starts below (default 0.25)
-- `node-banana-perf-overlay` - The performance overlay is shown (`on`)
-- `node-banana-comfy-apps` - Saved Comfy nodes (workflow + contract + settings)
-- `node-banana-agent-settings` - Agent harness, and model and thinking-effort choice per harness
-- `node-banana-agent-conversations` - Agent chat history (messages, the agent's summary, workflow name, tab and id; newest 50, size-capped)
-- `node-banana-agent-runs` - Runs the agent chat started and their outputs (asset ids and text; newest 100)
-- `node-banana-agent-chat-sidebar` - The chat view's sidebar collapsed or open
-- `node-banana-assets-tile-size` - Assets view tile size (S/M/L)
-- `node-banana-assets-rail-open` - Which filter groups in the Assets rail are open
-- `node-banana-assets-first-run-shown` - The one-time "Saved to …" hint after the first recorded asset has been shown
-- `node-banana-models-cache` - The browse dialog's model list, one entry per set of configured providers
-- `node-banana-models-notices-dismissed` - Provider failure notices the user closed in the browse dialog (by provider, the error text); cleared by Refresh catalog
-- `node-banana-edit-last` - The edit the Edit video view opens on E
-- `node-banana-edit-library-pane` - The Edit video view's media pane shown or hidden (absent means shown; named for the library pane it replaced)
-- `node-banana-edit-pane-layout` - The media pane's layout, `list` or `grid` (absent means list)
+- `fork-pineapple-workflow-configs` - Project metadata (paths)
+- `fork-pineapple-autosave` - "Save automatically" (absent or `on` means on)
+- `fork-pineapple-provider-settings` - Provider API keys and enabled flags (the `comfy` entry is the one Comfy key; `fork-pineapple-comfy-settings` no longer stores one)
+- `fork-pineapple-workflow-costs` - Cost tracking per workflow
+- `fork-pineapple-nanoBanana-defaults` - Sticky generation settings
+- `fork-pineapple-comfy-settings` - ComfyUI backend (cloud/local/remote), keys, job timeout
+- `fork-pineapple-edge-appearance` - User default for connection line style and appearance (thickness, faded opacity, gradient, loading pulse)
+- `fork-pineapple-low-detail` - Low detail when zoomed out (absent or `on` means on; Settings › Canvas)
+- `fork-pineapple-low-detail-zoom` - The zoom low detail starts below (default 0.25)
+- `fork-pineapple-perf-overlay` - The performance overlay is shown (`on`)
+- `fork-pineapple-comfy-apps` - Saved Comfy nodes (workflow + contract + settings)
+- `fork-pineapple-agent-settings` - Agent harness, and model and thinking-effort choice per harness
+- `fork-pineapple-agent-conversations` - Agent chat history (messages, the agent's summary, workflow name, tab and id; newest 50, size-capped)
+- `fork-pineapple-agent-runs` - Runs the agent chat started and their outputs (asset ids and text; newest 100)
+- `fork-pineapple-agent-chat-sidebar` - The chat view's sidebar collapsed or open
+- `fork-pineapple-assets-tile-size` - Assets view tile size (S/M/L)
+- `fork-pineapple-assets-rail-open` - Which filter groups in the Assets rail are open
+- `fork-pineapple-assets-first-run-shown` - The one-time "Saved to …" hint after the first recorded asset has been shown
+- `fork-pineapple-models-cache` - The browse dialog's model list, one entry per set of configured providers
+- `fork-pineapple-models-notices-dismissed` - Provider failure notices the user closed in the browse dialog (by provider, the error text); cleared by Refresh catalog
+- `fork-pineapple-edit-last` - The edit the Edit video view opens on E
+- `fork-pineapple-edit-library-pane` - The Edit video view's media pane shown or hidden (absent means shown; named for the library pane it replaced)
+- `fork-pineapple-edit-pane-layout` - The media pane's layout, `list` or `grid` (absent means list)
 
 The asset library's location and index live on disk, not in localStorage
-(the desktop and web origins do not share it): `~/.node-banana/library.json`
-and `<library>/.nodebanana/`, and the project registry in
-`~/.node-banana/projects.json`.
+(the desktop and web origins do not share it): `~/.fork-pineapple/library.json`
+and `<library>/.fork-pineapple/`, and the project registry in
+`~/.fork-pineapple/projects.json`.
 
 ## Git Workflow
 

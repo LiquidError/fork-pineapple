@@ -79,7 +79,7 @@ function resetTabs() {
 }
 
 describe("workflow tabs (store)", () => {
-  afterEach(() => { delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop; });
+  afterEach(() => { delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop; });
   beforeEach(() => {
     resetTabs();
   });
@@ -93,7 +93,7 @@ describe("workflow tabs (store)", () => {
 
   it.each([{ isSaving: true }, { isRunning: true }, { pendingMediaSaves: 1 }])('never discards recovery when a close is rejected as busy: %j', busy => {
     const discardTab = vi.fn();
-    Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: { discardTab } } });
+    Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: { discardTab } } });
     useWorkflowStore.setState(busy);
     const before = store();
     expect(store().closeTab(before.activeTabId)).toBe(false);
@@ -103,7 +103,7 @@ describe("workflow tabs (store)", () => {
 
   it('keeps the graph and tab open if durable discard fails', () => {
     const discardTab = vi.fn(() => ({ ok: false, error: 'Disk full' }));
-    Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: { discardTab } } });
+    Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: { discardTab } } });
     useWorkflowStore.setState({ nodes: [promptNode('unsaved')], hasUnsavedChanges: true });
     const before = store();
     expect(store().closeTab(before.activeTabId)).toBe(false);
@@ -114,7 +114,7 @@ describe("workflow tabs (store)", () => {
 
   it('finishes closing when the marker committed with a directory-sync warning', () => {
     const id = store().activeTabId;
-    Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: {
+    Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: {
       discardTab: () => ({ ok: true, value: { warning: 'Directory sync failed after commit' } }),
     } } });
     expect(store().closeTab(id)).toBe(true);
@@ -129,7 +129,7 @@ describe("workflow tabs (store)", () => {
       queueMicrotask(() => useWorkflowStore.setState({ isSaving: true }));
       return { ok: true, value: undefined };
     });
-    Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: { discardTab } } });
+    Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: { discardTab } } });
     expect(store().closeTab(before.activeTabId)).toBe(true);
     expect(discardTab).toHaveBeenCalledWith(before.activeTabId);
     expect(store().activeTabId).not.toBe(before.activeTabId);
@@ -334,7 +334,7 @@ describe("tabs the agent names (newTab with an id and a name)", () => {
     workflowName,
   });
 
-  afterEach(() => { delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop; });
+  afterEach(() => { delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop; });
   beforeEach(() => {
     resetTabs();
   });

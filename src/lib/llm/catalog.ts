@@ -1,5 +1,5 @@
 /**
- * The one list of text (LLM) models Node Banana offers.
+ * The one list of text (LLM) models Fork Pineapple offers.
  *
  * Every dropdown, the `/api/llm` route, the node defaults and the assistant's
  * own model come from here. To add, rename or retire a model, edit this file
@@ -73,7 +73,7 @@ export interface LegacyLLMModel extends LLMModelEntry {
 }
 
 /**
- * Ids Node Banana shipped in the past. Saved workflows reference them, so
+ * Ids Fork Pineapple shipped in the past. Saved workflows reference them, so
  * they must stay resolvable; nothing here appears in a dropdown unless a
  * node already has it selected.
  */
@@ -92,7 +92,7 @@ export const DEFAULT_LLM_PROVIDER: LLMProvider = "google";
 export const DEFAULT_LLM_MODEL: LLMModelId = "gemini-3.8-flash";
 
 /**
- * The model behind Node Banana's own Gemini-only features: the chat
+ * The model behind Fork Pineapple's own Gemini-only features: the chat
  * assistant, prompt-to-workflow and proposals. Google only, because those
  * routes are written against the Gemini SDK.
  */

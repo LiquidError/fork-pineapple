@@ -916,7 +916,7 @@ export function DialogPaneFoot({ version, className }: { version?: string; class
   return (
     <div className={cn("flex items-center gap-2", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/banana_icon.png" alt="" className="w-5 h-5 rounded-[5px]" />
+      <img src="/fork-pineapple-icon.png" alt="" className="w-5 h-5 rounded-[5px]" />
       {version && <DialogEyebrow className="text-neutral-500">{version}</DialogEyebrow>}
     </div>
   );
@@ -930,9 +930,9 @@ export function DialogWordmark({ size = 46, className }: { size?: number; classN
       className={cn("font-display font-bold uppercase text-neutral-200 leading-[0.9] tracking-[-0.05em]", className)}
       style={{ fontSize: size }}
     >
-      Node
+      Fork
       <br />
-      Banana
+      Pineapple
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { validateWorkflowPath } from "@/utils/pathValidation";
 
 export const maxDuration = 300; // 5 minute timeout for large workflow files
 
-// Both handlers answer only Node Banana's own page (see guard.ts).
+// Both handlers answer only Fork Pineapple's own page (see guard.ts).
 
 // POST: Save workflow to file
 export async function POST(request: NextRequest) {

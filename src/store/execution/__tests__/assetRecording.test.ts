@@ -718,7 +718,7 @@ describe("generate3d", () => {
   const saved = {
     filename: "HHMMSS_chair_12345678.glb",
     legacyId: "HHMMSS_chair_12345678",
-    asset: { displayPath: "/Users/me/Pictures/Node Banana/Generations/2026-09-27/HHMMSS_chair_12345678.glb" },
+    asset: { displayPath: "/Users/me/Pictures/Fork Pineapple/Generations/2026-09-27/HHMMSS_chair_12345678.glb" },
   } as unknown as RecordAssetResult;
 
   it("records the provider's URL for the server to download, then points the node at the saved file", async () => {

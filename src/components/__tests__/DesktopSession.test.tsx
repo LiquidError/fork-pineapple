@@ -15,14 +15,14 @@ vi.mock('@/store/workflowStore', () => ({ useWorkflowStore: Object.assign(
   { setState: vi.fn(), getState: () => connectionState },
 ) }));
 afterEach(() => {
-  delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop;
-  delete (window as { nodeBananaWindow?: unknown }).nodeBananaWindow;
+  delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop;
+  delete (window as { forkPineappleWindow?: unknown }).forkPineappleWindow;
 });
 
 it('keeps window actions and dragging available through credential failure and recovery decisions', async () => {
   const close = vi.fn();
-  Object.defineProperty(window, 'nodeBananaWindow', { configurable: true, value: { close, minimize: vi.fn(), toggleFullscreen: vi.fn() } });
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: {
+  Object.defineProperty(window, 'forkPineappleWindow', { configurable: true, value: { close, minimize: vi.fn(), toggleFullscreen: vi.fn() } });
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: {
     backend: { onStatus: () => vi.fn(), state: async () => true },
     recovery: { read: async () => ({ ok: true, value: { snapshot: { version: 1 }, warnings: [] } }) },
   } });
@@ -49,7 +49,7 @@ it('keeps window actions and dragging available through credential failure and r
 it('resynchronizes when the store connection action changes during a dev refresh', async () => {
   const unsubscribe = vi.fn();
   const state = vi.fn(async () => true);
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: {
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: {
     backend: { onStatus: () => unsubscribe, state },
   } });
   const first = connectionState.setDesktopConnected;
@@ -69,12 +69,12 @@ it('draws the Windows caption buttons and resets an undecryptable key store on r
   // The bridge reports the platform before the <html> attribute is stamped.
   const toggleMaximize = vi.fn();
   let announce: ((maximized: boolean) => void) | undefined;
-  Object.defineProperty(window, 'nodeBananaWindow', { configurable: true, value: {
+  Object.defineProperty(window, 'forkPineappleWindow', { configurable: true, value: {
     close: vi.fn(), minimize: vi.fn(), toggleFullscreen: vi.fn(), toggleMaximize,
     onMaximized: (callback: (maximized: boolean) => void) => { announce = callback; return vi.fn(); },
   } });
   const reset = vi.fn(async () => ({ ok: true as const, value: {} }));
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: {
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: {
     platform: 'win32',
     backend: { onStatus: () => vi.fn(), state: async () => true },
     credentials: { reset },

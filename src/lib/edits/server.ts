@@ -1,5 +1,5 @@
 /**
- * Edit files on disk: `<library root>/Edits/<name>.nbedit`, one JSON
+ * Edit files on disk: `<library root>/Edits/<name>.fpedit`, one JSON
  * document per edit (see ./types.ts). The /api/edits routes call only this
  * module.
  *
@@ -100,12 +100,12 @@ interface EditsRuntime {
   files: Map<string, CachedFile>;
 }
 
-const globalState = globalThis as typeof globalThis & { __nodeBananaEdits?: EditsRuntime };
+const globalState = globalThis as typeof globalThis & { __forkPineappleEdits?: EditsRuntime };
 
 /** On globalThis, so Next's per-route module copies share one set of locks. */
 function runtime(): EditsRuntime {
-  globalState.__nodeBananaEdits ??= { locks: new KeyedMutex(), files: new Map() };
-  return globalState.__nodeBananaEdits;
+  globalState.__forkPineappleEdits ??= { locks: new KeyedMutex(), files: new Map() };
+  return globalState.__forkPineappleEdits;
 }
 
 async function withLocks<T>(keys: readonly string[], fn: () => Promise<T>): Promise<T> {
@@ -235,7 +235,7 @@ function requireEdit(folder: EditsFolder, id: string): StoredEdit {
   const other = folder.files.find((file) => !file.parsed.ok && file.parsed.id === id);
   if (other && !other.parsed.ok) {
     throw other.parsed.problem === "newer"
-      ? new LibraryError("This edit was saved by a newer version of Node Banana.", 422, "newer_version")
+      ? new LibraryError("This edit was saved by a newer version of Fork Pineapple.", 422, "newer_version")
       : new LibraryError("This edit's file can't be read.", 422, "unreadable");
   }
   throw new LibraryError("This edit is no longer in the Edits folder.", 404, "not_found");
@@ -598,5 +598,5 @@ export async function revealEditsFolder(deps: EditsDeps = {}): Promise<void> {
 
 /** Forgets the parsed-file cache (tests). */
 export function __resetEditsForTests(): void {
-  delete globalState.__nodeBananaEdits;
+  delete globalState.__forkPineappleEdits;
 }

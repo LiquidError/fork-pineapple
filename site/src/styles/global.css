@@ -1,4 +1,4 @@
-/* Node Banana landing page.
+/* Fork Pineapple landing page.
    One fold: the app as a Mac window, a line of four points and links, and the
    wordmark set edge to edge. Colours are the app's own tokens (globals.css). */
 
@@ -33,10 +33,12 @@
   --font-display: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
   --font-ui: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  /* Width of "NODE BANANA" / "NODE" / "BANANA" in em at 700, -0.06em tracking (measured). */
-  --wordmark-ratio: 6.038;
-  --wordmark-ratio-node: 2.304;
-  --wordmark-ratio-banana: 3.54;
+  /* Width of "FORK PINEAPPLE" / "FORK" / "PINEAPPLE" in em at 700, -0.06em
+     tracking. The old NODE BANANA ratios are of no use now that the wordmark
+     is longer; these keep the line edge to edge without overflow. */
+  --wordmark-ratio: 7.5;
+  --wordmark-ratio-node: 2.4;
+  --wordmark-ratio-banana: 5.3;
   --wordmark-cap: 0.7em;      /* cap height */
   --wordmark-descent: 0.1565em; /* baseline above the line-box bottom at line-height 1 */
   --wordmark-lsb: 0.066;      /* left side bearing of the N, in em */

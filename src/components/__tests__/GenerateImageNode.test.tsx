@@ -626,12 +626,12 @@ describe("GenerateImageNode", () => {
 
     beforeEach(() => {
       localStorage.setItem(
-        "node-banana-schema-cache",
+        "fork-pineapple-schema-cache",
         JSON.stringify({ [`fal:${model.modelId}`]: { parameters: [], inputs, timestamp: Date.now() } })
       );
     });
     afterEach(() => {
-      localStorage.removeItem("node-banana-schema-cache");
+      localStorage.removeItem("fork-pineapple-schema-cache");
     });
 
     it("does not rewrite an inputSchema the node already has", () => {
@@ -705,10 +705,10 @@ describe("GenerateImageNode", () => {
   describe("Fallback Settings Tab", () => {
     beforeEach(() => {
       // Enable inline parameters for tab bar tests
-      localStorage.setItem("node-banana-inline-parameters", "true");
+      localStorage.setItem("fork-pineapple-inline-parameters", "true");
     });
     afterEach(() => {
-      localStorage.removeItem("node-banana-inline-parameters");
+      localStorage.removeItem("fork-pineapple-inline-parameters");
     });
 
     it("shows tab bar when fallbackModel is set", () => {

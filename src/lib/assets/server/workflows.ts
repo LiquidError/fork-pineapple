@@ -1,5 +1,5 @@
 /**
- * `.nodebanana/workflows.json`: one row per workflow, holding its current
+ * `.fork-pineapple/workflows.json`: one row per workflow, holding its current
  * name and project folder. Classifying a workflow's assets into a project is
  * a single write here, never a rewrite of their sidecars.
  */

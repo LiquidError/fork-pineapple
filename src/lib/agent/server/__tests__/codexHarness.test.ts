@@ -110,7 +110,7 @@ function params(overrides: Partial<HarnessTurnParams> = {}): HarnessTurnParams {
   return {
     history: [{ role: "user", text: "The secret word is banana." }, { role: "assistant", text: "Got it." }],
     prompt: "<canvas/>\n<user>add 2 and 3</user>",
-    systemPrompt: "You are Node Banana's workflow agent.",
+    systemPrompt: "You are Fork Pineapple's workflow agent.",
     tools: runtime(),
     signal: new AbortController().signal,
     ...overrides,
@@ -198,7 +198,7 @@ describe("Codex harness runTurn", () => {
       approvalPolicy: "never",
       sandbox: "read-only",
       ephemeral: true,
-      baseInstructions: "You are Node Banana's workflow agent.",
+      baseInstructions: "You are Fork Pineapple's workflow agent.",
       developerInstructions: CODEX_DEVELOPER_INSTRUCTIONS,
       config: { "mcp_servers.node_repl.enabled": false, "mcp_servers.computer-use.enabled": false },
       environments: [],
@@ -357,7 +357,7 @@ describe("Codex harness runTurn", () => {
       arguments: {},
     });
     expect(answer.result).toEqual({
-      contentItems: [{ type: "inputText", text: expect.stringMatching(/No Node Banana turn/) }],
+      contentItems: [{ type: "inputText", text: expect.stringMatching(/No Fork Pineapple turn/) }],
       success: false,
     });
   });
@@ -768,7 +768,7 @@ describe("Codex harness after the app-server goes away", () => {
       events.push(event);
       if (event.type === "session") {
         setTimeout(() => {
-          current = b.instance; // e.g. NB_CODEX_BIN changed
+          current = b.instance; // e.g. FORK_PINEAPPLE_CODEX_BIN changed
           a.instance.stop();
         }, 20);
       }

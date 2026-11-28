@@ -1,15 +1,15 @@
 /**
  * Edit projects: the Edit video view's documents. One JSON file per edit,
- * `<Node Banana folder>/Edits/<name>.nbedit`, outside any workflow project,
+ * `<Fork Pineapple folder>/Edits/<name>.fpedit`, outside any workflow project,
  * holding the sequence with media by asset library id only. Shared by the
  * server module, the routes and the browser; no Node or DOM imports.
  */
 
 import type { StitchAudioClip, StitchOverlay, StitchSequenceLayout, StitchTimelineClip } from "@/types";
 
-export const EDIT_KIND = "node-banana-edit";
+export const EDIT_KIND = "fork-pineapple-edit";
 export const EDIT_VERSION = 1;
-export const EDIT_FILE_EXT = ".nbedit";
+export const EDIT_FILE_EXT = ".fpedit";
 /** "ed" + base36 time + 10 random base36: also a valid asset-library workflow id. */
 export const EDIT_ID_PATTERN = /^ed[0-9a-z]{12,32}$/;
 export const EDIT_NAME_MAX = 80;
@@ -87,7 +87,7 @@ export interface EditSummary extends EditSummaryFields {
 export interface EditListProblem {
   fileName: string;
   /**
-   * unreadable: not an edit file this build can read. newer: saved by a newer version of Node Banana.
+   * unreadable: not an edit file this build can read. newer: saved by a newer version of Fork Pineapple.
    * duplicate: carries the id of another edit (a copy made in Finder or Explorer).
    */
   problem: "unreadable" | "newer" | "duplicate";

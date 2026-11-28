@@ -1,0 +1,108 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v3.json
+version: 3
+language: en-US
+
+reviews:
+  behavior:
+    profile: chill
+    code_guidelines:
+      enabled: true
+    path_filters:
+      - "!**/__tests__/**"
+      - "!**/*.test.*"
+      - "!**/*.spec.*"
+      - "!**/fixtures/**"
+      - "!**/__fixtures__/**"
+      - "!docs/**"
+      - "!site/public/assets/**"
+      - "!public/**"
+      - "!examples/**"
+      - "!**/dist/**"
+      - "!**/.next/**"
+      - "!**/dist-electron/**"
+      - "!**/coverage/**"
+      - "!**/package-lock.json"
+      - "!**/yarn.lock"
+      - "!**/pnpm-lock.yaml"
+      - "!**/*.log"
+      - "!logs/**"
+      - "!**/.scratch/**"
+      - "!**/*.png"
+      - "!**/*.jpg"
+      - "!**/*.jpeg"
+      - "!**/*.gif"
+      - "!**/*.webp"
+      - "!**/*.svg"
+      - "!**/*.mp4"
+      - "!**/*.webm"
+      - "!**/*.ico"
+      - "!**/*.icns"
+      - "!**/*.woff"
+      - "!**/*.woff2"
+      - "!CHANGELOG.md"
+      - "!LICENSES/**"
+    merge_risk_instructions: |
+      High risk: persistent keys or config paths, credential storage, local file access,
+      API route guards, the agent subprocess environment, provider dispatch, and
+      release/update logic. Medium risk: asset indexing, Comfy integration and
+      generation routes. Low risk: copy, docs, tests and icons.
+    security_risk_instructions: |
+      Fork Pineapple runs locally and spends user-supplied provider keys. Treat
+      anything that can expose keys, read or write outside the project folders,
+      weaken loopback or cross-origin guards, or give agent subprocesses extra
+      environment as security-sensitive. @imgly/background-removal is AGPL-3.0;
+      distributing binaries carries source and notice obligations.
+  auto_review:
+    enabled: true
+    drafts: false
+    incremental_review: true
+    base_branches:
+      - "^develop$"
+      - "^master$"
+    labels:
+      - "!wip"
+      - "!skip-review"
+  output:
+    review_info: true
+    review_details: false
+    summary:
+      placement: description
+    walkthrough:
+      collapse: true
+      review_status: true
+      changed_files_summary: true
+      related_issues: true
+      related_prs: true
+  tools:
+    ast-grep:
+      enabled: true
+    eslint:
+      enabled: true
+    actionlint:
+      enabled: true
+    zizmor:
+      enabled: true
+    gitleaks:
+      enabled: true
+    trufflehog:
+      enabled: false
+    osvScanner:
+      enabled: true
+    reactDoctor:
+      enabled: false
+    dotenvLint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+    shellcheck:
+      enabled: false
+    biome:
+      enabled: false
+    oxc:
+      enabled: false
+
+fun:
+  in_progress_fortune: false
+  art: false

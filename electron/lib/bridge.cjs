@@ -1,12 +1,12 @@
 // The Next server's side of the desktop bridge. The server runs in a utility
 // process without Electron's APIs, so it asks main for native actions over
 // parentPort and waits for the reply carrying the same id. electron/server.cjs
-// exposes request() to route code as globalThis.__nodeBananaDesktop
+// exposes request() to route code as globalThis.__forkPineappleDesktop
 // (DesktopServerBridge in src/lib/assets/types.ts); lib/bridge-main.cjs answers.
 const BRIDGE_REQUESTS = new Set(['reveal', 'trash', 'choose-directory']);
-const LIBRARY_PICKER_TITLE = 'Choose where Node Banana saves your media';
+const LIBRARY_PICKER_TITLE = 'Choose where Fork Pineapple saves your media';
 const EXPORT_PICKER_TITLE = 'Choose a folder to export to';
-const IMPORT_PICKER_TITLE = 'Choose a folder of Node Banana projects';
+const IMPORT_PICKER_TITLE = 'Choose a folder of Fork Pineapple projects';
 const REQUEST_TIMEOUT_MS = 30_000;
 // A folder picker waits on the user, not on main; this only bounds a lost reply
 // (it matches the server's own request timeout).

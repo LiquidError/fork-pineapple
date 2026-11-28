@@ -27,4 +27,4 @@ afterEach(() => {
 });
 
 // Provider retries wait between attempts; a test should not.
-process.env.NODE_BANANA_RETRY_DELAY_MS = "0";
+process.env.FORK_PINEAPPLE_RETRY_DELAY_MS = "0";

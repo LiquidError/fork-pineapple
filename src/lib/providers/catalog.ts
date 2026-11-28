@@ -1,6 +1,6 @@
 /**
  * The model catalog: each fetched provider's list (Replicate, fal.ai,
- * WaveSpeed), kept on disk under `~/.node-banana/catalog/` and in memory,
+ * WaveSpeed), kept on disk under `~/.fork-pineapple/catalog/` and in memory,
  * and served straight away.
  *
  * - A list younger than CATALOG_FRESH_MS is served as it is.
@@ -11,7 +11,7 @@
  * - A refresh that fails keeps the previous list and reports the error
  *   beside it, so a bad key or an outage never empties the browse dialog.
  *
- * `NODE_BANANA_CATALOG_DIR` moves the folder (tests point it at a temp dir).
+ * `FORK_PINEAPPLE_CATALOG_DIR` moves the folder (tests point it at a temp dir).
  * Server only.
  */
 
@@ -24,7 +24,7 @@ import type { ProviderModel } from "./types";
 
 /** How long a stored list is served without a refresh being started. */
 export const CATALOG_FRESH_MS = 6 * 60 * 60 * 1000;
-export const CATALOG_DIR_ENV = "NODE_BANANA_CATALOG_DIR";
+export const CATALOG_DIR_ENV = "FORK_PINEAPPLE_CATALOG_DIR";
 
 interface StoredCatalog {
   v: 1;
@@ -75,7 +75,7 @@ interface ProviderSlot {
 const slots = new Map<string, ProviderSlot>();
 
 export function catalogDir(): string {
-  return process.env[CATALOG_DIR_ENV] || path.join(os.homedir(), ".node-banana", "catalog");
+  return process.env[CATALOG_DIR_ENV] || path.join(os.homedir(), ".fork-pineapple", "catalog");
 }
 
 function fileFor(provider: string): string {

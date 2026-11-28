@@ -37,7 +37,7 @@ describe("useAgentHistory", () => {
     const later: AgentUIMessage[] = [...messages, { id: "a1", role: "assistant", parts: [{ type: "text", text: "Done." }] }];
     act(() => result.current.record({ id: "chat-1", messages: later }));
     expect(result.current.conversations).toEqual([]);
-    expect(JSON.parse(localStorage.getItem("node-banana-agent-conversations") ?? "[]")).toEqual([]);
+    expect(JSON.parse(localStorage.getItem("fork-pineapple-agent-conversations") ?? "[]")).toEqual([]);
     // Others still record.
     act(() => result.current.record({ id: "chat-2", messages }));
     expect(result.current.conversations.map((conversation) => conversation.id)).toEqual(["chat-2"]);

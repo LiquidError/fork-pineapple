@@ -28,7 +28,7 @@ const RAIL_WIDTH = 232;
 /** Rows shown in a long group before "Show all". */
 const COLLAPSED_ROWS = 5;
 /** Which filter groups the viewer left open (per browser). */
-export const RAIL_OPEN_KEY = "node-banana-assets-rail-open";
+export const RAIL_OPEN_KEY = "fork-pineapple-assets-rail-open";
 
 const DATE_OPTIONS: { value: AssetDatePreset; label: string }[] = [
   { value: "any", label: "Any time" },

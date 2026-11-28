@@ -39,15 +39,15 @@ const sonner = vi.hoisted(() => ({ custom: vi.fn(), dismiss: vi.fn() }));
 vi.mock("sonner", () => ({ toast: sonner }));
 
 /** The first-run hint's key, owned by FirstRunHint. */
-const FIRST_RUN_KEY = "node-banana-assets-first-run-shown";
-const ROOT = "/Users/me/Pictures/Node Banana";
+const FIRST_RUN_KEY = "fork-pineapple-assets-first-run-shown";
+const ROOT = "/Users/me/Pictures/Fork Pineapple";
 
 const makeStatus = (overrides: Partial<LibraryStatus> = {}): LibraryStatus => ({
   available: true,
   root: ROOT,
   source: "default",
   defaultRoot: ROOT,
-  cacheDir: "/Users/me/Library/Caches/Node Banana",
+  cacheDir: "/Users/me/Library/Caches/Fork Pineapple",
   platform: "darwin",
   synced: null,
   counts: { assets: 0, trashed: 0, bytes: 0 },
@@ -156,7 +156,7 @@ describe("LibraryNotices", () => {
   describe("fallback folder", () => {
     const fallback = makeStatus({
       source: "fallback",
-      root: "/Users/me/Node Banana",
+      root: "/Users/me/Fork Pineapple",
       empty: false,
       fallbackReason: "Pictures could not be written to, so generations are saved in your home folder.",
     });

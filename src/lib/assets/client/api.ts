@@ -322,7 +322,7 @@ export async function startImport(request: ImportProjectsRequest): Promise<Libra
   return startJob(ASSET_ROUTES.importProjects, request);
 }
 
-/** The Node Banana projects under `root`, nested ones included; malformed rows are dropped. */
+/** The Fork Pineapple projects under `root`, nested ones included; malformed rows are dropped. */
 export async function scanProjects(root: string): Promise<ScanProjectsResult> {
   const body = await sendJson<Partial<ScanProjectsResult>>(ASSET_ROUTES.scanProjects, "POST", { root });
   const projects = Array.isArray(body.projects)

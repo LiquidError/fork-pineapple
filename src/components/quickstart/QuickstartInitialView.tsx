@@ -40,11 +40,11 @@ export function QuickstartInitialView({
       <DialogPane width={300}>
         <div className="flex items-center justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/banana_icon.png" alt="" className="w-10 h-10 rounded-[10px]" />
+          <img src="/fork-pineapple-icon.png" alt="" className="w-10 h-10 rounded-[10px]" />
           {APP_VERSION && <DialogEyebrow className="text-neutral-500">{APP_VERSION}</DialogEyebrow>}
         </div>
         <div>
-          <h1 className="sr-only">Node Banana</h1>
+          <h1 className="sr-only">Fork Pineapple</h1>
           <DialogWordmark />
           <ul className="mt-[18px] flex flex-col gap-1 font-mono text-[11px] leading-4 tracking-eyebrow uppercase text-ink-3">
             <li>Free</li>
@@ -66,7 +66,7 @@ export function QuickstartInitialView({
           <OptionRow
             onClick={onSelectLoad}
             title="Open project"
-            description="From your Node Banana folder"
+            description="From your Fork Pineapple folder"
           />
           <OptionRow
             onClick={onSelectTemplates}
@@ -86,7 +86,7 @@ export function QuickstartInitialView({
               className="group mt-auto flex items-center gap-2 h-11 px-1 border-t border-card text-left text-[13px] leading-[18px] transition-colors hover:bg-white/[0.03] focus-visible:outline-none focus-visible:bg-white/[0.04]"
             >
               <History size={16} strokeWidth={1.75} className="shrink-0 text-neutral-500" />
-              <span className="text-neutral-500">Used Node Banana before?</span>
+              <span className="text-neutral-500">Used an earlier build?</span>
               <span className="font-display font-semibold tracking-[-0.01em] text-neutral-200 group-hover:text-white transition-colors">
                 Bring in your projects
               </span>
@@ -95,9 +95,9 @@ export function QuickstartInitialView({
           )}
         </div>
         <div className="shrink-0 flex flex-wrap gap-x-5 gap-y-2 px-8 pt-4 pb-5">
-          <FootLink href="https://node-banana-docs.vercel.app/">Docs</FootLink>
-          <FootLink href="https://discord.com/invite/89Nr6EKkTf">Discord</FootLink>
-          <FootLink href="https://x.com/ReflctWillie">@ReflctWillie</FootLink>
+          <FootLink href="https://github.com/LiquidError/fork-pineapple#readme">README</FootLink>
+          <FootLink href="https://github.com/LiquidError/fork-pineapple/issues">Issues</FootLink>
+          <FootLink href="https://github.com/shrimbly/node-banana">Upstream</FootLink>
         </div>
       </DialogPage>
     </>

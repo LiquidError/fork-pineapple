@@ -1,7 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
 // Narrow capabilities on every desktop platform; never expose the IPC transport.
-contextBridge.exposeInMainWorld('nodeBananaDesktop', {
+contextBridge.exposeInMainWorld('forkPineappleDesktop', {
   // Available synchronously from the first script; the <html> attribute below
   // arrives only at DOMContentLoaded, which React may beat under streaming.
   platform: process.platform,
@@ -72,7 +72,7 @@ if (process.platform === 'darwin' || process.platform === 'win32') {
   // so a window that starts maximised shows the restore glyph.
   let maximized = false;
   ipcRenderer.on('desktop:window-maximized', (_event, value) => { maximized = value === true; });
-  contextBridge.exposeInMainWorld('nodeBananaWindow', {
+  contextBridge.exposeInMainWorld('forkPineappleWindow', {
     close: () => ipcRenderer.send('desktop:window-action', 'close'),
     minimize: () => ipcRenderer.send('desktop:window-action', 'minimize'),
     toggleFullscreen: () => ipcRenderer.send('desktop:window-action', 'toggle-fullscreen'),

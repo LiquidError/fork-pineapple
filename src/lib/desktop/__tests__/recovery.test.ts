@@ -66,7 +66,7 @@ it('serializes slow writes and coalesces later changes', async () => {
 it('persists blob bytes before encoding and rejects expired URLs without publishing', async () => {
   const { encodeRecovery } = await import('../recovery');
   const putAsset = vi.fn(async () => ({ ok: true, value: { $recoveryAsset: 'hash', mime: 'video/mp4' } }));
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: { putAsset } } });
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: { putAsset } } });
   const originalFetch = global.fetch;
   try {
     global.fetch = vi.fn(async () => ({ ok: true, blob: async () => ({ type: 'video/mp4', arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer }) })) as unknown as typeof fetch;
@@ -83,7 +83,7 @@ it('persists blob bytes before encoding and rejects expired URLs without publish
     await expect(encodeRecovery(value)).rejects.toThrow('Expired blob');
   } finally {
     global.fetch = originalFetch;
-    delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop;
+    delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop;
   }
 });
 
@@ -92,7 +92,7 @@ it('externalizes repeated data URLs before IPC and reuses the next checkpoint me
   const { encodeRecovery } = await import('../recovery');
   const ref = { $recoveryAsset: 'hash', mime: 'image/png' };
   const putAsset = vi.fn(async () => ({ ok: true, value: ref }));
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: { putAsset } } });
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: { putAsset } } });
   const originalFetch = global.fetch;
   try {
     global.fetch = vi.fn(async () => ({ ok: true, blob: async () => ({ type: 'image/png', arrayBuffer: async () => new Uint8Array([1, 2, 3]).buffer }) })) as unknown as typeof fetch;
@@ -111,13 +111,13 @@ it('externalizes repeated data URLs before IPC and reuses the next checkpoint me
     // The encoder must upload again instead of reusing an expired cache entry.
     await encodeRecovery(value);
     expect(putAsset).toHaveBeenCalledTimes(2);
-  } finally { global.fetch = originalFetch; delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop; }
+  } finally { global.fetch = originalFetch; delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop; }
 });
 
 it('hydrates duplicate references in renderer memory with bounded reads', async () => {
   const { hydrateRecovery } = await import('../recovery');
   const readAsset = vi.fn(async ({ offset }: { offset: number }) => ({ ok: true, value: { bytes: new Uint8Array(offset ? [3] : [1, 2]), size: 3 } }));
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { recovery: { readAsset } } });
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { recovery: { readAsset } } });
   try {
     const value = snapshot();
     const asset = { $recoveryAsset: 'hash', mime: 'image/png' };
@@ -125,5 +125,5 @@ it('hydrates duplicate references in renderer memory with bounded reads', async 
     const result = await hydrateRecovery(value);
     expect(result.tabs[0].snapshot.nodes[0].data).toMatchObject({ image: 'data:image/png;base64,AQID', outputImage: 'data:image/png;base64,AQID' });
     expect(readAsset.mock.calls.map(([request]) => request.offset)).toEqual([0, 2]);
-  } finally { delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop; }
+  } finally { delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop; }
 });

@@ -46,7 +46,7 @@ const ID = "ed0000000000a1";
 const OTHER = "ed0000000000b2";
 const editor = () => useStitchEditorStore.getState();
 const doc = (id = ID): EditDocument => ({
-  kind: "node-banana-edit",
+  kind: "fork-pineapple-edit",
   version: 1,
   id,
   name: id === ID ? "Trip" : "Other",
