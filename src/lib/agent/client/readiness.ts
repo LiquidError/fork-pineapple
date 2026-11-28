@@ -11,6 +11,8 @@ export type AgentReadiness =
   /** The status route itself failed. */
   | { kind: "unavailable"; message: string }
   | { kind: "not_installed"; status: AgentHarnessStatus }
+  /** The harness runs on a key the user has not set (OpenRouter). */
+  | { kind: "needs_key"; status: AgentHarnessStatus }
   | { kind: "signed_out"; status: AgentHarnessStatus }
   /** A vendor sign-in is running: a first login, or one replacing a login that can't run. */
   | { kind: "signing_in"; status: AgentHarnessStatus; url?: string; userCode?: string }
@@ -44,7 +46,7 @@ export interface DeriveReadinessInput {
 }
 
 export function isHarnessReady(status: AgentHarnessStatus | undefined): boolean {
-  return !!status && status.installed && status.signedIn && status.billing === "subscription";
+  return !!status && status.installed && status.signedIn && (status.billing === "subscription" || status.billing === "credits");
 }
 
 export function deriveAgentReadiness({
@@ -56,6 +58,7 @@ export function deriveAgentReadiness({
   if (!status) {
     return fetchError ? { kind: "unavailable", message: fetchError } : { kind: "loading" };
   }
+  if (status.needsKey) return { kind: "needs_key", status };
   if (!status.installed) return { kind: "not_installed", status };
   if (isHarnessReady(status)) return { kind: "ready", status };
 
@@ -122,6 +125,7 @@ export function readinessTone(readiness: AgentReadiness): AgentStatusTone {
     case "sign_in_failed":
       return "attention";
     case "not_installed":
+    case "needs_key":
     case "wrong_billing":
     case "unconfirmed_billing":
       return "blocked";
@@ -133,6 +137,7 @@ export function readinessTone(readiness: AgentReadiness): AgentStatusTone {
 export const HARNESS_LABELS: Record<AgentHarnessId, string> = {
   claude: "Claude Code",
   codex: "Codex",
+  openrouter: "OpenRouter",
 };
 
 /**
@@ -170,12 +175,20 @@ export const HARNESS_BILLING_COPY: Record<
     footer: "Runs on your ChatGPT plan's Codex limits through Codex. Stops at the limit instead of spending credits.",
     signInNote: "Codex signs you in with OpenAI, in your browser. Fork Pineapple never sees your password or tokens.",
   },
+  openrouter: {
+    plan: "OpenRouter credits",
+    account: "OpenRouter",
+    runsOn: "Uses your OpenRouter credits.",
+    footer: "Runs on your OpenRouter credits through the OpenRouter Agent SDK, up to the limit your balance allows. Stops when the balance runs out; each turn spends a small amount at the rate your model sets.",
+    signInNote: "Add or change the key in Settings → Providers. The key is stored with your other provider keys.",
+  },
 };
 
 /** How to get each CLI onto this computer, for the not-installed card. */
 export const HARNESS_INSTALL: Record<AgentHarnessId, { command: string; guideUrl: string }> = {
   claude: { command: "npm install -g @anthropic-ai/claude-code", guideUrl: "https://docs.claude.com/en/docs/claude-code/setup" },
   codex: { command: "npm install -g @openai/codex", guideUrl: "https://developers.openai.com/codex/cli" },
+  openrouter: { command: "", guideUrl: "https://openrouter.ai/settings/keys" },
 };
 
 /** How long the vendor CLIs are given to finish a sign-in before the server gives up on the flow. */
@@ -204,6 +217,7 @@ const CHOOSER_RANK: Record<AgentReadinessKind, number> = {
   signing_in: 1,
   wrong_billing: 2,
   unconfirmed_billing: 2,
+  needs_key: 1,
   not_installed: 3,
   unavailable: 4,
   loading: 5,
@@ -225,10 +239,12 @@ export function chooserOrder(readiness: Record<AgentHarnessId, AgentReadiness>):
 export const HARNESS_CLI_OPENS_BROWSER: Record<AgentHarnessId, boolean> = {
   claude: true,
   codex: false,
+  openrouter: false,
 };
 
 /** Fallback terminal commands, used until the status route has answered. */
 export const HARNESS_SIGN_IN_COMMANDS: Record<AgentHarnessId, string> = {
   claude: "claude auth login",
   codex: "codex login",
+  openrouter: "",
 };

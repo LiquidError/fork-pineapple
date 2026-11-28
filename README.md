@@ -34,7 +34,7 @@ The fork keeps its state completely separate from the original: its own `Fork Pi
 
 ## What I'm working on
 
-- **OpenRouter support** — the next feature. OpenRouter's OpenAI-compatible API should let one key reach many models.
+- **OpenRouter support** - one key for many image models, and a third way to run the agent (through the OpenRouter Agent SDK).
 - Small quality-of-life fixes as I hit them in my own workflows.
 - Keeping the fork buildable from source, with the desktop app built locally.
 
@@ -56,7 +56,7 @@ Fork Pineapple is a node-based workflow editor for AI media generation. Drag nod
 | Feature | Description |
 |:--------|:------------|
 | **Desktop app** | A self-built Mac app (Apple Silicon) or Windows installer. Keys are encrypted at rest; workflows and media stay on your disk |
-| **Agent** | A chat window that builds workflows, edits the canvas and changes node settings, running on your own Claude Code or Codex (ChatGPT) subscription through the vendor's CLI, never on API credits |
+| **Agent** | A chat window that builds workflows, edits the canvas and changes node settings, running on your own Claude Code or Codex (ChatGPT) subscription through the vendor's CLI, or on your OpenRouter credits through the OpenRouter Agent SDK |
 | **Asset library** | Everything you generate is saved as it is made and browsable in the Assets view, with filters, favourites, tags, and the workflow that made it |
 | **Dynamic Prompting** | Build prompts with variables, LLM-powered text construction, and reusable prompt chains that adapt per run and per input |
 | **Prompt to Workflow** | Generate complete workflows from natural language descriptions |
@@ -83,7 +83,7 @@ Fork Pineapple is a node-based workflow editor for AI media generation. Drag nod
 | [WaveSpeed](https://wavespeed.ai/) | Supported |
 | [ComfyUI](https://platform.comfy.org/) (Comfy Router: Flux, GPT Image, Nano Banana, Seedream, Kling, Veo, Runway, LTX and more) | Supported |
 | [OpenAI](https://openai.com/) | LLM and image models |
-| [OpenRouter](https://openrouter.ai/) | Planned |
+| [OpenRouter](https://openrouter.ai/) | Supported: image models and the agent harness |
 
 ## Getting Started
 

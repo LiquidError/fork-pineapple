@@ -181,7 +181,7 @@ const messageSchema = z.looseObject({
   parts: z.array(z.looseObject({ type: z.string() })),
 });
 
-const harnessIdSchema: z.ZodType<AgentHarnessId> = z.enum(["claude", "codex"]);
+const harnessIdSchema: z.ZodType<AgentHarnessId> = z.enum(["claude", "codex", "openrouter"]);
 
 /**
  * A Claude session or Codex thread id (a UUID either way). Anything else is
@@ -364,6 +364,9 @@ export function harnessNotReady(status: AgentHarnessStatus): { code: AgentErrorC
         `Sign in to ${status.label} with your subscription to use the agent (\`${status.signInCommand}\`).`,
     };
   }
+  // OpenRouter is paid from its own prepaid credits; the panel says so before
+  // the first turn, so a key is the only thing to confirm here.
+  if (status.billing === "credits") return null;
   if (status.billing !== "subscription") {
     return {
       code: "wrong_billing",
@@ -982,7 +985,7 @@ async function runClaimedTurn(
 
   let status: AgentHarnessStatus;
   try {
-    status = await harness.getStatus();
+    status = await harness.getStatus(options.providerKeys);
   } catch (error) {
     logger.error("api.error", "Agent status check failed", logContext, asError(error));
     turn.finishWithNotice("harness_error", `Could not check ${harness.label}: ${errorMessage(error)}`);
@@ -1034,6 +1037,7 @@ async function runClaimedTurn(
         tools: wrapToolRuntime(createResearchToolRuntime(research, promptNotes), turn, { chatId: body.id }),
         webAccess: true,
         signal,
+        ...(options.providerKeys ? { providerKeys: { openrouter: options.providerKeys.openrouter } } : {}),
         ...modelChoice,
       };
     } else {
@@ -1066,6 +1070,7 @@ async function runClaimedTurn(
         tools: wrapToolRuntime(runtime, turn, { chatId: body.id }),
         signal,
         ...(body.sessionId ? { sessionId: body.sessionId } : {}),
+        ...(options.providerKeys ? { providerKeys: { openrouter: options.providerKeys.openrouter } } : {}),
         ...modelChoice,
       };
     }

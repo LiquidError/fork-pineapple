@@ -2,10 +2,11 @@
  * Fork Pineapple agent: shared contracts.
  *
  * The agent is a chat window on the canvas. Each turn runs on the user's own
- * Claude Code or Codex (ChatGPT) login through the official CLI, never on API
- * credits. The CLI calls our tools; the tools edit a server-side draft of the
- * canvas and stream the resulting graph operations back to the browser, which
- * applies them to the Zustand store.
+ * Claude Code or Codex (ChatGPT) login through the official CLI, or on
+ * OpenRouter through its Agent SDK on an OpenRouter key. The harness calls our
+ * tools; the tools edit a server-side draft of the canvas and stream the
+ * resulting graph operations back to the browser, which applies them to the
+ * Zustand store.
  *
  *   browser ──POST /api/agent/chat {messages, harness, sessionId, workflow}──▶ route
  *   route ──runTurn──▶ harness (Claude Agent SDK | codex app-server)
@@ -22,15 +23,27 @@ import type { RunScope } from "@/store/utils/runBatch";
 // Harnesses
 // ---------------------------------------------------------------------------
 
-export type AgentHarnessId = "claude" | "codex";
+export type AgentHarnessId = "claude" | "codex" | "openrouter";
 
-export const AGENT_HARNESS_IDS: readonly AgentHarnessId[] = ["claude", "codex"];
+export const AGENT_HARNESS_IDS: readonly AgentHarnessId[] = ["claude", "codex", "openrouter"];
+
+/**
+ * The provider keys a harness may read for its own status and turn. Only the
+ * OpenRouter harness needs one; the CLIs use their own vendor login.
+ */
+export interface AgentProviderKeys {
+  openrouter?: string;
+}
 
 /** The turn's opening status line, from the moment it is sent until the reply starts. */
 export const AGENT_OPENING_STATUS = "Fallooning…";
 
-/** Who pays for a turn. Only "subscription" may run. */
-export type AgentBilling = "subscription" | "api" | "none" | "unknown";
+/**
+ * Who pays for a turn. Claude Code and Codex run only on "subscription";
+ * OpenRouter runs on "credits" (its own prepaid balance), which the panel
+ * names explicitly before a turn.
+ */
+export type AgentBilling = "subscription" | "credits" | "api" | "none" | "unknown";
 
 export interface AgentModelOption {
   id: string;
@@ -83,6 +96,8 @@ export interface AgentHarnessStatus {
    * the harness is ready: installed && signedIn && billing === "subscription".
    */
   problem?: string;
+  /** The harness runs on a key the user has not set yet (OpenRouter). */
+  needsKey?: true;
   /**
    * The plan's included usage ran out at the last check: turns are refused
    * (never billed as extra usage or credits) until `until`. The login itself
@@ -163,12 +178,15 @@ export interface HarnessTurnParams {
   /** Turn on the harness's own web search (research turns only, which have no canvas tools). */
   webAccess?: boolean;
   signal: AbortSignal;
+  /** Provider keys this turn may use (OpenRouter's key); never sent to a vendor CLI. */
+  providerKeys?: AgentProviderKeys;
 }
 
 export interface AgentHarness {
   id: AgentHarnessId;
   label: string;
-  getStatus(): Promise<AgentHarnessStatus>;
+  /** `providerKeys`: the OpenRouter key, for the one harness that uses one. */
+  getStatus(providerKeys?: AgentProviderKeys): Promise<AgentHarnessStatus>;
   /** Start the vendor's own sign-in flow (the official CLI). Never touches tokens. */
   startSignIn(options?: AgentSignInOptions): Promise<AgentSignInStart>;
   /** Stop a running sign-in: the CLI is killed (or its login cancelled) and the status reads idle again. */

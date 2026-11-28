@@ -18,7 +18,8 @@ export interface BillingVerdict {
 
 /** Whether a harness may run a turn right now. */
 export function isHarnessReady(status: Pick<AgentHarnessStatus, "installed" | "signedIn" | "billing">): boolean {
-  return status.installed && status.signedIn && status.billing === "subscription";
+  // "credits" is OpenRouter's own prepaid balance; the panel says so.
+  return status.installed && status.signedIn && (status.billing === "subscription" || status.billing === "credits");
 }
 
 /**

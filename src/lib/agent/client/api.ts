@@ -37,9 +37,10 @@ async function describeFailure(response: Response): Promise<string> {
 export async function fetchAgentStatus(
   harness?: AgentHarnessId,
   signal?: AbortSignal,
+  headers?: Record<string, string>,
 ): Promise<AgentStatusResponse> {
   const url = harness ? `${AGENT_STATUS_API}?harness=${encodeURIComponent(harness)}` : AGENT_STATUS_API;
-  const response = await fetch(url, { signal, cache: "no-store" });
+  const response = await fetch(url, { signal, cache: "no-store", ...(headers ? { headers } : {}) });
   if (!response.ok) {
     throw new Error(`Couldn't check the agent status: ${await describeFailure(response)}`);
   }

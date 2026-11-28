@@ -198,7 +198,7 @@ describe("billing copy", () => {
     // The footer is where the limits are explained; the card's lead is one line.
     expect(footer).toMatch(/limit/i);
     expect(footer).toMatch(/stops/i);
-    expect(runsOn).toMatch(/paid Claude subscription|ChatGPT plan/);
+    expect(runsOn).toMatch(/paid Claude subscription|ChatGPT plan|OpenRouter credits/);
   });
 });
 
@@ -214,6 +214,7 @@ describe("readiness helpers", () => {
     [{ kind: "wrong_billing", status: s }, "blocked", false],
     [{ kind: "unconfirmed_billing", status: s }, "blocked", false],
     [{ kind: "not_installed", status: s }, "blocked", false],
+    [{ kind: "needs_key", status: s }, "blocked", false],
   ];
 
   it.each(cases)("%o → tone %s, poll %s", (readiness, tone, poll) => {

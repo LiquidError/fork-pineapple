@@ -17,6 +17,7 @@ import { NextRequest, NextResponse } from "next/server";
 
 import { getHarness } from "@/lib/agent/server/harnesses";
 import { checkSameOrigin, isVouchedLocal } from "@/lib/agent/server/sameOrigin";
+import { providerKeysFromHeaders } from "@/lib/providers/keys";
 import {
   AGENT_HARNESS_IDS,
   type AgentHarnessId,
@@ -49,7 +50,10 @@ export async function GET(request: NextRequest) {
     return NextResponse.json<AgentStatusErrorResponse>({ error: unknownHarnessMessage(requested) }, { status: 400 });
   }
 
-  const statuses = await Promise.all(ids.map(readStatus));
+  // OpenRouter's status needs its key; the panel sends it as the same header
+  // the models routes use. The CLIs ignore this.
+  const keys = providerKeysFromHeaders(request.headers);
+  const statuses = await Promise.all(ids.map((id) => readStatus(id, keys)));
   const harnesses = isVouchedLocal(request) ? statuses : statuses.map(withoutAccountEmail);
   return NextResponse.json<AgentStatusResponse>(
     { harnesses },
@@ -58,9 +62,9 @@ export async function GET(request: NextRequest) {
   );
 }
 
-async function readStatus(id: AgentHarnessId): Promise<AgentHarnessStatus> {
+async function readStatus(id: AgentHarnessId, keys: ReturnType<typeof providerKeysFromHeaders>): Promise<AgentHarnessStatus> {
   try {
-    return await getHarness(id).getStatus();
+    return await getHarness(id).getStatus(keys);
   } catch (error) {
     return unavailableHarnessStatus(id, error);
   }

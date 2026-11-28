@@ -71,6 +71,8 @@ export function describeReadiness(readiness: AgentReadiness): string {
       return "Unconfirmed";
     case "not_installed":
       return "Not available";
+    case "needs_key":
+      return "Needs key";
   }
 }
 

@@ -79,11 +79,14 @@ export function isAgentHarnessId(value: unknown): value is AgentHarnessId {
 export const AGENT_HARNESS_LABELS: Record<AgentHarnessId, string> = {
   claude: "Claude Code",
   codex: "Codex",
+  openrouter: "OpenRouter",
 };
 
+/** OpenRouter has no sign-in command; its key is set in Settings. */
 const SIGN_IN_COMMANDS: Record<AgentHarnessId, string> = {
   claude: "claude auth login",
   codex: "codex login",
+  openrouter: "",
 };
 
 export function unknownHarnessMessage(value: unknown): string {

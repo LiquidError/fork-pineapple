@@ -40,6 +40,8 @@ function describeOption(readiness: AgentReadiness): { status: string; action: st
       return { status: "Wrong account", action: "Switch account", kind: "show", primary: false };
     case "unconfirmed_billing":
       return { status: "No subscription", action: "Switch account", kind: "show", primary: false };
+    case "needs_key":
+      return { status: "Needs key", action: "Add key", kind: "show", primary: true };
     case "not_installed":
       return { status: "Not installed", action: "Install", kind: "show", primary: false };
     case "unavailable":
@@ -67,8 +69,8 @@ export function AgentChooserCard({ readiness, onPick, onCheckAgain, checking = f
   return (
     <div data-testid="agent-chooser" className="flex w-full flex-col gap-5 px-4 pb-6 pt-5">
       <CardHeading harness="Agent" tone="unknown" pulse={false} title="Choose how to run the agent" size="full">
-        Fork Pineapple runs the agent on a paid subscription you already have. Pick one to sign in; you can switch later
-        from the header.
+        Fork Pineapple runs the agent on a paid subscription you already have, or on OpenRouter credits. Pick one; you
+        can switch later from the header.
       </CardHeading>
       <div className="flex flex-col gap-2.5">
         {order.map((id, index) => {
