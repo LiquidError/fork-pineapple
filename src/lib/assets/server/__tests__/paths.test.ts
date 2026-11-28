@@ -243,7 +243,10 @@ describe("other platforms", () => {
     expect(parseXdgDocuments('XDG_DOCUMENTS_DIR="$HOME/"', "/home/ada")).toBeNull();
   });
 
-  it("uses the user-dirs file on Linux", async () => {
+  // This simulates a POSIX home on the host filesystem. On Windows the
+  // XDG parsing would see a `C:\…` home, which is not a POSIX path; skip it
+  // there rather than create paths outside the temp folder.
+  it.skipIf(process.platform === "win32")("uses the user-dirs file on Linux", async () => {
     const config = path.join(home, ".config");
     fs.mkdirSync(config);
     fs.writeFileSync(path.join(config, "user-dirs.dirs"), 'XDG_DOCUMENTS_DIR="$HOME/Fotos"\n');

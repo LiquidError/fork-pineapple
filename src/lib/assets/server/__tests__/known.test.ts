@@ -125,7 +125,9 @@ describe("isWorkflowFile", () => {
     const noEdges = path.join(base, "no-edges.json");
     fs.writeFileSync(noEdges, JSON.stringify({ version: 1, nodes: [] }));
     const huge = path.join(base, "huge.json");
-    fs.writeFileSync(huge, `{"version":1,"nodes":[${'{"id":"n"},'.repeat(200_000)}{}],"edges":[]}`);
+    // One long node string, not 200k small objects: still larger than the
+    // head and tail read windows, but much quicker to create and scan.
+    fs.writeFileSync(huge, `{"version":1,"nodes":["${"x".repeat(1_000_000)}"],"edges":[]}`);
     const other = path.join(base, "package.json");
     fs.writeFileSync(other, JSON.stringify({ name: "x", version: "1" }));
     expect(await isWorkflowFile(good)).toBe(true);
