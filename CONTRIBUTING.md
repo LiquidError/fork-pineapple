@@ -22,6 +22,8 @@ without promising triage for every drive-by PR.
 - Branch from `develop` and open PRs into `develop`.
 - `master` is the release branch. It moves only by a PR from `develop`.
 - Keep one logical change per PR and use the PR template.
+- Keep each PR under CodeRabbit's 100-file review limit. Split larger work by
+  area instead of hiding files with a broad path filter.
 - Run `npm run typecheck`, `npm run test:run`, and `cd site && npm run build`
   when `site/` changes.
 - Keep persistent state namespaced: `FORK_PINEAPPLE_*` environment variables,
