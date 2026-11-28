@@ -1,0 +1,26 @@
+# Temporary review scope for the first fork PR, which is large because the
+# rename touches most files. The OSS plan reviews up to 100 files; this focuses
+# CodeRabbit on the state, licensing, API and desktop changes. Remove this file
+# after the review so later PRs use the normal scope.
+reviews:
+  path_filters:
+    - "src/lib/desktop/**"
+    - "src/lib/assets/server/**"
+    - "src/lib/agent/server/**"
+    - "src/lib/edits/**"
+    - "src/store/**"
+    - "src/app/api/community-workflows/**"
+    - "electron/**"
+    - "server.js"
+    - "next.config.ts"
+    - "package.json"
+    - "NOTICE"
+    - "THIRD_PARTY_NOTICES.md"
+    - "LICENSE"
+    - "LICENSES/**"
+    - "SECURITY.md"
+    - "CONTRIBUTING.md"
+    - ".github/PULL_REQUEST_TEMPLATE.md"
+    - "!**/__tests__/**"
+    - "!**/*.test.*"
+    - "!electron/tests/**"
