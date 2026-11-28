@@ -25,7 +25,7 @@ let root: string;
 
 beforeEach(() => {
   base = tempDir("nb-known-");
-  root = path.join(base, "Node Banana");
+  root = path.join(base, "Fork Pineapple");
   fs.mkdirSync(root);
 });
 
@@ -67,7 +67,7 @@ function input(overrides: Partial<Parameters<typeof listKnownProjects>[0]> = {})
 }
 
 describe("listKnownProjects", () => {
-  it("lists the Node Banana folder's projects: a workflow file or a generations folder, media or not", async () => {
+  it("lists the Fork Pineapple folder's projects: a workflow file or a generations folder, media or not", async () => {
     project(path.join(root, "Cats"), { name: "Cat shots", mtime: 3_000 });
     project(path.join(root, "Only generations"), { media: 0 });
     project(path.join(root, "Group", "Nested"), { name: null, media: 2, mtime: 2_000 });
@@ -111,7 +111,7 @@ describe("listKnownProjects", () => {
     expect(projects.map((found) => found.dir).sort()).toEqual([elsewhere, fromRow, inRoot].sort());
   });
 
-  it("still lists projects elsewhere when the Node Banana folder can't be read", async () => {
+  it("still lists projects elsewhere when the Fork Pineapple folder can't be read", async () => {
     const elsewhere = project(path.join(base, "Elsewhere"), { name: "E" });
     const projects = await listKnownProjects(input({ root: path.join(base, "missing"), registryDirs: [elsewhere] }));
     expect(projects.map((found) => found.dir)).toEqual([elsewhere]);

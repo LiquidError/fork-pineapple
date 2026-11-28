@@ -28,8 +28,8 @@ const token = randomBytes(32).toString('hex');
 const redactor = createRedactor();
 redactor.add([token]);
 
-app.setName('Node Banana');
-app.setPath('userData', process.env.NODE_BANANA_ELECTRON_USER_DATA || path.join(app.getPath('appData'), 'Node Banana'));
+app.setName('Fork Pineapple');
+app.setPath('userData', process.env.NODE_BANANA_ELECTRON_USER_DATA || path.join(app.getPath('appData'), 'Fork Pineapple'));
 // Test profiles must not pollute the normal application's diagnostics.
 app.setAppLogsPath(process.env.NODE_BANANA_ELECTRON_USER_DATA ? path.join(app.getPath('userData'), 'logs') : undefined);
 function validCaller(event) {
@@ -42,7 +42,7 @@ function message(options) { return window ? dialog.showMessageBox(window, option
 async function fail(error) {
   if (quitting) return;
   log(error);
-  const { response } = await message({ type: 'error', title: 'Node Banana could not start', message: redactor.redact(error.message || error), detail: 'Open the application logs for details.', buttons: ['Open Logs', 'Quit'], cancelId: 1 });
+  const { response } = await message({ type: 'error', title: 'Fork Pineapple could not start', message: redactor.redact(error.message || error), detail: 'Open the application logs for details.', buttons: ['Open Logs', 'Quit'], cancelId: 1 });
   if (response === 0) await openLogs();
   app.quit();
 }
@@ -59,9 +59,9 @@ function updateChanged(state) {
   window?.webContents.send('desktop:update-state', state);
   if (window || !state.manual) return;
   // Help → Check for Updates… with no window open: answer in a dialog instead.
-  if (state.status === 'current') void message({ type: 'info', title: 'Node Banana', message: `Node Banana ${state.currentVersion} is up to date.` });
-  else if (state.status === 'available') void message({ type: 'info', title: 'Node Banana', message: `Node Banana ${state.version} is available.`, detail: 'Open a window to download it, or view the release.', buttons: ['View Release', 'Later'], cancelId: 1 }).then(({ response }) => { if (response === 0 && state.url) openExternal(state.url); });
-  else if (state.status === 'error') void message({ type: 'error', title: 'Node Banana', message: 'Could not check for updates.', detail: state.error });
+  if (state.status === 'current') void message({ type: 'info', title: 'Fork Pineapple', message: `Fork Pineapple ${state.currentVersion} is up to date.` });
+  else if (state.status === 'available') void message({ type: 'info', title: 'Fork Pineapple', message: `Fork Pineapple ${state.version} is available.`, detail: 'Open a window to download it, or view the release.', buttons: ['View Release', 'Later'], cancelId: 1 }).then(({ response }) => { if (response === 0 && state.url) openExternal(state.url); });
+  else if (state.status === 'error') void message({ type: 'error', title: 'Fork Pineapple', message: 'Could not check for updates.', detail: state.error });
 }
 function createUpdater() {
   const preview = process.env.NODE_BANANA_ELECTRON_PREVIEW_UPDATES;
@@ -69,8 +69,8 @@ function createUpdater() {
     // The notice, end to end, without a release: a pretend updater that
     // always finds the next version and "installs" it with a dialog.
     const updater = createPreviewUpdater({ currentVersion: app.getVersion(), fail: preview === 'fail',
-      onInstall: version => void message({ type: 'info', title: 'Node Banana', message: `Preview update: Node Banana would restart into ${version} now.` }) });
-    return createUpdates({ updater, userData: app.getPath('userData'), currentVersion: app.getVersion(), releasesUrl: 'https://github.com/shrimbly/node-banana/releases', log, onChange: updateChanged });
+      onInstall: version => void message({ type: 'info', title: 'Fork Pineapple', message: `Preview update: Fork Pineapple would restart into ${version} now.` }) });
+    return createUpdates({ updater, userData: app.getPath('userData'), currentVersion: app.getVersion(), releasesUrl: 'https://github.com/LiquidError/fork-pineapple/releases', log, onChange: updateChanged });
   }
   if (!app.isPackaged) return createUnsupportedUpdates(app.getVersion());
   try {
@@ -95,9 +95,9 @@ async function startWithRetry() {
       } catch (error) {
         log(error); sendStatus();
         const occupied = error.code === 'EADDRINUSE';
-        const { response } = await message({ type: 'error', title: 'Node Banana local server',
+        const { response } = await message({ type: 'error', title: 'Fork Pineapple local server',
           message: occupied ? `Port ${port} is occupied by another process.` : 'The local server could not start.',
-          detail: occupied ? 'Close the other app using this port, then choose Retry. Node Banana keeps the same address so your preferences remain available.' : redactor.redact(error.message),
+          detail: occupied ? 'Close the other app using this port, then choose Retry. Fork Pineapple keeps the same address so your preferences remain available.' : redactor.redact(error.message),
           buttons: ['Retry', 'Open Logs', 'Quit'], defaultId: 0, cancelId: 2 });
         if (response === 1) { await openLogs(); continue; }
         if (response === 2) { app.quit(); return false; }
@@ -110,7 +110,7 @@ async function startWithRetry() {
 async function disconnected(code) {
   sendStatus(); log(`Backend exited ${code}`);
   if (quitting || !window) return;
-  const { response } = await message({ type: 'warning', title: 'Node Banana server stopped',
+  const { response } = await message({ type: 'warning', title: 'Fork Pineapple server stopped',
     message: 'The local server stopped. Your editor is still open.',
     detail: 'New executions are disabled. Restart the server to continue. Remote jobs may still be running; restarting does not resubmit requests.',
     buttons: ['Restart Server', 'Open Logs', 'Keep Editing'], defaultId: 0, cancelId: 2 });
@@ -124,7 +124,7 @@ async function createWindow() {
   let saved;
   try { saved = JSON.parse(fs.readFileSync(stateFile, 'utf8')); } catch {}
   const bounds = visibleBounds(saved?.bounds, screen.getAllDisplays(), screen.getPrimaryDisplay());
-  window = new BrowserWindow({ title: 'Node Banana', ...bounds,
+  window = new BrowserWindow({ title: 'Fork Pineapple', ...bounds,
     minWidth: Math.min(900, bounds.width), minHeight: Math.min(600, bounds.height), backgroundColor: '#0f0f0f', show: false,
     // Both desktop platforms draw their own window controls over the tab strip.
     // Windows also hides the native menu bar (setMenuBarVisibility below, not
@@ -183,7 +183,7 @@ async function createWindow() {
     rendererCrashed = true;
     log(`Renderer stopped: ${details.reason}`);
     if (quitting) return;
-    const { response } = await message({ type: 'error', title: 'Node Banana editor stopped', message: 'The editor stopped unexpectedly.', detail: 'Recover the editor to restore the latest checkpoint. Remote jobs are not resubmitted.', buttons: ['Recover Editor', 'Open Logs', 'Quit'], cancelId: 2 });
+    const { response } = await message({ type: 'error', title: 'Fork Pineapple editor stopped', message: 'The editor stopped unexpectedly.', detail: 'Recover the editor to restore the latest checkpoint. Remote jobs are not resubmitted.', buttons: ['Recover Editor', 'Open Logs', 'Quit'], cancelId: 2 });
     if (response === 1) { await openLogs(); return; }
     if (response === 2) { app.quit(); return; }
     if (!backend.online() && !await startWithRetry()) return;
@@ -288,7 +288,7 @@ else {
     if (app.isPackaged) { runtime = await provisionRuntime(path.join(process.resourcesPath, 'runtime'), app.getPath('userData')); root = runtime.directory; }
     backend = createBackend({ fork: (...args) => utilityProcess.fork(...args),
       entry: app.isPackaged ? path.join(root, 'server.cjs') : path.join(__dirname, 'server.cjs'), diagnostics, onDisconnected: disconnected,
-      options: () => ({ cwd: root, serviceName: 'Node Banana Server', stdio: 'pipe', env: {
+      options: () => ({ cwd: root, serviceName: 'Fork Pineapple Server', stdio: 'pipe', env: {
         ...(app.isPackaged ? pickHostEnvironment() : process.env),
         NODE_ENV: dev ? 'development' : 'production', NODE_BANANA_ELECTRON: '1', NODE_BANANA_LOGS_DIR: app.getPath('logs'),
         NODE_BANANA_ELECTRON_PORT: String(port), NODE_BANANA_ELECTRON_TOKEN: token,
@@ -306,7 +306,7 @@ else {
     });
     const localURLs = [`${origin}/*`, `${origin.replace('http:', 'ws:')}/*`];
     session.defaultSession.webRequest.onBeforeSendHeaders({ urls: localURLs }, (details, callback) => {
-      callback({ requestHeaders: { ...details.requestHeaders, 'X-Node-Banana-Desktop': token } });
+      callback({ requestHeaders: { ...details.requestHeaders, 'X-Fork-Pineapple-Desktop': token } });
     });
     session.defaultSession.setPermissionCheckHandler(allowedPermission);
     session.defaultSession.setPermissionRequestHandler((contents, permission, callback, details) => callback(allowedPermission(contents, permission, details.requestingUrl)));

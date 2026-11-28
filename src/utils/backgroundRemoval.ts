@@ -24,6 +24,10 @@ export async function removeImageBackground(
 ): Promise<string> {
   const { removeBackground } = await import("@imgly/background-removal");
 
+  // @imgly/background-removal is AGPL-3.0, not MIT. See THIRD_PARTY_NOTICES.md
+  // and LICENSES/AGPL-3.0.txt before distributing a built application. Its
+  // default publicPath downloads model/WASM files from staticimgly.com on first
+  // use; the image being edited is processed locally.
   // NOTE (memory tradeoff): @imgly/background-removal memoizes its
   // onnxruntime-web WASM session keyed on the config (notably `model`). This
   // means the model weights are downloaded and initialized once per distinct

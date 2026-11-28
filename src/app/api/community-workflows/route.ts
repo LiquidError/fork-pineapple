@@ -1,15 +1,22 @@
 import { NextResponse } from "next/server";
 
-const COMMUNITY_WORKFLOWS_API_URL =
-  "https://nodebananapro.com/api/public/community-workflows";
+/**
+ * The community-workflow catalog is an optional feature in this fork. Upstream
+ * proxies to a hosted service; Fork Pineapple makes no such call unless the
+ * operator explicitly sets COMMUNITY_WORKFLOWS_API_URL to an endpoint they
+ * control. With the variable unset, the Templates view simply has no
+ * community section.
+ */
+const COMMUNITY_WORKFLOWS_API_URL = process.env.COMMUNITY_WORKFLOWS_API_URL?.trim();
 
 /**
- * GET: List all community workflows from the remote API
- *
- * This proxies to the node-banana-pro hosted service which stores
- * community workflows in R2 storage.
+ * GET: List all community workflows from the configured API.
  */
 export async function GET() {
+  if (!COMMUNITY_WORKFLOWS_API_URL) {
+    return NextResponse.json({ success: true, workflows: [] });
+  }
+
   try {
     const response = await fetch(COMMUNITY_WORKFLOWS_API_URL, {
       headers: {

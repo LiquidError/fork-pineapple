@@ -6,7 +6,7 @@ shows up in the **Assets** view. Projects still exist. An asset records the
 workflow it came from, so creating a project adds that workflow's earlier
 assets to it without moving any files.
 
-The library root is the **Node Banana folder**. It holds the projects saved
+The library root is the **Fork Pineapple folder**. It holds the projects saved
 by name (`<root>/<Project>/`), `Generations/` for workflows that have no
 project yet, `Edits/` for the Edit video view's edit files
 (`<name>.nbedit`, see [edit-video.md](edit-video.md)), `Fonts/` for the
@@ -18,8 +18,8 @@ font files text layers use (see "Text layers" there), and the hidden
 
 | | macOS | Windows | Linux |
 |---|---|---|---|
-| Node Banana folder (default) | `~/Documents/Node Banana` | `Documents\Node Banana`, or `%USERPROFILE%\Node Banana` when Documents is inside OneDrive | `$(xdg-user-dir DOCUMENTS)/Node Banana` |
-| Thumbnails (rebuildable) | `~/Library/Caches/Node Banana` | `%LOCALAPPDATA%\Node Banana\Cache` | `$XDG_CACHE_HOME/node-banana` |
+| Fork Pineapple folder (default) | `~/Documents/Fork Pineapple` | `Documents\Fork Pineapple`, or `%USERPROFILE%\Fork Pineapple` when Documents is inside OneDrive | `$(xdg-user-dir DOCUMENTS)/Fork Pineapple` |
+| Thumbnails (rebuildable) | `~/Library/Caches/Fork Pineapple` | `%LOCALAPPDATA%\Fork Pineapple\Cache` | `$XDG_CACHE_HOME/node-banana` |
 | Location choice | `~/.node-banana/library.json` | same | same |
 | Project registry | `~/.node-banana/projects.json` | same | same |
 
@@ -38,7 +38,7 @@ instead, so an isolated run never touches `~/.node-banana`.
 
 The first successful use saves the default root to `library.json`. If the
 default folder can't be written (for example Controlled Folder Access, or
-permissions), the library falls back to `~/Node Banana` and says why. On a
+permissions), the library falls back to `~/Fork Pineapple` and says why. On a
 hosted, read-only server the library is unavailable, and recording falls back
 to the old project-only save.
 
@@ -123,7 +123,7 @@ to `/api/save-generation` for project workflows otherwise.
   never shown (see below). Either way the user is told the file couldn't be
   added. `recordUpload` records with `quiet`, which keeps the recorder's own
   notice back, and reads why a recording failed from the handle's `failed`.
-  Node Banana 2.2.0 and earlier do not read records of this origin. They
+  Fork Pineapple 2.2.0 and earlier do not read records of this origin. They
   list no uploads, and a clip that uses one reads "Not in the library"
   there. Since no record they read holds an upload's file, none of their
   deletes releases it. Their Clean up can remove an upload's poster when
@@ -231,7 +231,7 @@ for permission; there it deletes the files outright.
 The app knows a project from three places, merged by `listKnownProjects`
 (`known.ts`) for `GET /api/assets/projects`, newest first:
 
-- the Node Banana folder itself: any folder in it with a Node Banana
+- the Fork Pineapple folder itself: any folder in it with a Fork Pineapple
   workflow file (a `.json` with `version`, `nodes` and `edges`, read from its
   ends only) or a `generations/` folder, except `Generations/` and
   `.nodebanana/` (same bounds as the project search below, 5 seconds);
@@ -247,7 +247,7 @@ Each page load reports what its own localStorage remembers
 folders and the old `node-banana-workflows-directory`) into the registry;
 the two builds keep separate localStorage. **Adoption** happens once: while
 the root is still the default, a workflows folder that exists becomes the
-Node Banana folder — switched to when nothing is saved in the library yet,
+Fork Pineapple folder — switched to when nothing is saved in the library yet,
 else the library moves there. Adoption is also marked done when the library
 already holds assets and the page had no workflows folder.
 
@@ -261,7 +261,7 @@ are stored. It never runs alongside another job or a move; it looks again
 
 **Bringing projects in** (`POST /api/assets/projects/bring-in`) takes the
 projects found under a picked folder and a mode: `use` makes that folder the
-Node Banana folder (moving the library there when it holds anything, else
+Fork Pineapple folder (moving the library there when it holds anything, else
 switching), `move` starts the projects move, `leave` lists them where they
 are for the auto-index. The search behind it (`/import/scan`) reports each
 project's size and `recommendUse`: every visible entry at the folder's top
@@ -296,7 +296,7 @@ move (`SetLibraryRootRequest.projects`); the server moves them into the new
 folder after the library, in the same job.
 
 **The offer.** `GET /api/assets/projects` also sums the known projects
-outside the Node Banana folder (`elsewhere`: outermost count, size, groups by
+outside the Fork Pineapple folder (`elsewhere`: outermost count, size, groups by
 parent folder) for "N projects live in other folders", until
 `POST /api/assets/projects/offer { dismissed: true }`.
 

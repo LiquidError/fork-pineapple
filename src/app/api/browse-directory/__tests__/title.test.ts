@@ -14,9 +14,9 @@ import { AGENT_LOCAL_HEADER, AGENT_LOCAL_SECRET_ENV } from "@/lib/agent/server/s
 import { LIBRARY_GUARD_MESSAGE } from "@/lib/assets/server/guard";
 import { GET } from "../route";
 
-const LIBRARY_TITLE = "Choose where Node Banana saves your media";
+const LIBRARY_TITLE = "Choose where Fork Pineapple saves your media";
 const EXPORT_TITLE = "Choose a folder to export to";
-const IMPORT_TITLE = "Choose a folder of Node Banana projects";
+const IMPORT_TITLE = "Choose a folder of Fork Pineapple projects";
 const DEFAULT_TITLE = "Select a folder to save workflows";
 
 const realPlatform = process.platform;

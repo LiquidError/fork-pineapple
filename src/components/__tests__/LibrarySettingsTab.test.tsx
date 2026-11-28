@@ -36,7 +36,7 @@ vi.mock("@/store/workflowStore", () => ({
   useWorkflowStore: (selector: (state: unknown) => unknown) => selector({}),
 }));
 
-const ROOT = "/Users/me/Pictures/Node Banana";
+const ROOT = "/Users/me/Pictures/Fork Pineapple";
 
 const makeProject = (dir: string, inRoot: boolean): KnownProject => ({
   dir,
@@ -60,7 +60,7 @@ const makeStatus = (overrides: Partial<LibraryStatus> = {}): LibraryStatus => ({
   root: ROOT,
   source: "default",
   defaultRoot: ROOT,
-  cacheDir: "/Users/me/Library/Caches/Node Banana",
+  cacheDir: "/Users/me/Library/Caches/Fork Pineapple",
   platform: "darwin",
   synced: null,
   counts: { assets: 12, trashed: 3, bytes: 5 * 1024 * 1024 },
@@ -173,7 +173,7 @@ describe("LibrarySettingsTab", () => {
     });
 
     it("names the file manager on Windows and reveals the folder", async () => {
-      await renderTab(makeStatus({ platform: "win32", root: "C:\\Users\\me\\Pictures\\Node Banana" }));
+      await renderTab(makeStatus({ platform: "win32", root: "C:\\Users\\me\\Pictures\\Fork Pineapple" }));
       fireEvent.click(screen.getByRole("button", { name: "Show in Explorer" }));
       await flush();
       expect(api.revealLibraryRoot).toHaveBeenCalledTimes(1);
@@ -207,8 +207,8 @@ describe("LibrarySettingsTab", () => {
     });
 
     it.each([
-      ["the request guard refuses", "The asset library only answers Node Banana's own page on this computer."],
-      ["the server is hosted", "The asset library needs Node Banana running on your own computer."],
+      ["the request guard refuses", "The asset library only answers Fork Pineapple's own page on this computer."],
+      ["the server is hosted", "The asset library needs Fork Pineapple running on your own computer."],
     ])("cannot change the folder when %s, and says why", async (_case, reason) => {
       // No location was resolved: a picker would open on the server's screen, and the change would be refused
       await renderTab(
@@ -257,10 +257,10 @@ describe("LibrarySettingsTab", () => {
     });
 
     it("offers a retry when the status cannot be read", async () => {
-      api.fetchLibraryStatus.mockRejectedValueOnce(new Error("The asset library only answers Node Banana's own page"));
+      api.fetchLibraryStatus.mockRejectedValueOnce(new Error("The asset library only answers Fork Pineapple's own page"));
       render(<LibrarySettingsTab />);
       await flush();
-      expect(screen.getByRole("alert")).toHaveTextContent("only answers Node Banana's own page");
+      expect(screen.getByRole("alert")).toHaveTextContent("only answers Fork Pineapple's own page");
       api.fetchLibraryStatus.mockResolvedValue(makeStatus());
       fireEvent.click(screen.getByRole("button", { name: "Try again" }));
       await flush();
@@ -269,7 +269,7 @@ describe("LibrarySettingsTab", () => {
   });
 
   describe("changing the folder", () => {
-    const NEW_ROOT = "/Volumes/Media/Node Banana";
+    const NEW_ROOT = "/Volumes/Media/Fork Pineapple";
 
     it("asks the library picker for a folder, then moves the library there", async () => {
       mockBrowse({ success: true, path: NEW_ROOT });
@@ -319,7 +319,7 @@ describe("LibrarySettingsTab", () => {
       const dialog = screen.getByRole("dialog");
       expect(
         within(dialog).getByText(
-          "New projects and generations are saved there from now on. ~/Pictures/Node Banana stays as it is, and its projects stay in Open and Assets."
+          "New projects and generations are saved there from now on. ~/Pictures/Fork Pineapple stays as it is, and its projects stay in Open and Assets."
         )
       ).toBeInTheDocument();
       fireEvent.click(within(dialog).getByRole("button", { name: /Use that folder/ }));
@@ -338,7 +338,7 @@ describe("LibrarySettingsTab", () => {
         makeStatus({
           available: false,
           source: "config",
-          root: "/Volumes/Gone/Node Banana",
+          root: "/Volumes/Gone/Fork Pineapple",
           reason: "The drive is not connected.",
           counts: { assets: 0, trashed: 0, bytes: 0 },
         })
@@ -446,7 +446,7 @@ describe("LibrarySettingsTab", () => {
       fireEvent.click(screen.getByRole("button", { name: "Change…" }));
       await flush();
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-      expect(screen.getByRole("status")).toHaveTextContent("That folder is already your Node Banana folder.");
+      expect(screen.getByRole("status")).toHaveTextContent("That folder is already your Fork Pineapple folder.");
     });
 
     it("shows the picker's own error", async () => {
@@ -459,7 +459,7 @@ describe("LibrarySettingsTab", () => {
   });
 
   describe("keeping the recorder current", () => {
-    const NEW_ROOT = "/Volumes/Media/Node Banana";
+    const NEW_ROOT = "/Volumes/Media/Fork Pineapple";
 
     it("hands the status it reads to the recorder", async () => {
       const status = makeStatus();
@@ -477,7 +477,7 @@ describe("LibrarySettingsTab", () => {
     it("turns recording back on after switching away from an unplugged drive", async () => {
       mockBrowse({ success: true, path: NEW_ROOT });
       await renderTab(
-        makeStatus({ available: false, source: "config", root: "/Volumes/Gone/Node Banana", reason: "The drive is not connected." })
+        makeStatus({ available: false, source: "config", root: "/Volumes/Gone/Fork Pineapple", reason: "The drive is not connected." })
       );
       const fixed = makeStatus({ root: NEW_ROOT, source: "config" });
       api.setLibraryRoot.mockResolvedValue(fixed);
@@ -546,7 +546,7 @@ describe("LibrarySettingsTab", () => {
       const offer = screen.getByRole("region", { name: "Projects in other folders" });
       expect(offer).toHaveTextContent("2 projects live in other folders");
       expect(offer).toHaveTextContent(
-        "test-files › test workflows (1) and pet-hype (1), 3.3 GB. Move them into your Node Banana folder to keep everything in one place."
+        "test-files › test workflows (1) and pet-hype (1), 3.3 GB. Move them into your Fork Pineapple folder to keep everything in one place."
       );
     });
 
@@ -744,7 +744,7 @@ describe("library settings helpers", () => {
     const result = { root: "/w", projects: [{ dir: "/w/a", name: "A", mediaCount: 1 }], truncated: false, unreadable: 1 };
     expect(describeScan(result)).toBe("Found 1 project in /w. 1 folder couldn't be read.");
     expect(describeScan({ ...result, projects: [], unreadable: 0, truncated: true })).toBe(
-      "No Node Banana projects in /w. The search stopped early; pick a smaller folder to see the rest."
+      "No Fork Pineapple projects in /w. The search stopped early; pick a smaller folder to see the rest."
     );
     expect(formatFileCount(1)).toBe("1 file");
     expect(formatFileCount(2500)).toBe("2,500 files");

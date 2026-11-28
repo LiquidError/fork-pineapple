@@ -89,13 +89,13 @@ test('the browse-directory picker keeps its reply shape and is cancelled by a cl
   const picker = bridge.pickDirectory({ title: browseDirectoryTitle(new URLSearchParams('purpose=library')) });
   const plain = bridge.pickDirectory({ title: browseDirectoryTitle(new URLSearchParams('purpose=project')) });
   assert.deepEqual(posted, [{ type: 'choose-directory', id: 1, title: LIBRARY_PICKER_TITLE }, { type: 'choose-directory', id: 2 }]);
-  assert.equal(LIBRARY_PICKER_TITLE, 'Choose where Node Banana saves your media');
+  assert.equal(LIBRARY_PICKER_TITLE, 'Choose where Fork Pineapple saves your media');
   assert.equal(browseDirectoryTitle(new URLSearchParams('')), undefined);
   // Export and "Save a copy…" ask for a destination, not a workflow folder.
   assert.equal(EXPORT_PICKER_TITLE, 'Choose a folder to export to');
   assert.equal(browseDirectoryTitle(new URLSearchParams('purpose=export')), EXPORT_PICKER_TITLE);
   // "Find projects in a folder…" asks for a folder of projects, as the web route does.
-  assert.equal(IMPORT_PICKER_TITLE, 'Choose a folder of Node Banana projects');
+  assert.equal(IMPORT_PICKER_TITLE, 'Choose a folder of Fork Pineapple projects');
   assert.equal(browseDirectoryTitle(new URLSearchParams('purpose=import')), IMPORT_PICKER_TITLE);
   // The user may browse for as long as the request stays open.
   await delay(20);

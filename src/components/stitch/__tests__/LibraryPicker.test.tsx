@@ -98,8 +98,8 @@ function asset(id: string, overrides: Partial<AssetView> = {}): AssetView {
     tags: [],
     favorite: false,
     hasPoster: true,
-    workflow: { id: "wf_1", name: "Launch", projectPath: "/Users/me/Node Banana/Launch film" },
-    displayPath: `/Users/me/Node Banana/Generations/2026-10-16/${id}.mp4`,
+    workflow: { id: "wf_1", name: "Launch", projectPath: "/Users/me/Fork Pineapple/Launch film" },
+    displayPath: `/Users/me/Fork Pineapple/Generations/2026-10-16/${id}.mp4`,
     ...overrides,
   };
 }
@@ -293,7 +293,7 @@ describe("LibraryPicker", () => {
   });
 
   it("groups the files by project, each where its first file comes in the list", async () => {
-    const elsewhere = { id: "wf_2", name: "Desert", projectPath: "/Users/me/Node Banana/Desert spots" };
+    const elsewhere = { id: "wf_2", name: "Desert", projectPath: "/Users/me/Fork Pineapple/Desert spots" };
     api.fetchAssetPage.mockResolvedValue(
       page([asset("a1"), asset("d1", { workflow: elsewhere }), asset("a2"), asset("n1", { workflow: { id: "wf_3", name: null, projectPath: null } }), asset("d2", { workflow: elsewhere })]),
     );

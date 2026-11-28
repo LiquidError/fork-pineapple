@@ -263,7 +263,7 @@ async function main() {
     assert.equal(exportFolder.path, directory);
     const importFolder = await page.evaluate(async () => (await fetch('/api/browse-directory?purpose=import')).json());
     assert.equal(importFolder.path, directory);
-    assert.deepEqual(await desktop.evaluate(() => global.__smokePickerTitles), ['Select a folder to save workflows', 'Choose where Node Banana saves your media', 'Choose a folder to export to', 'Choose a folder of Node Banana projects']);
+    assert.deepEqual(await desktop.evaluate(() => global.__smokePickerTitles), ['Select a folder to save workflows', 'Choose where Fork Pineapple saves your media', 'Choose a folder to export to', 'Choose a folder of Fork Pineapple projects']);
     await desktop.evaluate(({ dialog }) => {
       dialog.showOpenDialog = async () => ({ canceled: true, filePaths: [] });
     });

@@ -1,7 +1,7 @@
 /**
  * The agent's save_workflow, done in the browser the way the user's own Save
  * does it: a workflow with a folder saves into it; a first save goes into a
- * new project folder named after the workflow, in the Node Banana folder (or
+ * new project folder named after the workflow, in the Fork Pineapple folder (or
  * the folder the user last saved a project in). With neither, the user's save
  * dialog opens, since only they can say where it goes.
  */
@@ -52,7 +52,7 @@ export async function saveLiveWorkflow(name?: string): Promise<SaveLiveWorkflowR
 }
 
 /**
- * Where a first save goes: a new folder in the Node Banana folder when the
+ * Where a first save goes: a new folder in the Fork Pineapple folder when the
  * library is there, else one in the last project folder used. Null when
  * there is neither.
  */

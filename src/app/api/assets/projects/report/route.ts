@@ -1,7 +1,7 @@
 /**
  * What this page load's localStorage remembers: its project folders and the
  * old default workflows folder, sent once per load. The server lists them
- * in the registry and, once, may make the workflows folder the Node Banana
+ * in the registry and, once, may make the workflows folder the Fork Pineapple
  * folder. POST ReportProjectsRequest → ReportProjectsResult
  */
 

@@ -1,5 +1,5 @@
 /**
- * Font files a text layer can name: files kept in `<Node Banana folder>/Fonts/`, shared by every edit and referenced
+ * Font files a text layer can name: files kept in `<Fork Pineapple folder>/Fonts/`, shared by every edit and referenced
  * by file name. Shared by the server, the routes and the browser; no Node or DOM imports.
  */
 

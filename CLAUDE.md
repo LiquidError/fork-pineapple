@@ -26,7 +26,7 @@ COMFY_API_KEY=your_comfy_api_key    # Optional, for ComfyUI-hosted models via Co
 
 ## Architecture Overview
 
-Node Banana is a node-based visual workflow editor for AI image generation. Users drag nodes onto a React Flow canvas, connect them via typed handles, and execute pipelines that call AI APIs.
+Fork Pineapple is a node-based visual workflow editor for AI image generation. Users drag nodes onto a React Flow canvas, connect them via typed handles, and execute pipelines that call AI APIs.
 
 ### Core Stack
 - **Next.js 16** (App Router) with TypeScript
@@ -259,7 +259,7 @@ Discovery and settings are live; wire formats are data:
 
 ## ComfyUI Integration
 
-Node Banana can run a ComfyUI workflow as a node (`comfyApp`). The workflow's
+Fork Pineapple can run a ComfyUI workflow as a node (`comfyApp`). The workflow's
 **App Mode** (linear mode) configuration defines the node's surface: the
 author's chosen inputs become typed handles, their widgets become inline
 settings, and their output nodes become typed output handles.
@@ -358,7 +358,7 @@ is a real published Blueprint that once broke it in a different way.
 | Command | Cost | What it covers |
 |---------|------|----------------|
 | `npx vitest run src/lib/comfy/__tests__/catalog.test.ts` | none | Hermetic. Runs the real conversion over recorded workflows and a recorded node catalog. Runs in CI. |
-| `npm run comfy:smoke` | credits | Real renders end to end, through Node Banana's own routes. Needs a dev server and `COMFY_SMOKE_KEY`. |
+| `npm run comfy:smoke` | credits | Real renders end to end, through Fork Pineapple's own routes. Needs a dev server and `COMFY_SMOKE_KEY`. |
 | `npm run comfy:record` | none | Re-record the corpus when Comfy Cloud's catalog moves. |
 
 Point the live tier at a local ComfyUI with
@@ -386,7 +386,7 @@ through the vendor's official CLI, never on API credits:
   harness checks that the login is a subscription and that the plan has room,
   and stops rather than use extra usage or credits.
 - Sign-in only starts the vendor's own flow (`claude auth login`, Codex's
-  app-server login). Node Banana never reads or relays tokens, and never
+  app-server login). Fork Pineapple never reads or relays tokens, and never
   relays Claude's manual-code URL.
 - The agent can only call our tools: Claude has every built-in tool off,
   Codex runs with shell/patch disabled in a read-only sandbox.
@@ -457,7 +457,7 @@ runtime keeps a draft per tab and `switch_workflow`, `new_workflow` and
 `save_workflow` emit workspace steps (`AgentWorkspaceOp`) that `useAgentChat`
 applies in stream order with the graph batches (each batch names its
 `tabId`). The turn's own tab changes never stop it; a user's still do. A first
-save goes into the Node Banana folder by name (`saveLiveWorkflow`). A workflow
+save goes into the Fork Pineapple folder by name (`saveLiveWorkflow`). A workflow
 the agent builds from scratch (on an empty canvas that was never saved, or in a
 tab it opened) it names and saves in the same turn, unless told not to: the
 prompt says so, and that `create_workflow` result reminds it. Other work it
@@ -512,7 +512,7 @@ builds without publishing unless asked.
 `electron/entitlements.mac.plist`), `--publish` uploads the artifacts and the
 updater manifests to a **draft** GitHub release `v<version>` (`GH_TOKEN`).
 Windows builds are unsigned. Artifact names carry no spaces
-(`Node-Banana-<version>-<arch>.<ext>`): GitHub renames assets with spaces and
+(`Fork-Pineapple-<version>-<arch>.<ext>`): GitHub renames assets with spaces and
 the updater would miss them.
 
 The packaged app updates itself with electron-updater, loaded from the bundled
@@ -533,8 +533,8 @@ are in `docs/desktop-preview.md`.
 
 Every generated and edited asset is saved to disk as it is made, with or
 without a project, and indexed for the Assets view (bare `A`). The library
-root is the "Node Banana folder": it defaults to `~/Documents/Node Banana`
-(Windows: `Documents\Node Banana`, or `%USERPROFILE%\Node Banana` when
+root is the "Fork Pineapple folder": it defaults to `~/Documents/Fork Pineapple`
+(Windows: `Documents\Fork Pineapple`, or `%USERPROFILE%\Fork Pineapple` when
 Documents syncs to OneDrive; Linux: `XDG_DOCUMENTS_DIR`) and holds projects
 saved by name (`<root>/<Project>/`), `Generations/` for unsaved workflows
 and the hidden `.nodebanana/` metadata. Edit projects live in `<root>/Edits/`
@@ -556,7 +556,7 @@ projects.
   path with the model that actually ran and the resolved prompt, and put the
   returned `assetId` into its carousel entry. Without it, project workflows
   fall back to `/api/save-generation`.
-- `/api/assets/*` answer only Node Banana's own page on this computer
+- `/api/assets/*` answer only Fork Pineapple's own page on this computer
   (`src/lib/assets/server/guard.ts`, same stamp as the agent routes);
   `NB_LIBRARY_ALLOWED_HOSTS` opts other hosts in. The older routes that
   read, write, list or reveal files by path (`/api/workflow`,

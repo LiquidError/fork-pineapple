@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Discord
-    url: https://discord.com/invite/89Nr6EKkTf
-    about: Questions, help with a workflow, and sharing what you made
-  - name: Documentation
-    url: https://node-banana-docs.vercel.app/
-    about: Guides and reference for every node, setting and provider
+  - name: Source and README
+    url: https://github.com/LiquidError/fork-pineapple
+    about: Build instructions, project status and the code
+  - name: Upstream Node Banana
+    url: https://github.com/shrimbly/node-banana
+    about: The original project this fork is based on

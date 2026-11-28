@@ -39,9 +39,9 @@ it('renders nothing in the browser, in development, or while there is nothing to
 });
 
 it('offers an available update, follows the download and asks to restart', async () => {
-  const { updates, emit } = installBridge({ supported: true, status: 'available', currentVersion: '1.10.0', version: '1.11.0', url: 'https://github.com/shrimbly/node-banana/releases/tag/v1.11.0' });
+  const { updates, emit } = installBridge({ supported: true, status: 'available', currentVersion: '1.10.0', version: '1.11.0', url: 'https://github.com/LiquidError/fork-pineapple/releases/tag/v1.11.0' });
   render(<DesktopUpdateNotice />);
-  expect(await screen.findByText('Node Banana 1.11.0 is available')).toBeInTheDocument();
+  expect(await screen.findByText('Fork Pineapple 1.11.0 is available')).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
   expect(updates.skip).toHaveBeenCalledOnce();
   fireEvent.click(screen.getByRole('button', { name: 'Dismiss update notice' }));
@@ -67,15 +67,15 @@ it('offers an available update, follows the download and asks to restart', async
 });
 
 it('reports a failed install with the installer to fetch by hand, and a failed manual check', async () => {
-  const { updates, emit } = installBridge({ supported: true, status: 'error', currentVersion: '1.10.0', version: '1.11.0', url: 'https://github.com/shrimbly/node-banana/releases/tag/v1.11.0', error: 'Could not get code signature for running application' });
+  const { updates, emit } = installBridge({ supported: true, status: 'error', currentVersion: '1.10.0', version: '1.11.0', url: 'https://github.com/LiquidError/fork-pineapple/releases/tag/v1.11.0', error: 'Could not get code signature for running application' });
   const open = vi.spyOn(window, 'open').mockImplementation(() => null);
   render(<DesktopUpdateNotice />);
   expect(await screen.findByText('Update failed')).toBeInTheDocument();
   expect(screen.getByRole('status')).toHaveAttribute('title', 'Could not get code signature for running application');
   fireEvent.click(screen.getByRole('button', { name: 'Get the installer' }));
-  expect(open).toHaveBeenCalledWith('https://github.com/shrimbly/node-banana/releases/tag/v1.11.0', '_blank', 'noopener');
+  expect(open).toHaveBeenCalledWith('https://github.com/LiquidError/fork-pineapple/releases/tag/v1.11.0', '_blank', 'noopener');
 
-  emit({ supported: true, status: 'error', currentVersion: '1.10.0', url: 'https://github.com/shrimbly/node-banana/releases', error: 'net::ERR_INTERNET_DISCONNECTED', manual: true });
+  emit({ supported: true, status: 'error', currentVersion: '1.10.0', url: 'https://github.com/LiquidError/fork-pineapple/releases', error: 'net::ERR_INTERNET_DISCONNECTED', manual: true });
   expect(screen.getByText('Couldn’t check for updates')).toBeInTheDocument();
   expect(screen.queryByRole('button', { name: 'Get the installer' })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Dismiss update notice' }));

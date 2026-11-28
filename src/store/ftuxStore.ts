@@ -211,7 +211,7 @@ const initialTutorialSteps: TutorialStep[] = [
     position: "left",
     waitForClick: true,
     links: [
-      { text: "Join our Discord community", url: "https://discord.gg/node-banana" },
+      { text: "Report issues on GitHub", url: "https://github.com/LiquidError/fork-pineapple/issues" },
     ],
     completed: false,
   },

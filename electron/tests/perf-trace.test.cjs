@@ -35,7 +35,7 @@ test('quitting holds once while the trace is written into the folder, then quits
     assert.equal(quits, 1);
     const [, file] = contentTracing.calls.find(([kind]) => kind === 'stop');
     assert.equal(path.dirname(file), path.join(dir, 'traces'));
-    assert.match(path.basename(file), /^node-banana-.+\.json$/);
+    assert.match(path.basename(file), /^fork-pineapple-.+\.json$/);
     assert.ok(fs.existsSync(path.join(dir, 'traces')));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });

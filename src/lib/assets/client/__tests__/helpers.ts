@@ -134,10 +134,10 @@ export function dataUrlOf(text: string, mime = "image/png"): string {
 export function libraryStatus(overrides: Partial<LibraryStatus> = {}): LibraryStatus {
   return {
     available: true,
-    root: "/Users/test/Pictures/Node Banana",
+    root: "/Users/test/Pictures/Fork Pineapple",
     source: "default",
-    defaultRoot: "/Users/test/Pictures/Node Banana",
-    cacheDir: "/Users/test/Library/Caches/Node Banana",
+    defaultRoot: "/Users/test/Pictures/Fork Pineapple",
+    cacheDir: "/Users/test/Library/Caches/Fork Pineapple",
     platform: "darwin",
     synced: null,
     counts: { assets: 0, trashed: 0, bytes: 0 },
@@ -169,7 +169,7 @@ export function assetView(overrides: Partial<AssetView> = {}): AssetView {
     tags: [],
     favorite: false,
     workflow: { id: "wf_1_abc", name: "Cats", projectPath: null },
-    displayPath: "/Users/test/Pictures/Node Banana/Generations/2026-09-27/143200_cat_aaaaaaaa.png",
+    displayPath: "/Users/test/Pictures/Fork Pineapple/Generations/2026-09-27/143200_cat_aaaaaaaa.png",
     ...overrides,
   };
 }

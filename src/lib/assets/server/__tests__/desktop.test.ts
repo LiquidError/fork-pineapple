@@ -26,7 +26,7 @@ function recorder(behaviour: (command: string, args: string[]) => void = () => {
 }
 
 describe("revealFile", () => {
-  const file = "C:\\Users\\ada\\Pictures\\Node Banana\\Generations\\a b.png";
+  const file = "C:\\Users\\ada\\Pictures\\Fork Pineapple\\Generations\\a b.png";
 
   it("selects the file in Explorer with one verbatim argument", async () => {
     const { calls, exec } = recorder();

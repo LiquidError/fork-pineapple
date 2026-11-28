@@ -54,7 +54,7 @@ afterEach(() => {
 });
 
 describe("guardAssetRequest: lets through", () => {
-  it("a fetch from Node Banana's own page", () => {
+  it("a fetch from Fork Pineapple's own page", () => {
     expect(guardAssetRequest(pagePost())).toBeNull();
   });
 
@@ -175,7 +175,7 @@ describe("guardAssetRequest: refuses with a 403", () => {
 });
 
 describe("checkAssetRequest on a server that does not vouch (plain next dev / next start)", () => {
-  it("explains how to start Node Banana instead", () => {
+  it("explains how to start Fork Pineapple instead", () => {
     delete process.env[AGENT_LOCAL_SECRET_ENV];
     expect(checkAssetRequest(pagePost())).toEqual({ ok: false, reason: LIBRARY_UNVOUCHED_MESSAGE });
   });

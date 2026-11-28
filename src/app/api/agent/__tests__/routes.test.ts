@@ -76,7 +76,7 @@ function fakeHarness(id: AgentHarnessId, events: HarnessEvent[] = []) {
 /** What server.js stamps on a loopback connection. */
 const LOCAL_SECRET = "f".repeat(64);
 
-/** Node Banana's page, over a loopback connection server.js stamped. */
+/** Fork Pineapple's page, over a loopback connection server.js stamped. */
 const SAME_ORIGIN = {
   host: "localhost:3000",
   origin: "http://localhost:3000",

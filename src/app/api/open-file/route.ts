@@ -45,7 +45,7 @@ async function isAllowedPath(target: string, projectPath: unknown): Promise<bool
  * for files saved there.
  */
 export async function POST(req: NextRequest) {
-    // Only Node Banana's own page on this computer (see guard.ts). A Host or
+    // Only Fork Pineapple's own page on this computer (see guard.ts). A Host or
     // X-Forwarded-For header alone proves nothing: the client writes both.
     const refused = guardAssetRequest(req);
     if (refused) return refused;

@@ -76,7 +76,7 @@ describe("GET /api/assets/library", () => {
     expect(facade.getLibraryStatus).not.toHaveBeenCalled();
   });
 
-  it("explains how to start Node Banana when the server cannot vouch for this machine", async () => {
+  it("explains how to start Fork Pineapple when the server cannot vouch for this machine", async () => {
     unvouch();
     const response = await getLibrary(page("/api/assets/library"));
     expect(await response.json()).toEqual({ ...UNAVAILABLE, reason: LIBRARY_UNVOUCHED_MESSAGE, reasonCode: "guard" });

@@ -5,14 +5,14 @@ import { minMac, minWindows, version } from "../lib/release";
 // /llms.txt: the page's facts as Markdown for language models that read a
 // site before answering about it, with the links that carry the detail.
 export const GET: APIRoute = ({ site }) => {
-  const base = site ?? new URL("https://nodebanana.app");
+  const base = site ?? new URL("https://forkpineapple.app");
   const url = (path: string) => new URL(path, base).href;
   const lines = [
-    "# Node Banana",
+    "# Fork Pineapple",
     "",
-    "> Node Banana is a free, open source (MIT) generative media canvas for Mac and Windows. You build AI image, video, audio, 3D and text workflows by connecting nodes on a canvas; each node calls an AI provider with your own API key. There is no account, no subscription and no telemetry.",
+    "> Fork Pineapple is an experimental, open-source fork of Node Banana. You build AI image, video, audio, 3D and text workflows by connecting nodes on a canvas; each node calls an AI provider with your own API key. The app has no account, no subscription and no telemetry. The source is MIT licensed, except the optional Remove Background node's AGPL-3.0 component.",
     "",
-    `Current version: ${version}. Desktop app for Apple Silicon Macs (${minMac} or later) and 64-bit Windows (${minWindows} or later); runs from source in a browser elsewhere.`,
+    `Based on Node Banana ${version}. The source runs on any Node.js machine; a desktop build can be made for Apple Silicon Macs (${minMac} or later) and 64-bit Windows (${minWindows} or later).`,
     "",
     "## Facts",
     "",
@@ -20,12 +20,13 @@ export const GET: APIRoute = ({ site }) => {
     "",
     "## Links",
     "",
-    `- [Website](${url("/")}): downloads for Mac (${url("/download/mac")}) and Windows (${url("/download/windows")})`,
-    "- [Documentation](https://node-banana-docs.vercel.app/): every node, setting and provider",
-    "- [Source code](https://github.com/shrimbly/node-banana): the repository, MIT licensed",
-    "- [Releases](https://github.com/shrimbly/node-banana/releases): installers, release notes and checksums",
-    "- [Changelog](https://github.com/shrimbly/node-banana/blob/master/CHANGELOG.md)",
-    "- [Discord](https://discord.com/invite/89Nr6EKkTf): help and sharing workflows",
+    `- [Website](${url("/")}): what the project is and how to run it`,
+    "- [Source code](https://github.com/LiquidError/fork-pineapple): the repository",
+    "- [README](https://github.com/LiquidError/fork-pineapple#readme): build and run instructions",
+    "- [Upstream Node Banana](https://github.com/shrimbly/node-banana): the original project, MIT licensed",
+    "- [Changelog](https://github.com/LiquidError/fork-pineapple/blob/develop/CHANGELOG.md)",
+    "- [License](https://github.com/LiquidError/fork-pineapple/blob/develop/LICENSE)",
+    "- [Third-party notices](https://github.com/LiquidError/fork-pineapple/blob/develop/THIRD_PARTY_NOTICES.md)",
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

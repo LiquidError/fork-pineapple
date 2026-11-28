@@ -14,7 +14,7 @@ const { checkWindowControls, checkStartupWindowControls, checkLibraryRoot } = re
 const run = promisify(execFile);
 const root = path.resolve(__dirname, '..');
 const supplied = process.argv.indexOf('--executable');
-const executable = supplied >= 0 ? path.resolve(process.argv[supplied + 1]) : path.join(root, 'dist-electron/mac-arm64/Node Banana.app/Contents/MacOS/Node Banana');
+const executable = supplied >= 0 ? path.resolve(process.argv[supplied + 1]) : path.join(root, 'dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple');
 const secret = 'node-banana-acceptance-secret-UNIQUE-73915';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(check, message, timeout = 20000) {
@@ -46,7 +46,7 @@ async function digestTree(directory) {
 }
 async function main() {
   const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'banana-installed-'));
-  const installed = path.join(temp, 'Applications/Node Banana.app');
+  const installed = path.join(temp, 'Applications/Fork Pineapple.app');
   const profile = path.join(temp, 'profile');
   const appSource = path.resolve(executable, '../../..');
   let desktop, page;
@@ -56,7 +56,7 @@ async function main() {
   const env = Object.fromEntries(['HOME', 'TMPDIR', 'LANG'].filter(key => process.env[key]).map(key => [key, process.env[key]]));
   env.PATH = '/usr/bin:/bin:/usr/sbin:/sbin';
   const launch = async () => {
-    const instance = await electron.launch({ executablePath: path.join(installed, 'Contents/MacOS/Node Banana'), args: [], cwd: temp,
+    const instance = await electron.launch({ executablePath: path.join(installed, 'Contents/MacOS/Fork Pineapple'), args: [], cwd: temp,
       env: { ...env, NODE_BANANA_ELECTRON_PORT: String(port), NODE_BANANA_ELECTRON_USER_DATA: profile }, timeout: 120000 });
     await instance.evaluate(({ dialog }) => {
       global.__acceptanceDialogs = [];
@@ -172,13 +172,13 @@ async function main() {
     assert.equal(await desktop.evaluate(({ BrowserWindow }) => BrowserWindow.getAllWindows().length), 1);
     assert.equal(JSON.parse(await fs.readFile(path.join(profile, 'recovery/session-v1.json'), 'utf8')).clean, false);
     await desktop.evaluate(({ dialog }) => { dialog.showMessageBoxSync = (...args) => args.at(-1).buttons?.includes('Discard and close') ? 1 : 0; });
-    const pid = await desktop.evaluate(({ app }) => app.getAppMetrics().find(p => p.name === 'Node Banana Server').pid);
+    const pid = await desktop.evaluate(({ app }) => app.getAppMetrics().find(p => p.name === 'Fork Pineapple Server').pid);
     process.kill(pid, 'SIGKILL');
     await page.getByText('Local server disconnected.', { exact: false }).waitFor();
     assert.equal(await page.getByPlaceholder('Describe what to generate...').inputValue(), 'Recovery second tab');
     await page.getByRole('button', { name: 'Restart Server', exact: true }).click();
     await until(() => page.evaluate(() => window.nodeBananaDesktop.backend.state()), 'Backend did not restart');
-    assert.equal(await desktop.evaluate(({ app }) => app.getAppMetrics().filter(p => p.name === 'Node Banana Server').length), 1);
+    assert.equal(await desktop.evaluate(({ app }) => app.getAppMetrics().filter(p => p.name === 'Fork Pineapple Server').length), 1);
     assert.equal(await page.getByPlaceholder('Describe what to generate...').inputValue(), 'Recovery second tab');
     console.log('PASS: cancelled closure preserves recovery; backend crash/restart retains both tabs and starts one replacement');
 

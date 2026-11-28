@@ -13,8 +13,8 @@ const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], weight: ["500", "600", 
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-jetbrains-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Node Banana - AI Image Workflow",
-  description: "Node-based image annotation and generation workflow using Nano Banana Pro",
+  title: "Fork Pineapple - AI Workflow Editor",
+  description: "An experimental, open-source fork of Node Banana: node-based AI image, video, audio and 3D workflows.",
 };
 
 export default function RootLayout({

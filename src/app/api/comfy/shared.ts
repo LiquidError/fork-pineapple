@@ -85,7 +85,7 @@ export interface DecodedMedia {
 /**
  * Decode a `data:` URL into bytes.
  *
- * Node Banana passes media between nodes as data URLs, so this is how a
+ * Fork Pineapple passes media between nodes as data URLs, so this is how a
  * connected image reaches the engine. Returns null for anything else (a remote
  * URL, a blob: URL that never survived serialization) so the caller can report
  * which input could not be read.

@@ -5,7 +5,7 @@
  * `/api/browse-directory` and the like).
  *
  * The library lists, streams, reveals and deletes the user's own files, and
- * the older routes take any absolute path, so they answer only Node Banana's
+ * the older routes take any absolute path, so they answer only Fork Pineapple's
  * page on this computer: not another website open in the same browser (an
  * `<img>` or a hidden form aimed at localhost) and not another device on the
  * network. The checks are the agent's (`checkSameOrigin`; its header comment
@@ -30,12 +30,12 @@ import { logger } from "@/utils/logger";
 export const LIBRARY_ALLOWED_HOSTS_ENV = "NB_LIBRARY_ALLOWED_HOSTS";
 
 export const LIBRARY_GUARD_MESSAGE =
-  "Node Banana only opens your asset library and files to its own page on this computer. " +
+  "Fork Pineapple only opens your asset library and files to its own page on this computer. " +
   `To use it from another address, add that host name to ${LIBRARY_ALLOWED_HOSTS_ENV}.`;
 
 export const LIBRARY_UNVOUCHED_MESSAGE =
-  "The asset library and file access need Node Banana's own server, which can tell this computer from another: " +
-  "start Node Banana with `npm run dev` or `npm start`, not `next dev` or `next start`.";
+  "The asset library and file access need Fork Pineapple's own server, which can tell this computer from another: " +
+  "start Fork Pineapple with `npm run dev` or `npm start`, not `next dev` or `next start`.";
 
 /** Mirrors sameOrigin.ts: a shorter stamp secret is treated as unset. */
 const MIN_LOCAL_SECRET_LENGTH = 32;

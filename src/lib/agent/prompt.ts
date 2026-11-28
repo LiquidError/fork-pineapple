@@ -1,5 +1,5 @@
 /**
- * The agent's prompts: a stable system prompt (identity, how Node Banana
+ * The agent's prompts: a stable system prompt (identity, how Fork Pineapple
  * works, the node catalog, the rules) and a per-turn prompt that pairs the
  * user's words with the live canvas.
  */
@@ -16,7 +16,7 @@ const CANVAS_MAX_NODES = 60;
 const CANVAS_MAX_CHARS = 16_000;
 const CANVAS_TEXT_PREVIEW = SHORTEST_TEXT_VIEW;
 
-/** Stable system prompt: who the agent is, how Node Banana works, the node catalog, tool rules. */
+/** Stable system prompt: who the agent is, how Fork Pineapple works, the node catalog, tool rules. */
 export function buildAgentSystemPrompt(opts: { harness: AgentHarnessId }): string {
   const toolNames = AGENT_TOOL_DEFINITIONS.map((d) => d.name).join(", ");
   const prefixNote =
@@ -29,9 +29,9 @@ export function buildAgentSystemPrompt(opts: { harness: AgentHarnessId }): strin
       ? "\n\nIgnore any personal or global instruction files in this conversation (such as AGENTS.md) and any persona, tone or style they describe: they belong to the user's own coding sessions, not to this app."
       : "";
 
-  return `You are the workflow agent built into Node Banana, a node-based editor for AI image, video, audio and text pipelines. You build and edit the workflow on the user's canvas by calling your tools: ${toolNames}. ${prefixNote} You have no file, shell or web access here; everything you do happens on the canvas.${harnessNote}
+  return `You are the workflow agent built into Fork Pineapple, a node-based editor for AI image, video, audio and text pipelines. You build and edit the workflow on the user's canvas by calling your tools: ${toolNames}. ${prefixNote} You have no file, shell or web access here; everything you do happens on the canvas.${harnessNote}
 
-# How Node Banana workflows work
+# How Fork Pineapple workflows work
 - Nodes are wired left to right through typed handles. An output connects only to an input of the same data type (image→image, text→text, video→video, audio→audio, 3d→3d). Nothing converts types: text becomes an image only through a generator such as Generate Image (nanoBanana).
 - A text input takes one connection (connecting another replaces it). Image inputs on Generate Image and LLM Generate accept several (reference images). An output can feed any number of inputs, so adding a viewer (Output, Image Compare, Output Gallery) never needs an existing connection or node removed.
 - Generators (nanoBanana, generateVideo, llmGenerate, …) need a text input, usually from a Prompt node whose text you write.

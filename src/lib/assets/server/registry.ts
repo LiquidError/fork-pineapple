@@ -5,7 +5,7 @@
  * build's localStorage remembered, the ones brought in — with what the
  * auto-index last saw of their `generations/` folder, and two one-time
  * flags: the "N projects live in other folders" offer was dismissed, and
- * the old workflows folder was adopted as the Node Banana folder.
+ * the old workflows folder was adopted as the Fork Pineapple folder.
  *
  * Reads are tolerant (a torn or hand-edited file reads as what it can);
  * writes are atomic and serialised in this process. Folders are absolute,

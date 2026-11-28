@@ -17,7 +17,7 @@ describe("QuickstartInitialView", () => {
   });
 
   describe("Basic Rendering", () => {
-    it("should render the Node Banana title and logo", () => {
+    it("should render the Fork Pineapple title and logo", () => {
       render(
         <QuickstartInitialView
           onNewProject={mockOnNewProject}
@@ -27,7 +27,7 @@ describe("QuickstartInitialView", () => {
         />
       );
 
-      expect(screen.getByText("Node Banana")).toBeInTheDocument();
+      expect(screen.getByText("Fork Pineapple")).toBeInTheDocument();
       expect(screen.getAllByAltText("").length).toBeGreaterThan(0); // Logo images
     });
 
@@ -71,7 +71,7 @@ describe("QuickstartInitialView", () => {
       );
 
       expect(screen.getByText("Start a new workflow")).toBeInTheDocument();
-      expect(screen.getByText("From your Node Banana folder")).toBeInTheDocument();
+      expect(screen.getByText("From your Fork Pineapple folder")).toBeInTheDocument();
       expect(screen.getByText("Pre-built workflows")).toBeInTheDocument();
       expect(screen.getByText("Start with Agent")).toBeInTheDocument();
     });
@@ -182,16 +182,16 @@ describe("QuickstartInitialView", () => {
         />
       );
 
-      const discordLink = screen.getByText("Discord").closest("a");
-      expect(discordLink).toHaveAttribute(
+      const issuesLink = screen.getByText("Issues").closest("a");
+      expect(issuesLink).toHaveAttribute(
         "href",
-        "https://discord.com/invite/89Nr6EKkTf"
+        "https://github.com/LiquidError/fork-pineapple/issues"
       );
-      expect(discordLink).toHaveAttribute("target", "_blank");
-      expect(discordLink).toHaveAttribute("rel", "noopener noreferrer");
+      expect(issuesLink).toHaveAttribute("target", "_blank");
+      expect(issuesLink).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("should render Twitter/X link with correct URL", () => {
+    it("should render upstream link with correct URL", () => {
       render(
         <QuickstartInitialView
           onNewProject={mockOnNewProject}
@@ -201,13 +201,13 @@ describe("QuickstartInitialView", () => {
         />
       );
 
-      const twitterLink = screen.getByText("@ReflctWillie").closest("a");
-      expect(twitterLink).toHaveAttribute("href", "https://x.com/ReflctWillie");
-      expect(twitterLink).toHaveAttribute("target", "_blank");
-      expect(twitterLink).toHaveAttribute("rel", "noopener noreferrer");
+      const upstreamLink = screen.getByText("Upstream").closest("a");
+      expect(upstreamLink).toHaveAttribute("href", "https://github.com/shrimbly/node-banana");
+      expect(upstreamLink).toHaveAttribute("target", "_blank");
+      expect(upstreamLink).toHaveAttribute("rel", "noopener noreferrer");
     });
 
-    it("should render docs link", () => {
+    it("should render README link", () => {
       render(
         <QuickstartInitialView
           onNewProject={mockOnNewProject}
@@ -217,10 +217,10 @@ describe("QuickstartInitialView", () => {
         />
       );
 
-      const docsLink = screen.getByText("Docs").closest("a");
-      expect(docsLink).toHaveAttribute("href", "https://node-banana-docs.vercel.app/");
-      expect(docsLink).toHaveAttribute("target", "_blank");
-      expect(docsLink).toHaveAttribute("rel", "noopener noreferrer");
+      const readmeLink = screen.getByText("README").closest("a");
+      expect(readmeLink).toHaveAttribute("href", "https://github.com/LiquidError/fork-pineapple#readme");
+      expect(readmeLink).toHaveAttribute("target", "_blank");
+      expect(readmeLink).toHaveAttribute("rel", "noopener noreferrer");
     });
   });
 
@@ -238,7 +238,7 @@ describe("QuickstartInitialView", () => {
       expect(screen.queryByText("Bring in your projects")).not.toBeInTheDocument();
     });
 
-    it("asks whether Node Banana was used before and calls onBringIn", () => {
+    it("asks whether Fork Pineapple was used before and calls onBringIn", () => {
       const onBringIn = vi.fn();
       render(
         <QuickstartInitialView
@@ -250,7 +250,7 @@ describe("QuickstartInitialView", () => {
         />
       );
 
-      expect(screen.getByText("Used Node Banana before?")).toBeInTheDocument();
+      expect(screen.getByText("Used an earlier build?")).toBeInTheDocument();
       fireEvent.click(screen.getByText("Bring in your projects"));
 
       expect(onBringIn).toHaveBeenCalledTimes(1);

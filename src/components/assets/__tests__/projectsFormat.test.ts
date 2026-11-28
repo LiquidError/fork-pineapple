@@ -3,11 +3,11 @@ import { elsewhereTitle, elsewhereWhere, groupLabel, shortenHomePath } from "../
 
 describe("projectsFormat", () => {
   it("shortens a home folder to ~ on each platform", () => {
-    expect(shortenHomePath("/Users/ada/Documents/Node Banana")).toBe("~/Documents/Node Banana");
+    expect(shortenHomePath("/Users/ada/Documents/Fork Pineapple")).toBe("~/Documents/Fork Pineapple");
     expect(shortenHomePath("/home/ada/Documents")).toBe("~/Documents");
-    expect(shortenHomePath("C:\\Users\\ada\\Documents\\Node Banana")).toBe("~\\Documents\\Node Banana");
+    expect(shortenHomePath("C:\\Users\\ada\\Documents\\Fork Pineapple")).toBe("~\\Documents\\Fork Pineapple");
     expect(shortenHomePath("/Users/ada")).toBe("~");
-    expect(shortenHomePath("/Volumes/Studio/Node Banana")).toBe("/Volumes/Studio/Node Banana");
+    expect(shortenHomePath("/Volumes/Studio/Fork Pineapple")).toBe("/Volumes/Studio/Fork Pineapple");
     // Only a whole folder name counts
     expect(shortenHomePath("/Usersfoo/ada")).toBe("/Usersfoo/ada");
   });

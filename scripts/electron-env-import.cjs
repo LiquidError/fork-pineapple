@@ -16,7 +16,7 @@ async function main() {
   await new Promise(resolve => probe.close(resolve));
   let app, child, page;
   async function launch() {
-    app = await _electron.launch({ executablePath: path.resolve('dist-electron/mac-arm64/Node Banana.app/Contents/MacOS/Node Banana'), cwd: temp, timeout: 120000,
+    app = await _electron.launch({ executablePath: path.resolve('dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple'), cwd: temp, timeout: 120000,
       env: { PATH: '/usr/bin:/bin', HOME: os.homedir(), TMPDIR: os.tmpdir(), NODE_BANANA_ELECTRON_USER_DATA: profile, NODE_BANANA_ELECTRON_PORT: String(port) } });
     child = app.process();
     await app.evaluate(({ dialog }, filename) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [filename] }); }, envFile);

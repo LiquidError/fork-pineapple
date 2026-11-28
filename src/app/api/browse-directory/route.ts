@@ -45,9 +45,9 @@ export function normalizeSelectedPath(selectedPath: string, platform: string): s
  */
 const PICKER_TITLES = {
   default: "Select a folder to save workflows",
-  library: "Choose where Node Banana saves your media",
+  library: "Choose where Fork Pineapple saves your media",
   export: "Choose a folder to export to",
-  import: "Choose a folder of Node Banana projects",
+  import: "Choose a folder of Fork Pineapple projects",
 } as const;
 
 function pickerTitle(purpose: string | null): string {

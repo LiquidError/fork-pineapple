@@ -121,7 +121,7 @@ export interface ServedFile {
 /* ------------------------------------------------------------------ */
 
 const RUNTIME_VERSION = 2;
-const HOSTED_REASON = "The asset library needs Node Banana running on your own computer.";
+const HOSTED_REASON = "The asset library needs Fork Pineapple running on your own computer.";
 /** How often a healthy location is checked for its data folder (a drive can be unplugged). */
 const RECHECK_OK_MS = 60_000;
 /** How often an unavailable location is retried (a drive can be plugged back in). */
@@ -581,7 +581,7 @@ export async function setLibraryRoot(request: SetLibraryRootRequest): Promise<Li
     }
     const failure = await probeWritable(root);
     if (failure) {
-      throw new LibraryError(`Node Banana can't write to "${root}" (${failure.code}).`, 400, "bad_request");
+      throw new LibraryError(`Fork Pineapple can't write to "${root}" (${failure.code}).`, 400, "bad_request");
     }
     await switchTo(root);
     return getLibraryStatus();
@@ -594,7 +594,7 @@ export async function setLibraryRoot(request: SetLibraryRootRequest): Promise<Li
   await noteInterruptedMove(rt, library);
   const toRoot = await validateMoveTarget(location.root, request.root, ctx.platform);
   const failure = await probeWritable(toRoot);
-  if (failure) throw new LibraryError(`Node Banana can't write to "${toRoot}" (${failure.code}).`, 400, "bad_request");
+  if (failure) throw new LibraryError(`Fork Pineapple can't write to "${toRoot}" (${failure.code}).`, 400, "bad_request");
   // The old folder's projects that follow the library, checked now so a folder that can't move is left out up front.
   const projectDirs = await movableProjects(request.projects, toRoot, ctx.homedir);
   // The probe leaves an empty data folder behind; the move copies into it.
@@ -890,7 +890,7 @@ export async function startImport(request: ImportProjectsRequest): Promise<Libra
 }
 
 /**
- * The Node Banana projects under a folder, nested ones included, for the
+ * The Fork Pineapple projects under a folder, nested ones included, for the
  * import to offer (projects.ts). It only reads, so it runs during a move
  * too. The library's own Generations and data folders and the thumbnail
  * cache are never searched.
@@ -908,7 +908,7 @@ export async function scanProjects(request: ScanProjectsRequest): Promise<ScanPr
     exclude.push(layout.generations, layout.data, location.cacheDir);
   }
   const result = await findProjects(root, { exclude });
-  // What a bring-in shows: each project's size, and whether the folder already looks like a Node Banana folder.
+  // What a bring-in shows: each project's size, and whether the folder already looks like a Fork Pineapple folder.
   const budget = sizeBudget();
   const sizes = await mapConcurrent(result.projects, 4, (project) => folderBytes(project.dir, budget));
   return {
@@ -986,7 +986,7 @@ function holdsLibraryAssets(library: AssetLibrary): boolean {
 
 /**
  * Every project the app knows about, newest first, with the summary of the
- * ones that live outside the Node Banana folder for the "Move them in" offer.
+ * ones that live outside the Fork Pineapple folder for the "Move them in" offer.
  */
 export async function listProjects(): Promise<ProjectsOverview> {
   const rt = runtime();
@@ -1005,7 +1005,7 @@ export async function listProjects(): Promise<ProjectsOverview> {
 
 /**
  * Takes in the projects one page load remembers, and once, the old
- * workflows folder: while the Node Banana folder is still the default, a
+ * workflows folder: while the Fork Pineapple folder is still the default, a
  * workflows folder the user had becomes it — switched to when nothing is
  * saved here yet, else the library moves there.
  */
@@ -1063,7 +1063,7 @@ async function adoptWorkflowsDir(
   return true;
 }
 
-/** Starts the projects job: each folder moves into the Node Banana folder. */
+/** Starts the projects job: each folder moves into the Fork Pineapple folder. */
 async function startProjectsMove(
   rt: Runtime,
   library: AssetLibrary,
@@ -1074,15 +1074,15 @@ async function startProjectsMove(
   assertWritable(rt);
   await assertNoMoveElsewhere(library);
   const dirs = await normaliseMoveDirs(value, location.root, { home: pathContext(rt).homedir });
-  if (!dirs.length) throw new LibraryError("Those projects are already in the Node Banana folder.", 400, "bad_request");
+  if (!dirs.length) throw new LibraryError("Those projects are already in the Fork Pineapple folder.", 400, "bad_request");
   return rt.jobs.startOverQuiet("projects", (job) => runProjectsMove(job, { library, root: location.root, registry }, dirs));
 }
 
 /**
  * Brings projects from another folder in. `use`: that folder becomes the
- * Node Banana folder (the library moves there when it holds anything, else
+ * Fork Pineapple folder (the library moves there when it holds anything, else
  * it is simply switched to). `move`: the project folders move into the
- * Node Banana folder. `leave`: they are listed where they are, and indexed.
+ * Fork Pineapple folder. `leave`: they are listed where they are, and indexed.
  */
 export async function bringInProjects(request: BringInProjectsRequest): Promise<BringInProjectsResult> {
   const rt = runtime();

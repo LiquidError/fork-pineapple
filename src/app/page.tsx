@@ -49,7 +49,7 @@ let projectsReport: Promise<void> | null = null;
 
 /**
  * Sends the report once the library is known to work. When the server
- * adopted the old workflows folder as the Node Banana folder, the status
+ * adopted the old workflows folder as the Fork Pineapple folder, the status
  * the page holds is stale, so it is asked for again.
  */
 function reportProjectsOnce(): Promise<void> {
@@ -230,7 +230,7 @@ function Editor() {
           <CoveringView
             label="Edit video"
             title="The Edit video view hit an unexpected error"
-            note="Your edits are saved in your Node Banana folder."
+            note="Your edits are saved in your Fork Pineapple folder."
           >
             <EditVideoView />
           </CoveringView>

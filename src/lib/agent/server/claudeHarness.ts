@@ -394,14 +394,14 @@ const USAGE_UNCONFIRMED =
   "lets Claude Code bill extra usage. Try again in a moment.";
 
 const OAUTH_TOKEN_NO_USAGE =
-  "Claude Code can't report your plan's usage limits with the CLAUDE_CODE_OAUTH_TOKEN in Node Banana's " +
+  "Claude Code can't report your plan's usage limits with the CLAUDE_CODE_OAUTH_TOKEN in Fork Pineapple's " +
   "environment (a `claude setup-token` token), so the agent can't make sure a turn stays within your plan's " +
-  "included usage. Remove the variable, restart Node Banana and sign in with `claude auth login` to use the agent.";
+  "included usage. Remove the variable, restart Fork Pineapple and sign in with `claude auth login` to use the agent.";
 
 const OAUTH_TOKEN_REJECTED =
-  "Claude rejected the CLAUDE_CODE_OAUTH_TOKEN in Node Banana's environment (it may have expired or been " +
+  "Claude rejected the CLAUDE_CODE_OAUTH_TOKEN in Fork Pineapple's environment (it may have expired or been " +
   "revoked). Create a new one with `claude setup-token` in a terminal and update the variable, or remove it " +
-  "and restart Node Banana to use your saved Claude sign-in.";
+  "and restart Fork Pineapple to use your saved Claude sign-in.";
 
 function rejectedProblem(oauthTokenInEnv: boolean): string {
   return oauthTokenInEnv

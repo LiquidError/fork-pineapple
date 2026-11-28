@@ -15,7 +15,7 @@ vi.mock("@/lib/assets/client/api", () => api);
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
-const ROOT = "/Users/ada/Documents/Node Banana";
+const ROOT = "/Users/ada/Documents/Fork Pineapple";
 const FOLDER = "/Users/ada/Documents/projects/workflows";
 
 function scan(patch: Partial<ScanProjectsResult> = {}): ScanProjectsResult {
@@ -65,7 +65,7 @@ describe("BringInView", () => {
     expect(api.scanProjects).not.toHaveBeenCalled();
   });
 
-  it("lists a Node Banana folder's projects and recommends using it", async () => {
+  it("lists a Fork Pineapple folder's projects and recommends using it", async () => {
     renderView();
 
     expect(await screen.findByText("What should happen to them?")).toBeInTheDocument();
@@ -74,11 +74,11 @@ describe("BringInView", () => {
     expect(screen.getByText("~/Documents/projects/workflows")).toBeInTheDocument();
     expect(screen.getByRole("list", { name: "Projects found" })).toHaveTextContent("Cars238 assets");
 
-    const use = screen.getByRole("radio", { name: /Make this my Node Banana folder/ });
+    const use = screen.getByRole("radio", { name: /Make this my Fork Pineapple folder/ });
     expect(use).toHaveAttribute("aria-checked", "true");
     expect(use).toHaveTextContent("Recommended");
     expect(use).toHaveTextContent("go to workflows › Generations.");
-    expect(screen.getByRole("radio", { name: /Move them into Documents › Node Banana/ })).toBeInTheDocument();
+    expect(screen.getByRole("radio", { name: /Move them into Documents › Fork Pineapple/ })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Use this folder" })).toBeInTheDocument();
   });
 
@@ -133,7 +133,7 @@ describe("BringInView", () => {
     fireEvent.click(screen.getByRole("button", { name: "Move 2 projects" }));
 
     expect(await screen.findByText("Moving 2 projects")).toBeInTheDocument();
-    expect(screen.getByText("Into Documents › Node Banana. Closing this won’t stop it.")).toBeInTheDocument();
+    expect(screen.getByText("Into Documents › Fork Pineapple. Closing this won’t stop it.")).toBeInTheDocument();
     expect(screen.getByText("912 of 3,822 files · 500 B of 2 KB")).toBeInTheDocument();
     expect(screen.getByRole("progressbar", { name: "Moving projects" })).toHaveAttribute("aria-valuenow", "912");
     expect(screen.getByText("25%")).toBeInTheDocument();
@@ -142,7 +142,7 @@ describe("BringInView", () => {
     await waitFor(() => expect(api.cancelJob).toHaveBeenCalledWith("job-1"));
 
     expect(await screen.findByText("Move stopped", {}, { timeout: 3000 })).toBeInTheDocument();
-    expect(screen.getByText("1 of 2 projects moved to Documents › Node Banana.")).toBeInTheDocument();
+    expect(screen.getByText("1 of 2 projects moved to Documents › Fork Pineapple.")).toBeInTheDocument();
     expect(screen.getByText(/The other 1 is where it was\. All 2 are in Open and Assets/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     expect(onDone).toHaveBeenCalled();
@@ -153,7 +153,7 @@ describe("BringInView", () => {
     renderView();
 
     expect(await screen.findByText("No projects found")).toBeInTheDocument();
-    expect(screen.getByText("No Node Banana projects in ~/Documents/projects/workflows or its subfolders.")).toBeInTheDocument();
+    expect(screen.getByText("No Fork Pineapple projects in ~/Documents/projects/workflows or its subfolders.")).toBeInTheDocument();
     expect(screen.queryByText("What should happen to them?")).not.toBeInTheDocument();
   });
 

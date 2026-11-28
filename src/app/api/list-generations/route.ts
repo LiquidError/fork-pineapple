@@ -12,7 +12,7 @@ const SUPPORTED_EXTENSIONS = new Set(["png", "jpg", "jpeg", "webp", "gif", "svg"
  * name without the extension. A node's carousel keeps only the entries this
  * lists. A folder that does not exist lists nothing, since nothing in it can
  * be loaded; any other failure is reported so the caller keeps its history.
- * Only Node Banana's own page may ask (see guard.ts).
+ * Only Fork Pineapple's own page may ask (see guard.ts).
  */
 export async function GET(request: NextRequest) {
   const refused = guardAssetRequest(request);

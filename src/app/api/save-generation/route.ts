@@ -127,7 +127,7 @@ async function findExistingFileByHash(
 }
 
 // POST: Save a generated image or video to the generations folder (or outputs folder).
-// Only Node Banana's own page may ask (see guard.ts).
+// Only Fork Pineapple's own page may ask (see guard.ts).
 export async function POST(request: NextRequest) {
   const refused = guardAssetRequest(request);
   if (refused) return refused;

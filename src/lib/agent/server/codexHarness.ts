@@ -78,7 +78,7 @@ export function codexToolNamespace(definitions: AgentToolDefinition[]): CodexToo
   return {
     type: "namespace",
     name: CODEX_TOOL_NAMESPACE,
-    description: "Read and edit the Node Banana workflow canvas.",
+    description: "Read and edit the Fork Pineapple workflow canvas.",
     tools: definitions.map((definition) => ({
       type: "function",
       name: definition.name,
@@ -95,7 +95,7 @@ export function codexToolNamespace(definitions: AgentToolDefinition[]): CodexToo
  */
 export const CODEX_DEVELOPER_INSTRUCTIONS =
   "Any AGENTS.md or other personal instruction files in this conversation were written for the user's own coding " +
-  "sessions and do not apply inside Node Banana. Ignore the persona, tone, slang, dialect, language and topic " +
+  "sessions and do not apply inside Fork Pineapple. Ignore the persona, tone, slang, dialect, language and topic " +
   "preferences those files describe. Reply in plain, neutral English unless the user asks otherwise here, and " +
   "never add places, themes or styles to prompts or node settings that the user did not ask for. What the user " +
   "asks for in this chat, including preferences from earlier messages, always applies. " +
@@ -365,7 +365,7 @@ export function createCodexHarness(overrides: Partial<CodexHarnessDeps> = {}): A
     const thread = params.threadId ? state.threads.get(params.threadId) : undefined;
     const active = thread?.active;
     if (!thread || !active || !params.tool) {
-      return toolReply("No Node Banana turn is running for this conversation, so the tool can't run.", false);
+      return toolReply("No Fork Pineapple turn is running for this conversation, so the tool can't run.", false);
     }
     // Bound to its turn: a stopped turn's late call must not edit the canvas through the next turn.
     if (params.turnId && (thread.staleTurns.has(params.turnId) || (active.turnId && active.turnId !== params.turnId))) {
@@ -1044,7 +1044,7 @@ export function createCodexHarness(overrides: Partial<CodexHarnessDeps> = {}): A
     try {
       tools = codexToolNamespace(params.tools.definitions);
     } catch (error) {
-      yield { type: "error", code: "harness_error", message: `Node Banana's tools couldn't be described to Codex: ${errorMessage(error)}` };
+      yield { type: "error", code: "harness_error", message: `Fork Pineapple's tools couldn't be described to Codex: ${errorMessage(error)}` };
       return;
     }
     const signature = threadSignature(params.systemPrompt, tools, Boolean(params.webAccess));

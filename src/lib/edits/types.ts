@@ -1,6 +1,6 @@
 /**
  * Edit projects: the Edit video view's documents. One JSON file per edit,
- * `<Node Banana folder>/Edits/<name>.nbedit`, outside any workflow project,
+ * `<Fork Pineapple folder>/Edits/<name>.nbedit`, outside any workflow project,
  * holding the sequence with media by asset library id only. Shared by the
  * server module, the routes and the browser; no Node or DOM imports.
  */
@@ -87,7 +87,7 @@ export interface EditSummary extends EditSummaryFields {
 export interface EditListProblem {
   fileName: string;
   /**
-   * unreadable: not an edit file this build can read. newer: saved by a newer version of Node Banana.
+   * unreadable: not an edit file this build can read. newer: saved by a newer version of Fork Pineapple.
    * duplicate: carries the id of another edit (a copy made in Finder or Explorer).
    */
   problem: "unreadable" | "newer" | "duplicate";

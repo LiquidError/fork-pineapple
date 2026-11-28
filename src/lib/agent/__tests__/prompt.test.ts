@@ -8,7 +8,7 @@ describe("buildAgentSystemPrompt", () => {
   const prompt = buildAgentSystemPrompt({ harness: "claude" });
 
   it("introduces the agent, its tools and every node type", () => {
-    expect(prompt).toMatch(/^You are the workflow agent built into Node Banana/);
+    expect(prompt).toMatch(/^You are the workflow agent built into Fork Pineapple/);
     expect(prompt).toContain("get_workflow, describe_node_types, search_models, create_workflow, edit_workflow, update_node, arrange_workflow");
     expect(prompt).toContain("mcp__node_banana__");
     for (const type of NODE_TYPES) expect(prompt).toContain(`- ${type} (`);
@@ -136,7 +136,7 @@ describe("buildAgentSystemPrompt", () => {
     expect(line).toContain("persona");
     expect(line).toContain("coding sessions, not to this app");
     // It sits with the identity, before the catalog and rules.
-    expect(codex.indexOf(line!)).toBeLessThan(codex.indexOf("# How Node Banana workflows work"));
+    expect(codex.indexOf(line!)).toBeLessThan(codex.indexOf("# How Fork Pineapple workflows work"));
     // Stable per harness, so Codex threads (keyed by their instructions) are reused.
     expect(buildAgentSystemPrompt({ harness: "codex" })).toBe(codex);
     // Claude turns load no user settings or CLAUDE.md at all; the line isn't needed there.

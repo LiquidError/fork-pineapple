@@ -4,16 +4,16 @@
 // it starts and takes down the whole tree when it ends.
 const { execFileSync } = require('node:child_process');
 
-// Electron processes started from a Node Banana checkout (not the installed app).
+// Electron processes started from a Fork Pineapple checkout (not the installed app).
 function strayElectron(platform = process.platform) {
   try {
     if (platform === 'win32') {
       const out = execFileSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-Command',
-        "Get-CimInstance Win32_Process -Filter \"Name='electron.exe'\" | Where-Object { $_.ExecutablePath -match 'node-banana' } | ForEach-Object { \"$($_.ProcessId) $($_.ExecutablePath)\" }"],
+        "Get-CimInstance Win32_Process -Filter \"Name='electron.exe'\" | Where-Object { $_.ExecutablePath -match 'fork-pineapple' } | ForEach-Object { \"$($_.ProcessId) $($_.ExecutablePath)\" }"],
       { encoding: 'utf8', windowsHide: true });
       return out.split(/\r?\n/).filter(Boolean).map(line => ({ pid: Number(line.split(' ')[0]), path: line.slice(line.indexOf(' ') + 1) }));
     }
-    const out = execFileSync('pgrep', ['-fl', 'node-banana.*[Ee]lectron'], { encoding: 'utf8' });
+    const out = execFileSync('pgrep', ['-fl', 'fork-pineapple.*[Ee]lectron'], { encoding: 'utf8' });
     return out.split('\n').filter(Boolean).map(line => ({ pid: Number(line.split(' ')[0]), path: line.slice(line.indexOf(' ') + 1) }));
   } catch { return []; }
 }

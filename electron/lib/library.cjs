@@ -3,7 +3,7 @@
 // redirection); the server reads the answer from its environment.
 const path = require('node:path');
 
-const LIBRARY_FOLDER = 'Node Banana';
+const LIBRARY_FOLDER = 'Fork Pineapple';
 // Known Folder Move puts Documents inside OneDrive. A library there would sync
 // one sidecar per asset to every PC the user signs into, conflict copies and
 // all, so on Windows a synced Documents sends the library to the home folder.
@@ -28,7 +28,7 @@ function syncedByOneDrive(folder, env, platform) {
   return ONEDRIVE_KEYS.some(key => typeof env[key] === 'string' && paths.isAbsolute(env[key]) && isWithin(env[key], folder, platform));
 }
 
-// <Documents>/Node Banana, or <home>\Node Banana when Windows syncs Documents to
+// <Documents>/Fork Pineapple, or <home>\Fork Pineapple when Windows syncs Documents to
 // OneDrive. `documentsDir` is app.getPath('documents'); without one (Electron
 // could not resolve it) the conventional <home>/Documents stands in.
 function decideDefaultLibrary({ platform, documentsDir, homeDir, env = {} }) {

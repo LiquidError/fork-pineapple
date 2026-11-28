@@ -161,14 +161,14 @@ export const HARNESS_BILLING_COPY: Record<
     account: "Claude",
     runsOn: "Uses your paid Claude subscription.",
     footer: "Runs on your paid Claude subscription's usage limits through Claude Code. Stops at the limit instead of using extra usage.",
-    signInNote: "Claude Code signs you in itself, in your browser. Node Banana never sees your password or tokens.",
+    signInNote: "Claude Code signs you in itself, in your browser. Fork Pineapple never sees your password or tokens.",
   },
   codex: {
     plan: "ChatGPT plan",
     account: "ChatGPT",
     runsOn: "Uses your ChatGPT plan.",
     footer: "Runs on your ChatGPT plan's Codex limits through Codex. Stops at the limit instead of spending credits.",
-    signInNote: "Codex signs you in with OpenAI, in your browser. Node Banana never sees your password or tokens.",
+    signInNote: "Codex signs you in with OpenAI, in your browser. Fork Pineapple never sees your password or tokens.",
   },
 };
 

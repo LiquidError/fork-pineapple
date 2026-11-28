@@ -3,7 +3,7 @@
  *
  * `POST /api/agent/sign-in {harness, force?}` asks the official CLI to sign
  * in (Claude Code opens the vendor's page itself; Codex hands back a URL or
- * device code for the panel to show). Node Banana never sees the credentials;
+ * device code for the panel to show). Fork Pineapple never sees the credentials;
  * the panel then polls `/api/agent/status` until the CLI reports a
  * subscription login. `force` (sent after a turn the vendor rejected) starts
  * the flow even though the CLI's local status still reads signed in.

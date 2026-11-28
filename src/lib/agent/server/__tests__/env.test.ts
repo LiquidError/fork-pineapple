@@ -34,7 +34,7 @@ const CLAUDE_BILLING_VARIABLES = [
   "GOOGLE_APPLICATION_CREDENTIALS",
 ];
 
-/** Set when Node Banana itself runs inside a Claude Code session (as in this repo's dev shells). */
+/** Set when Fork Pineapple itself runs inside a Claude Code session (as in this repo's dev shells). */
 const NESTED_SESSION_VARIABLES = [
   "CLAUDECODE",
   "CLAUDE_CODE_ENTRYPOINT",
@@ -137,7 +137,7 @@ describe("buildClaudeEnv", () => {
   });
 
   it("identifies the app and turns off auto memory and hyperlinks", () => {
-    expect(env.CLAUDE_AGENT_SDK_CLIENT_APP).toBe(`node-banana/${NODE_BANANA_VERSION}`);
+    expect(env.CLAUDE_AGENT_SDK_CLIENT_APP).toBe(`fork-pineapple/${NODE_BANANA_VERSION}`);
     expect(NODE_BANANA_VERSION).toMatch(/^\d+\.\d+\.\d+/);
     expect(env.CLAUDE_CODE_DISABLE_AUTO_MEMORY).toBe("1");
     expect(env.FORCE_HYPERLINK).toBe("0");

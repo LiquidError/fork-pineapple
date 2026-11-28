@@ -3,7 +3,7 @@
  *
  * Lookup order for each CLI:
  *   1. an explicit override (`NB_CLAUDE_BIN`, `NB_CODEX_BIN`),
- *   2. the native binary Node Banana ships in node_modules (the version the
+ *   2. the native binary Fork Pineapple ships in node_modules (the version the
  *      harness was built and tested against),
  *   3. the CLI on PATH — native executables first, then npm's node launchers.
  *      Shell wrappers (e.g. ~/.superset/bin/claude) are skipped: they are not
@@ -249,7 +249,7 @@ export function resolveClaudeBinary(deps: BinaryLookupDeps = defaultLookupDeps()
   return {
     path: null,
     problem:
-      "Claude Code wasn't found. Reinstall Node Banana's dependencies (npm install), " +
+      "Claude Code wasn't found. Reinstall Fork Pineapple's dependencies (npm install), " +
       "install Claude Code so `claude` is on your PATH, or set NB_CLAUDE_BIN.",
   };
 }
@@ -290,7 +290,7 @@ export function resolveCodexBinary(deps: BinaryLookupDeps = defaultLookupDeps())
   return {
     path: null,
     problem:
-      "Codex wasn't found. Reinstall Node Banana's dependencies (npm install), " +
+      "Codex wasn't found. Reinstall Fork Pineapple's dependencies (npm install), " +
       "install the Codex CLI so `codex` is on your PATH, or set NB_CODEX_BIN.",
   };
 }

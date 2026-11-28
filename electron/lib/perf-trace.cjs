@@ -57,7 +57,7 @@ function createSessionTrace({ dir, contentTracing, log = () => {} }) {
       if (saved || !recording) return;
       event.preventDefault();
       saved = true;
-      const file = require('node:path').join(dir, `node-banana-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
+      const file = require('node:path').join(dir, `fork-pineapple-${new Date().toISOString().replace(/[:.]/g, '-')}.json`);
       require('node:fs').mkdirSync(dir, { recursive: true });
       recording.then(() => contentTracing.stopRecording(file)).then(written => log(`Performance trace written to ${written}`), log).finally(quit);
     },

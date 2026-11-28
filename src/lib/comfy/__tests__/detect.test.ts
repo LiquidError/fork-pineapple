@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 
 import { isComfyWorkflow, isNodeBananaWorkflow } from "../detect";
 
-/** A Node Banana save, trimmed to the fields the canvas checks. */
+/** A Fork Pineapple save, trimmed to the fields the canvas checks. */
 const ourWorkflow = {
   version: 1,
   name: "Product shots",

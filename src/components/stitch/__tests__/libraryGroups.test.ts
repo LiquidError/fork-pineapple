@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import type { AssetView } from "@/lib/assets/types";
 import { groupByProject } from "../library/LibraryResults";
 
-const LAUNCH = { id: "wf_1", name: "Launch", projectPath: "/Users/me/Node Banana/Launch film" };
-const DESERT = { id: "wf_2", name: "Desert", projectPath: "/Users/me/Node Banana/Desert spots" };
+const LAUNCH = { id: "wf_1", name: "Launch", projectPath: "/Users/me/Fork Pineapple/Launch film" };
+const DESERT = { id: "wf_2", name: "Desert", projectPath: "/Users/me/Fork Pineapple/Desert spots" };
 
 /** Only what the grouping reads. `null`: a record with no workflow joined, which the grouping also allows for. */
 function file(id: string, kind: "video" | "audio", workflow: AssetView["workflow"] | null): AssetView {
@@ -21,8 +21,8 @@ describe("groupByProject", () => {
       file("l2", "video", LAUNCH),
     ]);
     expect(groups.map((g) => [g.key, g.label])).toEqual([
-      ["/Users/me/Node Banana/Desert spots", "Desert spots"],
-      ["/Users/me/Node Banana/Launch film", "Launch film"],
+      ["/Users/me/Fork Pineapple/Desert spots", "Desert spots"],
+      ["/Users/me/Fork Pineapple/Launch film", "Launch film"],
     ]);
     expect(ids(groups[0].videos)).toEqual(["d1", "d2"]);
     expect(ids(groups[1].videos)).toEqual(["l1", "l2"]);
@@ -47,7 +47,7 @@ describe("groupByProject", () => {
     ]);
     expect(groups.map((g) => [g.key, g.label])).toEqual([
       ["", "Not in a project"],
-      ["/Users/me/Node Banana/Launch film", "Launch film"],
+      ["/Users/me/Fork Pineapple/Launch film", "Launch film"],
     ]);
     expect(ids(groups[0].videos)).toEqual(["n1"]);
     expect(ids(groups[0].audio)).toEqual(["n2"]);

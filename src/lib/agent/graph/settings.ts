@@ -892,7 +892,7 @@ function handleLLM(run: FieldRun): void {
 
   const spec = getLLMProvider(provider)!;
   if (spec.id !== "google" && (providerSetting.present || modelSetting.present)) {
-    out.warnings.push(`${node.id}: ${spec.label} models need ${spec.requires} in Node Banana's settings.`);
+    out.warnings.push(`${node.id}: ${spec.label} models need ${spec.requires} in Fork Pineapple's settings.`);
   }
 }
 

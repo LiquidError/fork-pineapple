@@ -12,7 +12,7 @@ vi.mock("@/lib/assets/client/api", () => ({
 const mockFetch = vi.fn();
 global.fetch = mockFetch;
 
-const ROOT = "/Users/ada/Documents/Node Banana";
+const ROOT = "/Users/ada/Documents/Fork Pineapple";
 const HOUR = 60 * 60 * 1000;
 
 function known(patch: Partial<KnownProject>): KnownProject {
@@ -41,7 +41,7 @@ describe("WorkflowBrowserView", () => {
     expect(await screen.findByText("Supplier Cleanup")).toBeInTheDocument();
     expect(screen.getByText("Your projects")).toBeInTheDocument();
     expect(screen.getByText("2 projects")).toBeInTheDocument();
-    expect(screen.getByText("~/Documents/Node Banana")).toBeInTheDocument();
+    expect(screen.getByText("~/Documents/Fork Pineapple")).toBeInTheDocument();
     expect(screen.getByText("nood-prod/Supplier Cleanup")).toBeInTheDocument();
     expect(screen.getByText("~/Documents/projects/pet-hype")).toBeInTheDocument();
     expect(screen.getByText("2h ago")).toBeInTheDocument();
@@ -69,7 +69,7 @@ describe("WorkflowBrowserView", () => {
     const onBringIn = vi.fn();
     render(<WorkflowBrowserView onWorkflowLoaded={vi.fn()} onNewProject={onNewProject} onBringIn={onBringIn} />);
 
-    expect(await screen.findByText("Projects you save are kept here, in Documents › Node Banana.")).toBeInTheDocument();
+    expect(await screen.findByText("Projects you save are kept here, in Documents › Fork Pineapple.")).toBeInTheDocument();
     expect(screen.getByText("No projects yet")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "New project" }));
     fireEvent.click(screen.getByRole("button", { name: /Bring in your projects/ }));

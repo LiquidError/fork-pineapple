@@ -88,8 +88,8 @@ describe("labels", () => {
   });
 
   it("shortens the library path to its last two folders", () => {
-    expect(shortLibraryPath("/Users/me/Pictures/Node Banana")).toBe("Pictures › Node Banana");
-    expect(shortLibraryPath("C:\\Users\\me\\Node Banana")).toBe("me › Node Banana");
+    expect(shortLibraryPath("/Users/me/Pictures/Fork Pineapple")).toBe("Pictures › Fork Pineapple");
+    expect(shortLibraryPath("C:\\Users\\me\\Fork Pineapple")).toBe("me › Fork Pineapple");
   });
 
   it("titles an asset by its prompt's first line, else its file", () => {

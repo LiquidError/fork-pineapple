@@ -1,7 +1,7 @@
 // @vitest-environment node
 /**
  * The older routes that read, write, list or reveal files by path answer
- * only Node Banana's own page on this computer, with the same guard (and the
+ * only Fork Pineapple's own page on this computer, with the same guard (and the
  * same NB_LIBRARY_ALLOWED_HOSTS allowlist) as /api/assets. Otherwise another
  * device on the network, or another website through DNS rebinding, could read
  * the library's predictable Generations folder around the /api/assets guard.
@@ -57,7 +57,7 @@ import * as workflow from "../workflow/route";
 
 type Handler = (request: NextRequest) => Promise<Response>;
 
-const GENERATIONS = "/Users/me/Pictures/Node Banana/Generations/2026-09-27";
+const GENERATIONS = "/Users/me/Pictures/Fork Pineapple/Generations/2026-09-27";
 
 /** Every path-taking field these routes read, so a request that got through would do real work. */
 const QUERY = new URLSearchParams({ path: GENERATIONS, workflowPath: "/Users/me/project", imageId: "101500_cat_deadbeef", load: "true", purpose: "library" });
@@ -110,7 +110,7 @@ const crossSite = (path: string, method: string) =>
 /** Another device on the network: a LAN address, no Origin, no stamp. */
 const fromLan = (path: string, method: string) => build(path, method, {}, "192.168.1.50:3000");
 
-/** Node Banana's own page. */
+/** Fork Pineapple's own page. */
 const fromPage = (path: string, method: string) =>
   build(path, method, {
     "sec-fetch-site": "same-origin",
@@ -162,7 +162,7 @@ describe("legacy file routes: request guard", () => {
     expectUntouched();
   });
 
-  it.each(ROUTES)("$path still answers Node Banana's own page", async ({ path, module }) => {
+  it.each(ROUTES)("$path still answers Fork Pineapple's own page", async ({ path, module }) => {
     for (const { method, handler } of handlersOf(module)) {
       const response = await handler(fromPage(path, method));
       const body = (await response.json()) as { code?: string };

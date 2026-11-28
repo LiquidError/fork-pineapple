@@ -16,7 +16,7 @@ import path from "node:path";
 const rootPackagePath = path.resolve(process.cwd(), "..", "package.json");
 const rootPackage = JSON.parse(readFileSync(rootPackagePath, "utf8")) as { name?: string; version?: string };
 
-if (rootPackage.name !== "node-banana" || !rootPackage.version) {
+if (rootPackage.name !== "fork-pineapple" || !rootPackage.version) {
   throw new Error(
     `${rootPackagePath} is not the app's package.json, so the site has no version to show. Build from the site folder of a full checkout (on Vercel, keep "Include source files outside of the Root Directory" on).`,
   );
@@ -24,7 +24,7 @@ if (rootPackage.name !== "node-banana" || !rootPackage.version) {
 
 /** "2.3.0" */
 export const version: string = rootPackage.version;
-/** "v2.3.0", as shown beside the download buttons. */
+/** "v2.3.0", the upstream version this fork is based on. */
 export const versionLabel = `v${version}`;
 export const minMac = "macOS 13";
 export const minWindows = "Windows 10";

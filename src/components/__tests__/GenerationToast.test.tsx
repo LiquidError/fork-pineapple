@@ -100,7 +100,7 @@ describe("GenerationToaster", () => {
     render(<GenerationToaster />);
     push();
     act(() => {
-      toast.custom(() => <div data-testid="other-toast">Saved to Pictures › Node Banana</div>, { id: "other", duration: 60_000 });
+      toast.custom(() => <div data-testid="other-toast">Saved to Pictures › Fork Pineapple</div>, { id: "other", duration: 60_000 });
       vi.advanceTimersByTime(0);
     });
     act(() => clearGenerationToasts());

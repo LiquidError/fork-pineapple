@@ -1,11 +1,11 @@
 /**
- * Finding the Node Banana projects under a folder the user picked, for
+ * Finding the Fork Pineapple projects under a folder the user picked, for
  * "Import generations from existing projects". A project is a folder with a
  * direct `generations` subfolder holding at least one media file, however
  * deeply it is nested. Nothing is written.
  *
- * The same walk lists the projects in the Node Banana folder itself
- * (`match: "project"`), where a project is any folder with a Node Banana
+ * The same walk lists the projects in the Fork Pineapple folder itself
+ * (`match: "project"`), where a project is any folder with a Fork Pineapple
  * workflow file or a `generations` folder, media or not.
  *
  * The walk is breadth-first and bounded (depth, folders visited, projects
@@ -64,7 +64,7 @@ export interface ScanOptions {
   platform?: NodeJS.Platform;
   /**
    * `media` (the import's): a `generations` folder holding media.
-   * `project` (the Node Banana folder's list): a workflow file or a
+   * `project` (the Fork Pineapple folder's list): a workflow file or a
    * `generations` folder; each project found carries `lastModified`.
    */
   match?: "media" | "project";
@@ -114,7 +114,7 @@ export async function resolveScanRoot(value: unknown): Promise<string> {
   } catch (error) {
     const code = errnoCode(error);
     if (code === "ENOENT" || code === "ENOTDIR") throw new LibraryError(`"${root}" doesn't exist.`, 404, "not_found");
-    throw new LibraryError(`Node Banana can't open "${root}" (${code ?? "unknown error"}).`, 400, "bad_request");
+    throw new LibraryError(`Fork Pineapple can't open "${root}" (${code ?? "unknown error"}).`, 400, "bad_request");
   }
   if (!isDirectory) throw new LibraryError(`"${root}" isn't a folder.`, 400, "bad_request");
   return root;
@@ -303,7 +303,7 @@ async function countMedia(dir: string, cap: number): Promise<number | null> {
 }
 
 /**
- * The newest Node Banana workflow file directly in `dir`: its name (else the
+ * The newest Fork Pineapple workflow file directly in `dir`: its name (else the
  * folder's own name) and mtime; null when there is none. Only the head of
  * each file is read, and with `strict` the tail too (where `edges` is): a
  * workflow with its media inline can run to hundreds of megabytes.
@@ -368,7 +368,7 @@ async function folderMtime(dir: string): Promise<number> {
 }
 
 /**
- * One folder as a project of the Node Banana folder's list (`match:
+ * One folder as a project of the Fork Pineapple folder's list (`match:
  * "project"`): its name, newest workflow time and media count; null when it
  * holds neither a workflow file nor a `generations` folder (or, with
  * `requireWorkflow`, no workflow file).
@@ -397,7 +397,7 @@ export async function inspectProject(
   };
 }
 
-/** Whether `file` is a Node Banana workflow file (by its head and tail, never parsed whole). */
+/** Whether `file` is a Fork Pineapple workflow file (by its head and tail, never parsed whole). */
 export async function isWorkflowFile(file: string): Promise<boolean> {
   try {
     const stat = await fs.stat(file);

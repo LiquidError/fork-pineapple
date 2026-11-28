@@ -223,7 +223,7 @@ export class CodexAppServer {
 
     try {
       const init = (await this.requestOn(child, "initialize", {
-        clientInfo: { name: "node_banana", title: "Node Banana", version: NODE_BANANA_VERSION },
+        clientInfo: { name: "node_banana", title: "Fork Pineapple", version: NODE_BANANA_VERSION },
         capabilities: { experimentalApi: true, requestAttestation: false },
       })) as { userAgent?: string; codexHome?: string };
       this.info = {
@@ -390,7 +390,7 @@ export class CodexAppServer {
     if (!child) return;
     const handler = this.requestHandlers.get(method);
     if (!handler) {
-      this.write(child, { id, error: { code: -32601, message: `Node Banana doesn't support "${method}".` } });
+      this.write(child, { id, error: { code: -32601, message: `Fork Pineapple doesn't support "${method}".` } });
       return;
     }
     try {

@@ -27,9 +27,9 @@ describe("bulk download", () => {
   });
 
   it("names the zip by the local date, just after midnight and just before it", () => {
-    expect(zipFileName(new Date(2026, 8, 27, 0, 30))).toBe("Node Banana assets 2026-09-27.zip");
-    expect(zipFileName(new Date(2026, 8, 27, 23, 30))).toBe("Node Banana assets 2026-09-27.zip");
-    expect(zipFileName(new Date(2026, 0, 5, 12, 0))).toBe("Node Banana assets 2026-01-05.zip");
+    expect(zipFileName(new Date(2026, 8, 27, 0, 30))).toBe("Fork Pineapple assets 2026-09-27.zip");
+    expect(zipFileName(new Date(2026, 8, 27, 23, 30))).toBe("Fork Pineapple assets 2026-09-27.zip");
+    expect(zipFileName(new Date(2026, 0, 5, 12, 0))).toBe("Fork Pineapple assets 2026-01-05.zip");
   });
 
   it("downloads the zip under that name", async () => {
@@ -41,6 +41,6 @@ describe("bulk download", () => {
         { id: "a2", filename: "a.png", bytes: 10 },
       ]);
     }
-    expect(downloads).toEqual(["Node Banana assets 2026-09-27.zip", "Node Banana assets 2026-09-27.zip"]);
+    expect(downloads).toEqual(["Fork Pineapple assets 2026-09-27.zip", "Fork Pineapple assets 2026-09-27.zip"]);
   });
 });

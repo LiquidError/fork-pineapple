@@ -9,7 +9,7 @@ import sitemap from "@astrojs/sitemap";
 // and the canonical link absolute, which link previews need. SITE_URL (no
 // trailing slash) overrides it for a preview deployment.
 export default defineConfig({
-  site: process.env.SITE_URL || "https://nodebanana.app",
+  site: process.env.SITE_URL || "https://forkpineapple.app",
   output: "static",
   integrations: [sitemap()],
   server: { port: 3105, host: false },

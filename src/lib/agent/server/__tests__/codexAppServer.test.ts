@@ -78,7 +78,7 @@ describe("CodexAppServer", () => {
     const [child] = children;
     expect(child.received.map((line) => line.method)).toEqual(["initialize", "initialized", "config/read"]);
     expect(child.received[0].params).toEqual({
-      clientInfo: { name: "node_banana", title: "Node Banana", version: expect.stringMatching(/^\d+\.\d+\.\d+/) },
+      clientInfo: { name: "node_banana", title: "Fork Pineapple", version: expect.stringMatching(/^\d+\.\d+\.\d+/) },
       capabilities: { experimentalApi: true, requestAttestation: false },
     });
     expect(server.info).toMatchObject({ version: "0.157.0", codexHome: "/Users/user/.codex" });

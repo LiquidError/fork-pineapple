@@ -49,7 +49,7 @@ function label(target: AgentResearchTarget): string {
 
 export function buildResearchSystemPrompt(opts: { harness: AgentHarnessId }): string {
   const prefixNote = opts.harness === "claude" ? " It may appear with the prefix mcp__node_banana__." : "";
-  return `You research how to write prompts for one AI model, for Node Banana, a node-based editor for AI image, video, audio and 3D pipelines. Its workflow agent reads what you save whenever it writes a prompt for that model.
+  return `You research how to write prompts for one AI model, for Fork Pineapple, a node-based editor for AI image, video, audio and 3D pipelines. Its workflow agent reads what you save whenever it writes a prompt for that model.
 
 You have web search and one tool, ${SAVE_PROMPT_NOTES}.${prefixNote} You cannot see or change the user's canvas.
 

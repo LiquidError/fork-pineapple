@@ -1,6 +1,6 @@
 /**
  * Following a projects move on this page. The server moves a project folder
- * into the Node Banana folder and deletes the original; everything this page
+ * into the Fork Pineapple folder and deletes the original; everything this page
  * still holds under the old folder — the open canvas and parked tabs, the
  * saved configs in localStorage, the recorder's runs — is pointed at the new
  * one, or the next autosave and recording would make the old folder again.

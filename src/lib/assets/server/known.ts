@@ -1,6 +1,6 @@
 /**
  * The projects the app knows about, for the Open view and the Storage
- * page: every project in the Node Banana folder (found by walking it), the
+ * page: every project in the Fork Pineapple folder (found by walking it), the
  * registry's folders that still hold a workflow file, and the project
  * folders the workflows table names. Also what goes with them: the stamp
  * the auto-index compares, folder sizes, the "live in other folders"
@@ -14,9 +14,9 @@ import type { KnownProject, ProjectFolderName, ProjectsElsewhere } from "../type
 import { isInsideRoot, mapConcurrent, pathKey } from "./fsutil";
 import { findProjects, inspectProject, isWorkflowFile, type ScanLimits, type ScannedProject } from "./projects";
 
-/** The Node Banana folder is walked on every listing, so it answers sooner than a search the user asked for. */
+/** The Fork Pineapple folder is walked on every listing, so it answers sooner than a search the user asked for. */
 export const KNOWN_SCAN_LIMITS: Partial<ScanLimits> = { timeoutMs: 5_000 };
-/** Folders outside the Node Banana folder looked at per listing. */
+/** Folders outside the Fork Pineapple folder looked at per listing. */
 export const MAX_OUTSIDE_PROJECTS = 500;
 /** Folder names a project never gets: the library's own. Compared case-insensitively. */
 export const RESERVED_FOLDER_NAMES: readonly string[] = ["generations", ".nodebanana", "edits", "fonts"];
@@ -25,7 +25,7 @@ const MAX_FOLDER_NAME = 80;
 const DESCRIBE_CONCURRENCY = 8;
 
 export interface KnownProjectsInput {
-  /** The Node Banana folder. */
+  /** The Fork Pineapple folder. */
   root: string;
   /** Never searched: the library's Generations and data folders, the thumbnail cache. */
   exclude: readonly string[];
@@ -261,7 +261,7 @@ export async function holdsOnlyProjectContent(dir: string): Promise<boolean> {
 }
 
 /**
- * Why `dir` can't move into the Node Banana folder as a project, or null
+ * Why `dir` can't move into the Fork Pineapple folder as a project, or null
  * when it can. A move copies the whole folder and deletes the original, so
  * only a folder that is nothing but a project may go.
  */
@@ -276,7 +276,7 @@ export async function moveRefusal(dir: string, options: { home?: string; platfor
 }
 
 /**
- * The known projects outside the Node Banana folder, summed for the offer;
+ * The known projects outside the Fork Pineapple folder, summed for the offer;
  * null when there are none. Only folders a move would take count: never a
  * personal folder or one holding more than a project.
  */
@@ -312,7 +312,7 @@ export async function summariseElsewhere(
 }
 
 /**
- * Whether `folder` looks like a Node Banana folder already: it holds
+ * Whether `folder` looks like a Fork Pineapple folder already: it holds
  * projects, and every visible entry at its top is a project, holds one, is
  * a library's Generations folder or is a loose workflow file. A folder
  * that is itself a project doesn't.
@@ -391,7 +391,7 @@ export async function uniqueFolderName(root: string, base: string): Promise<{ fo
   }
 }
 
-/** The folder a new project called `name` is saved in, inside the Node Banana folder. */
+/** The folder a new project called `name` is saved in, inside the Fork Pineapple folder. */
 export async function projectFolderName(root: string, name: string): Promise<ProjectFolderName> {
   const { folder, taken } = await uniqueFolderName(root, sanitiseFolderName(name));
   return { folder, path: path.join(root, folder), taken };

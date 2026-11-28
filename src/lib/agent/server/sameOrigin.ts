@@ -2,7 +2,7 @@
  * Request guard for the agent routes.
  *
  * `/api/agent/*` starts the Claude Code and Codex CLIs on the user's own
- * subscription, so only the person at this machine, through Node Banana's own
+ * subscription, so only the person at this machine, through Fork Pineapple's own
  * page, may use it: not another website open in their browser (a hidden form
  * post or a no-cors `fetch` would open a vendor sign-in or spend their quota),
  * and not another device on their network.
@@ -37,7 +37,7 @@
  * 4. For a loopback host, the request must carry the server's stamp: it came
  *    over a loopback connection. So a request from the network that only
  *    claims `Host: localhost` is refused.
- * 5. The request must show that it came from Node Banana's page: an `Origin`
+ * 5. The request must show that it came from Fork Pineapple's page: an `Origin`
  *    that passed check 2, or `Sec-Fetch-Site: same-origin`. A GET may show it
  *    with `Sec-Fetch-Site: none` or a same-host `Referer` instead, because a
  *    browser sends neither `Origin` on a same-origin GET nor Fetch Metadata
@@ -78,7 +78,7 @@ const MIN_LOCAL_SECRET_LENGTH = 32;
 
 const ALLOWED_FETCH_SITES = new Set(["same-origin", "none"]);
 
-const PAGE_ONLY = "Only Node Banana's own page can use it.";
+const PAGE_ONLY = "Only Fork Pineapple's own page can use it.";
 
 export function checkSameOrigin(request: Request, options: SameOriginOptions = {}): SameOriginResult {
   const headers = request.headers;
@@ -120,8 +120,8 @@ export function checkSameOrigin(request: Request, options: SameOriginOptions = {
       return {
         ok: false,
         reason:
-          "The agent needs Node Banana's own server, which can tell this machine from another: " +
-          "start Node Banana with `npm run dev` or `npm start`, not `next dev` or `next start`.",
+          "The agent needs Fork Pineapple's own server, which can tell this machine from another: " +
+          "start Fork Pineapple with `npm run dev` or `npm start`, not `next dev` or `next start`.",
       };
     }
     if (!isVouchedLocal(request, options.localSecret)) {

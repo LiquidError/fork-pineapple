@@ -20,7 +20,7 @@ vi.mock("@/lib/assets/client/recorder", () => ({
 import { FIRST_RUN_KEY, watchFirstRecording } from "@/components/assets/FirstRunHint";
 import { useSettingsDialogStore } from "@/store/settingsDialogStore";
 
-const ROOT = "/Users/ada/Documents/Node Banana";
+const ROOT = "/Users/ada/Documents/Fork Pineapple";
 
 describe("watchFirstRecording", () => {
   beforeEach(() => {
@@ -39,7 +39,7 @@ describe("watchFirstRecording", () => {
 
     const card = screen.getByTestId("assets-first-run");
     expect(card).toHaveStyle({ width: "280px" });
-    expect(screen.getByText("Saved to Documents › Node Banana")).toHaveAttribute("title", ROOT);
+    expect(screen.getByText("Saved to Documents › Fork Pineapple")).toHaveAttribute("title", ROOT);
 
     fireEvent.click(screen.getByRole("button", { name: "Change…" }));
     expect(useSettingsDialogStore.getState().request?.page).toBe("library");

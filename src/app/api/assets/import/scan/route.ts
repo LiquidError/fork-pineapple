@@ -1,5 +1,5 @@
 /**
- * Find the Node Banana projects under a folder the user picked, nested ones
+ * Find the Fork Pineapple projects under a folder the user picked, nested ones
  * included, for the import to offer. Reads folders only.
  * POST ScanProjectsRequest → ScanProjectsResult.
  */

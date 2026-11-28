@@ -156,7 +156,7 @@ describe("initAssetLibrary", () => {
 
   it("stays off while the library is unavailable, asking again every minute until it comes back", async () => {
     vi.useFakeTimers();
-    let status = libraryStatus({ available: false, reason: "Node Banana can't write to the library folder." });
+    let status = libraryStatus({ available: false, reason: "Fork Pineapple can't write to the library folder." });
     const server = fakeLibrary({ route: (call) => (call.url === "/api/assets/library" ? jsonResponse(status) : undefined) });
     const statusCalls = () => server.calls.filter((call) => call.url === "/api/assets/library").length;
     const seen: boolean[] = [];
@@ -288,11 +288,11 @@ describe("initAssetLibrary", () => {
       route: (call) => (call.url === "/api/assets/library" ? new Promise<Response>((resolve) => (answer = resolve)) : undefined),
     });
     const init = recorder.initAssetLibrary();
-    recorder.applyLibraryStatus(libraryStatus({ root: "/Volumes/New/Node Banana" }));
-    answer(jsonResponse(libraryStatus({ available: false, reason: "Unplugged", root: "/Volumes/Old/Node Banana" })));
+    recorder.applyLibraryStatus(libraryStatus({ root: "/Volumes/New/Fork Pineapple" }));
+    answer(jsonResponse(libraryStatus({ available: false, reason: "Unplugged", root: "/Volumes/Old/Fork Pineapple" })));
     await init;
     expect(recorder.isRecorderEnabled()).toBe(true);
-    expect(recorder.getRecorderLibraryStatus()?.root).toBe("/Volumes/New/Node Banana");
+    expect(recorder.getRecorderLibraryStatus()?.root).toBe("/Volumes/New/Fork Pineapple");
   });
 
   it("asks again every 30 s after a failed status request", async () => {
@@ -603,7 +603,7 @@ describe("recordAsset", () => {
     vi.useFakeTimers();
     const errors: string[] = [];
     recorder.onRecorderError((message) => errors.push(message));
-    const reason = "Node Banana can't write to \"/Volumes/Drive/Node Banana\" (ENOENT).";
+    const reason = "Fork Pineapple can't write to \"/Volumes/Drive/Fork Pineapple\" (ENOENT).";
     const server = fakeLibrary({
       status: libraryStatus({ available: false, reason, reasonCode: "unavailable" }),
       route: (call) =>
@@ -662,7 +662,7 @@ describe("recordAsset", () => {
     const server = fakeLibrary({
       status: libraryStatus({
         available: false,
-        reason: "The asset library only answers Node Banana's own page on this computer.",
+        reason: "The asset library only answers Fork Pineapple's own page on this computer.",
         reasonCode: "guard",
       }),
       route: (call) => (call.url === "/api/assets" ? jsonResponse({ error: "Refused", code: "forbidden" }, { status: 403 }) : undefined),

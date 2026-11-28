@@ -1828,7 +1828,7 @@ export class AssetLibrary {
    * project's generations folder (by index, then by the legacy
    * `_<md5>.<ext>` name). Sizes must match — a truncated file never wins.
    *
-   * Uploads and other recordings never share a file. Node Banana 2.2.0 and
+   * Uploads and other recordings never share a file. Fork Pineapple 2.2.0 and
    * earlier can't read an upload's record, so they would release a file it
    * shares when they delete the other record for good. An upload reuses
    * only a file another upload holds, never one with no record (such a

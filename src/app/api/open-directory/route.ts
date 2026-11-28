@@ -8,7 +8,7 @@ import { guardAssetRequest } from "@/lib/assets/server/guard";
 
 const execFileAsync = promisify(execFile);
 
-// Only Node Banana's own page may open a folder on this computer (see guard.ts).
+// Only Fork Pineapple's own page may open a folder on this computer (see guard.ts).
 export async function POST(req: NextRequest) {
     const refused = guardAssetRequest(req);
     if (refused) return refused;

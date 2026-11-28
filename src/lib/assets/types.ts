@@ -8,8 +8,8 @@
  * workflow store, `src/components/assets`). Design notes live in
  * `docs/asset-library.md`.
  *
- * On disk, under the library root — the "Node Banana folder" (default
- * `~/Documents/Node Banana`), which also holds projects (`<root>/<Project>/`):
+ * On disk, under the library root — the "Fork Pineapple folder" (default
+ * `~/Documents/Fork Pineapple`), which also holds projects (`<root>/<Project>/`):
  *
  *   Generations/YYYY-MM-DD/HHMMSS_<snippet>_<sha8>.<ext>   assets of workflows with no project
  *   .nodebanana/assets/<assetId>.json                      one sidecar per asset (AssetRecord)
@@ -46,7 +46,7 @@ export type AssetKind = "image" | "video" | "audio" | "3d";
 /**
  * `uploaded`: a video or audio file the user added from their computer, through Add media (in the Edit video view,
  * and in an Edit Video node's editor, where it goes under "Uploads") or a drop on the view's media pane
- * (`src/lib/assets/client/upload.ts`). Node Banana 2.2.0 and earlier can't read records of this origin.
+ * (`src/lib/assets/client/upload.ts`). Fork Pineapple 2.2.0 and earlier can't read records of this origin.
  */
 export type AssetOrigin = "generated" | "edited" | "uploaded";
 
@@ -459,7 +459,7 @@ export interface SetLibraryRootRequest {
   projects?: string[];
 }
 
-/** `projects`: move project folders into the Node Banana folder. */
+/** `projects`: move project folders into the Fork Pineapple folder. */
 export type LibraryJobType = "move" | "import" | "cleanup" | "export" | "projects";
 
 export interface LibraryJobStatus {
@@ -494,7 +494,7 @@ export interface ImportProjectsRequest {
 /** Most project folders one import takes, and one search reports. */
 export const MAX_IMPORT_PROJECTS = 500;
 
-/** POST /api/assets/import/scan: find the Node Banana projects under a folder, nested ones included. */
+/** POST /api/assets/import/scan: find the Fork Pineapple projects under a folder, nested ones included. */
 export interface ScanProjectsRequest {
   root: string;
 }
@@ -526,7 +526,7 @@ export interface ScanProjectsResult {
   /**
    * Every visible entry at the top of the folder is a project, holds
    * projects, or is a loose workflow file: the folder looks like a Node
-   * Banana folder already, so "Make this my Node Banana folder" is the
+   * Banana folder already, so "Make this my Fork Pineapple folder" is the
    * suggestion.
    */
   recommendUse?: boolean;
@@ -537,7 +537,7 @@ export interface ScanProjectsResult {
 /* ------------------------------------------------------------------ */
 
 /**
- * A project the app knows about: a folder under the Node Banana folder,
+ * A project the app knows about: a folder under the Fork Pineapple folder,
  * one the registry (`projects.json`) lists, or one a workflow row names.
  */
 export interface KnownProject {
@@ -545,7 +545,7 @@ export interface KnownProject {
   dir: string;
   /** The name in its newest workflow file, else the folder's own name. */
   name: string;
-  /** Relative to the Node Banana folder ("/"-separated) when it is inside it, else null. */
+  /** Relative to the Fork Pineapple folder ("/"-separated) when it is inside it, else null. */
   relativePath: string | null;
   inRoot: boolean;
   /** mtime of its newest workflow file (ms), else of the folder. */
@@ -554,7 +554,7 @@ export interface KnownProject {
   mediaCount: number;
 }
 
-/** Known projects outside the Node Banana folder: what "Move them in" would move. */
+/** Known projects outside the Fork Pineapple folder: what "Move them in" would move. */
 export interface ProjectsElsewhere {
   /** Outermost folders only: a project inside another moves with it. */
   count: number;
@@ -572,7 +572,7 @@ export interface ProjectsOverview {
   projects: KnownProject[];
   elsewhere: ProjectsElsewhere | null;
   offerDismissed: boolean;
-  /** Bytes in the projects inside the Node Banana folder (what "Move everything there" carries besides the library). */
+  /** Bytes in the projects inside the Fork Pineapple folder (what "Move everything there" carries besides the library). */
   rootBytes?: number;
 }
 
@@ -584,7 +584,7 @@ export interface ReportProjectsRequest {
 }
 
 export interface ReportProjectsResult {
-  /** The Node Banana folder became (or is moving to) `workflowsDir`. */
+  /** The Fork Pineapple folder became (or is moving to) `workflowsDir`. */
   adopted: boolean;
   root: string | null;
 }

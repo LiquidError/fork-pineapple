@@ -45,7 +45,7 @@ const actions = {
 };
 
 function renderHome(edits = EDITS, problems: EditListProblem[] = []) {
-  useEditProjectStore.setState({ list: { status: "ready", edits, problems, folder: "/Users/me/Node Banana/Edits", error: null }, ...actions });
+  useEditProjectStore.setState({ list: { status: "ready", edits, problems, folder: "/Users/me/Fork Pineapple/Edits", error: null }, ...actions });
   return render(<EditHome />);
 }
 
@@ -411,7 +411,7 @@ describe("the Index", () => {
 
   it("says where the Edits folder is on the heading", () => {
     renderHome();
-    expect(screen.getByRole("heading", { name: "Edits" })).toHaveAttribute("title", "/Users/me/Node Banana/Edits");
+    expect(screen.getByRole("heading", { name: "Edits" })).toHaveAttribute("title", "/Users/me/Fork Pineapple/Edits");
   });
 
   it("a failed read again keeps the other files it found, under the error", () => {
@@ -420,7 +420,7 @@ describe("the Index", () => {
         status: "error",
         edits: [],
         problems: [{ fileName: "Broken.nbedit", problem: "unreadable", name: null }],
-        folder: "/Users/me/Node Banana/Edits",
+        folder: "/Users/me/Fork Pineapple/Edits",
         error: "The Edits folder could not be read.",
       },
       ...actions,

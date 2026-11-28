@@ -24,7 +24,7 @@ import type { LibraryRootSource, LibraryStatus } from "../types";
 import { errnoCode } from "./errors";
 import { atomicWriteFile, isInsideRoot } from "./fsutil";
 
-export const LIBRARY_FOLDER_NAME = "Node Banana";
+export const LIBRARY_FOLDER_NAME = "Fork Pineapple";
 export const DATA_DIR_NAME = ".nodebanana";
 
 /** Environment variables as a plain map (`process.env` fits; tests pass their own). */
@@ -407,7 +407,7 @@ function describeProbeFailure(root: string, failure: ProbeFailure): string {
   switch (failure.code) {
     case "EPERM":
     case "EACCES":
-      return `Node Banana isn't allowed to write to "${root}".`;
+      return `Fork Pineapple isn't allowed to write to "${root}".`;
     case "EROFS":
       return `"${root}" is on a read-only disk.`;
     case "ENOSPC":
@@ -418,14 +418,14 @@ function describeProbeFailure(root: string, failure: ProbeFailure): string {
     case "EEXIST":
       return `"${root}" is a file, not a folder.`;
     default:
-      return `Node Banana can't write to "${root}" (${failure.code}).`;
+      return `Fork Pineapple can't write to "${root}" (${failure.code}).`;
   }
 }
 
 /**
  * Resolves the root, proves it writable, and persists a default so both
  * builds agree from then on. A default that cannot be written falls back to
- * `~/Node Banana`; a folder the user (or the env) chose is reported instead.
+ * `~/Fork Pineapple`; a folder the user (or the env) chose is reported instead.
  */
 export async function initLibraryLocation(ctx: PathContext): Promise<LocationResult> {
   const resolved = await resolveLibraryLocation(ctx);

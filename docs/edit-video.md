@@ -908,7 +908,7 @@ its own:
 - **In the app**: Space Grotesk (the app's own, and every new layer's),
   JetBrains Mono, and the browser's Sans serif, Serif and Monospace.
 - **Font files**: `.ttf`, `.otf`, `.woff` and `.woff2` files in
-  `<Node Banana folder>/Fonts/`, shared by every edit. **Add font file…**,
+  `<Fork Pineapple folder>/Fonts/`, shared by every edit. **Add font file…**,
   at the list's foot, copies a file from the computer there (at most 32 MB)
   and gives the layer its font. A file whose name does not end in one of
   those extensions, a `.ttc` included, is refused ("A font file must end in
@@ -1038,7 +1038,7 @@ it opened (or since Save), so layers of a kind this build does not know
 survive a Done that left the layers alone; removing the last layer removes
 the key. In the node's dialog Done is on while the editor has text layers,
 or opened with some, clips or not. The edit file's version stays 1, so
-Node Banana 2.2.0 opens it (see Limits for what 2.2.0 does to the layers
+Fork Pineapple 2.2.0 opens it (see Limits for what 2.2.0 does to the layers
 when it writes). The agent does not see text layers; its edits to the node
 merge, so they keep them.
 
@@ -1360,7 +1360,7 @@ edit has text layers, layers that draw nothing included: the engine drops
 those itself. Measured in the desktop app's encoder (Apple VideoToolbox) on
 a placed Stacked edit of eight clips from six H.264 files (903 video
 packets), and on the same clips in Track (915), without text layers: the
-video track is the one Node Banana 2.2.0 renders, apart from the encoder's
+video track is the one Fork Pineapple 2.2.0 renders, apart from the encoder's
 own user-data SEI, one or two bytes in each of three packets (the first and
 two later ones). Two renders by the same build differ in those bytes too;
 with the SEI left out, the streams hash the same.
@@ -1689,7 +1689,7 @@ sockets; the two never share a session, but a node's edit is kept in the
 Edits folder too (see "Saved to Edits"). E, A or C in the view go to the
 canvas, Assets or the chat; Escape never leaves it.
 
-**Edit projects.** Each is one file, `<Node Banana folder>/Edits/<name>.nbedit`
+**Edit projects.** Each is one file, `<Fork Pineapple folder>/Edits/<name>.nbedit`
 (JSON): a stable id, the name, when it was made and last changed, the
 sequence (video clips, audio clips, text layers, loop count, Track or Stacked), its
 media, what the library said about each of them (name, kind, project,
@@ -1707,7 +1707,7 @@ repeats are dropped, and a file saved before edits had media reads as the
 sequence's assets in first-use order. The server refuses a `media` that is
 not a list of strings ("Invalid media."); a save without one keeps the
 stored media. Duplicate and Save as a new edit keep it. A node's Save and
-Done send the sequence's assets (see "Saved to Edits"). Node Banana 2.2.0
+Done send the sequence's assets (see "Saved to Edits"). Fork Pineapple 2.2.0
 opens these files but drops `media`: if it writes the edit (a save, a
 rename or a render), the media no clip uses are lost from it (the files
 stay in the library).
@@ -2005,7 +2005,7 @@ snaps its start only.
 ## Limits
 
 - **Two servers on one library.** The desktop app and a dev server can
-  share one Node Banana folder. Each checks an edit's last change before
+  share one Fork Pineapple folder. Each checks an edit's last change before
   it saves, but two saves of the same edit from the two servers at the
   same moment can both pass that check, and the later write wins. Listing
   edits never writes, so browsing from both is safe.
@@ -2022,7 +2022,7 @@ snaps its start only.
   called "Fonts", made before text layers, with the font files: Add font
   file writes into it, and a library move takes the font files in it to the
   new folder's Fonts folder and leaves the project's other files. A project
-  saved by name, or moved into the Node Banana folder, is never given that
+  saved by name, or moved into the Fork Pineapple folder, is never given that
   folder now ("Fonts 2" instead).
 - **The preview is an approximation.** Clip volume and the curve are
   applied to the elements once a frame; it plays one loop. A video served
@@ -2136,7 +2136,7 @@ snaps its start only.
 - A Done made while a workflow runs cannot be undone on the canvas unless it
   also disconnects a clip's connection: the store takes no undo snapshot of
   node edits during a run, as for every other edit made then.
-- **Node Banana 2.2.0 and text layers.** 2.2.0 opens an edit with text
+- **Fork Pineapple 2.2.0 and text layers.** 2.2.0 opens an edit with text
   layers (the file's version is still 1) and ignores them: it neither shows
   nor renders them. Any write 2.2.0 makes to the edit drops its text
   layers: a save, a rename, a render, a duplicate, making a Finder copy a
@@ -2144,7 +2144,7 @@ snaps its start only.
   the Edits copy that the node's Done writes in 2.2.0. The node itself
   keeps its `overlays` through 2.2.0's Done, since the store merges what
   Done writes, but 2.2.0 does not render them.
-- **Node Banana 2.2.0 and clip speeds.** 2.2.0 opens an edit with retimed
+- **Fork Pineapple 2.2.0 and clip speeds.** 2.2.0 opens an edit with retimed
   clips (the file's version is still 1) and plays every clip at its own
   speed. Any write 2.2.0 makes to the edit drops the speeds, as it drops
   text layers. On a node, 2.2.0 reads no speeds either, and drops them
@@ -2159,7 +2159,7 @@ snaps its start only.
   library, or on another computer, needs the same file in that library's
   Fonts folder, or the same family installed; otherwise the rail says so,
   and Space Grotesk stands in on the stage, in the render and in Frame to
-  canvas. A library move made by Node Banana 2.2.0 leaves the Fonts folder
+  canvas. A library move made by Fork Pineapple 2.2.0 leaves the Fonts folder
   behind. A font file in the Fonts folder that is a symbolic link is listed
   and used, but a library move does not carry it. A move into a folder
   whose Fonts folder holds a font of the same name as one of ours is

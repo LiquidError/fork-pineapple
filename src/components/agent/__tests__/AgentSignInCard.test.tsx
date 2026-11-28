@@ -60,9 +60,9 @@ describe("AgentSignInCard", () => {
   it("explains a failed status check in plain words, with the raw error behind Details", () => {
     const { onCheckAgain } = renderCard({ kind: "unavailable", message: "GET /api/agent/status → 500" });
     expect(screen.getByRole("heading", { name: "Couldn't reach Claude Code" })).toBeInTheDocument();
-    expect(screen.getByText(/Node Banana's own server failed/)).toBeInTheDocument();
+    expect(screen.getByText(/Fork Pineapple's own server failed/)).toBeInTheDocument();
     expect(screen.getByText("GET /api/agent/status → 500")).toBeInTheDocument();
-    expect(screen.getByText(/restart Node Banana/)).toBeInTheDocument();
+    expect(screen.getByText(/restart Fork Pineapple/)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /try again/i }));
     expect(onCheckAgain).toHaveBeenCalledTimes(1);
   });

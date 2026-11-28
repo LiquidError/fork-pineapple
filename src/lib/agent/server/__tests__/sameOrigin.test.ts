@@ -40,7 +40,7 @@ afterEach(() => {
 });
 
 describe("checkSameOrigin: accepts", () => {
-  it("a fetch from Node Banana's own page", () => {
+  it("a fetch from Fork Pineapple's own page", () => {
     expect(checkSameOrigin(fromPage("localhost:3000"))).toEqual({ ok: true });
   });
 

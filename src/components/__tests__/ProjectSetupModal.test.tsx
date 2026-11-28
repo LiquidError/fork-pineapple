@@ -821,9 +821,9 @@ describe("ProjectSetupModal", () => {
     });
   });
 
-  describe("Saving into the Node Banana folder", () => {
-    const ROOT = "/Users/me/Documents/Node Banana";
-    /** Folders already in the Node Banana folder, lower-cased, as the folder-name route numbers past them. */
+  describe("Saving into the Fork Pineapple folder", () => {
+    const ROOT = "/Users/me/Documents/Fork Pineapple";
+    /** Folders already in the Fork Pineapple folder, lower-cased, as the folder-name route numbers past them. */
     let taken: string[] = [];
 
     beforeEach(() => {
@@ -856,7 +856,7 @@ describe("ProjectSetupModal", () => {
       expect(screen.queryByLabelText("Project directory")).toBeNull();
 
       fireEvent.change(screen.getByPlaceholderText("my-project"), { target: { value: "Lookbook" } });
-      expect(await screen.findByText("~/Documents/Node Banana/Lookbook")).toBeInTheDocument();
+      expect(await screen.findByText("~/Documents/Fork Pineapple/Lookbook")).toBeInTheDocument();
       expect(screen.getByText(/Saves to/)).toBeInTheDocument();
 
       fireEvent.click(screen.getByText("Create"));
@@ -871,14 +871,14 @@ describe("ProjectSetupModal", () => {
       render(<ProjectSetupModal isOpen onClose={vi.fn()} onSave={onSave} mode="new" />);
 
       fireEvent.change(screen.getByPlaceholderText("my-project"), { target: { value: "Lookbook" } });
-      expect(await screen.findByText("~/Documents/Node Banana/Lookbook 2")).toBeInTheDocument();
+      expect(await screen.findByText("~/Documents/Fork Pineapple/Lookbook 2")).toBeInTheDocument();
       expect(screen.getByText("There’s already a “Lookbook” folder there, so this one gets a number.")).toBeInTheDocument();
 
       fireEvent.click(screen.getByText("Create"));
       await waitFor(() => expect(onSave).toHaveBeenCalledWith("mock-workflow-id", "Lookbook", `${ROOT}/Lookbook 2`));
     });
 
-    it("chooses another location, starting at the Node Banana folder, and comes back", async () => {
+    it("chooses another location, starting at the Fork Pineapple folder, and comes back", async () => {
       const onSave = vi.fn();
       render(<ProjectSetupModal isOpen onClose={vi.fn()} onSave={onSave} mode="new" />);
       fireEvent.change(screen.getByPlaceholderText("my-project"), { target: { value: "Fox" } });
@@ -892,9 +892,9 @@ describe("ProjectSetupModal", () => {
       fireEvent.click(screen.getByText("Create"));
       await waitFor(() => expect(onSave).toHaveBeenCalledWith("mock-workflow-id", "Fox", "/projects/Fox"));
 
-      fireEvent.click(screen.getByText("Use the Node Banana folder"));
+      fireEvent.click(screen.getByText("Use the Fork Pineapple folder"));
       expect(screen.queryByLabelText("Project directory")).toBeNull();
-      expect(await screen.findByText("~/Documents/Node Banana/Fox")).toBeInTheDocument();
+      expect(await screen.findByText("~/Documents/Fork Pineapple/Fox")).toBeInTheDocument();
     });
 
     it("keeps a saved project's own directory in its settings", () => {
@@ -903,14 +903,14 @@ describe("ProjectSetupModal", () => {
       );
       render(<ProjectSetupModal isOpen onClose={vi.fn()} onSave={vi.fn()} mode="settings" />);
       expect(screen.getByLabelText("Project directory")).toHaveValue("/projects/Fox");
-      expect(screen.getByText("Use the Node Banana folder")).toBeInTheDocument();
+      expect(screen.getByText("Use the Fork Pineapple folder")).toBeInTheDocument();
     });
 
-    it("asks for a directory when there is no Node Banana folder", () => {
+    it("asks for a directory when there is no Fork Pineapple folder", () => {
       mockLibraryStatus.mockReturnValue({ available: false, root: null });
       render(<ProjectSetupModal isOpen onClose={vi.fn()} onSave={vi.fn()} mode="new" />);
       expect(screen.getByLabelText("Project directory")).toBeInTheDocument();
-      expect(screen.queryByText("Use the Node Banana folder")).toBeNull();
+      expect(screen.queryByText("Use the Fork Pineapple folder")).toBeNull();
       expect(screen.queryByText("Choose another location…")).toBeNull();
     });
   });

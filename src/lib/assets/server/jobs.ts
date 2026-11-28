@@ -771,7 +771,7 @@ export async function validateMoveTarget(fromRoot: string, target: unknown, plat
     (await holdsEditFiles(path.join(to, EDITS_DIR)))
   ) {
     throw new LibraryError(
-      "That folder already holds a Node Banana library. Use it as it is, or choose an empty folder.",
+      "That folder already holds a Fork Pineapple library. Use it as it is, or choose an empty folder.",
       409,
       "conflict",
     );

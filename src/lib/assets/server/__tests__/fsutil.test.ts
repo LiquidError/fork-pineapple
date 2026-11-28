@@ -31,8 +31,8 @@ async function* chunks(...parts: (string | Buffer)[]): AsyncGenerator<Uint8Array
 describe("isInsideRoot", () => {
   it("handles Windows paths, mixed separators and case", () => {
     const win = { platform: "win32" as const };
-    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Node Banana", "C:\\Users\\ada\\Pictures\\Node Banana\\Generations\\a.png", win)).toBe(true);
-    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Node Banana", "c:/users/ADA/pictures/node banana/Generations/a.png", win)).toBe(true);
+    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Fork Pineapple", "C:\\Users\\ada\\Pictures\\Fork Pineapple\\Generations\\a.png", win)).toBe(true);
+    expect(isInsideRoot("C:\\Users\\ada\\Pictures\\Fork Pineapple", "c:/users/ADA/pictures/node banana/Generations/a.png", win)).toBe(true);
     expect(isInsideRoot("C:\\lib", "C:\\libx\\a.png", win)).toBe(false);
     expect(isInsideRoot("C:\\lib", "C:\\lib\\..\\other\\a.png", win)).toBe(false);
     expect(isInsideRoot("C:\\lib", "D:\\lib\\a.png", win)).toBe(false);

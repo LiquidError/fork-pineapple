@@ -8,7 +8,7 @@
  *
  * - Claude: `process.env` minus every Anthropic/cloud-provider credential, the
  *   app's own provider keys, anything else that looks like a secret, and the
- *   nested-session variables Node Banana inherits when it is itself started
+ *   nested-session variables Fork Pineapple inherits when it is itself started
  *   from a Claude Code terminal. The config dir (where the login lives) stays.
  * - Codex: an allowlist. Nothing reaches the child that isn't needed to find
  *   the home directory, the login, the network (proxies, custom CAs) and the
@@ -38,7 +38,7 @@ const CLAUDE_STRIP_PREFIXES = [
   // Enterprise gateway credentials.
   "CLAUDE_CODE_GATEWAY_",
   "AWS_BEARER_TOKEN_BEDROCK",
-  // The parent Claude Code session, when Node Banana runs inside one.
+  // The parent Claude Code session, when Fork Pineapple runs inside one.
   "CLAUDE_CODE_SESSION_",
   "CLAUDE_CODE_MESSAGING_",
   "CLAUDE_CODE_BRIDGE_",
@@ -127,7 +127,7 @@ export function buildClaudeEnv(source: SourceEnv = process.env): Record<string, 
     env[name] = value;
   }
   // Identify the app honestly in Claude Code's User-Agent.
-  env.CLAUDE_AGENT_SDK_CLIENT_APP = `node-banana/${NODE_BANANA_VERSION}`;
+  env.CLAUDE_AGENT_SDK_CLIENT_APP = `fork-pineapple/${NODE_BANANA_VERSION}`;
   // Agent chats should not read or write the user's Claude memory files.
   env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1";
   // Print the sign-in URL as plain text, never wrapped in an OSC-8 link.

@@ -33,7 +33,7 @@ const EXT_TO_MIME: Record<string, string> = {
 };
 
 // POST: Load a generated image or video from the generations folder by ID.
-// Only Node Banana's own page may ask (see guard.ts).
+// Only Fork Pineapple's own page may ask (see guard.ts).
 export async function POST(request: NextRequest) {
   const refused = guardAssetRequest(request);
   if (refused) return refused;

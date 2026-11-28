@@ -23,7 +23,7 @@ async function main() {
   const workflow = JSON.parse(contents);
   workflow.directoryPath = path.dirname(path.resolve(workflowFile));
   const expectedNodes = workflow.nodes.length;
-  const executable = path.resolve(option('--executable') || 'dist-electron/mac-arm64/Node Banana.app/Contents/MacOS/Node Banana');
+  const executable = path.resolve(option('--executable') || 'dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple');
   const profile = await fs.mkdtemp(path.join(os.tmpdir(), 'banana-large-workflow-'));
   const portProbe = net.createServer();
   await new Promise(resolve => portProbe.listen(0, '127.0.0.1', resolve));

@@ -99,7 +99,7 @@ function asset(id: string, overrides: Partial<AssetView> = {}): AssetView {
     tags: [],
     favorite: false,
     workflow: { id: "wf_1", name: null, projectPath: null },
-    displayPath: `/Users/me/Pictures/Node Banana/Generations/2026-09-27/${id}.png`,
+    displayPath: `/Users/me/Pictures/Fork Pineapple/Generations/2026-09-27/${id}.png`,
     ...overrides,
   };
 }
@@ -124,10 +124,10 @@ const facets = (overrides: Partial<AssetFacets> = {}): AssetFacets => ({
 
 const library = (overrides: Partial<LibraryStatus> = {}): LibraryStatus => ({
   available: true,
-  root: "/Users/me/Pictures/Node Banana",
+  root: "/Users/me/Pictures/Fork Pineapple",
   source: "default",
-  defaultRoot: "/Users/me/Pictures/Node Banana",
-  cacheDir: "/Users/me/Library/Caches/Node Banana",
+  defaultRoot: "/Users/me/Pictures/Fork Pineapple",
+  cacheDir: "/Users/me/Library/Caches/Fork Pineapple",
   platform: "darwin",
   synced: null,
   counts: { assets: 3, trashed: 0, bytes: 0 },
@@ -153,7 +153,7 @@ beforeEach(() => {
   useAssetStore.setState({ ...initial, appView: "assets" }, true);
   api.fetchFacets.mockResolvedValue(facets());
   api.fetchLibraryStatus.mockResolvedValue(library());
-  api.fetchProjects.mockResolvedValue({ root: "/Users/me/Pictures/Node Banana", projects: [], elsewhere: null, offerDismissed: false });
+  api.fetchProjects.mockResolvedValue({ root: "/Users/me/Pictures/Fork Pineapple", projects: [], elsewhere: null, offerDismissed: false });
   api.dismissProjectsOffer.mockResolvedValue(undefined);
   // A key test may trash through the view without caring about the result
   api.bulkAssets.mockResolvedValue({ affected: 0, ids: [], errors: [] });
@@ -503,7 +503,7 @@ describe("AssetsView", () => {
       api.fetchFacets.mockResolvedValue(facets({ total: 0 }));
       await renderView([]);
       const empty = screen.getByTestId("assets-empty");
-      await waitFor(() => expect(within(empty).getByText("/Users/me/Pictures/Node Banana")).toBeInTheDocument());
+      await waitFor(() => expect(within(empty).getByText("/Users/me/Pictures/Fork Pineapple")).toBeInTheDocument());
       expect(within(empty).getByText("Nothing saved yet")).toBeInTheDocument();
       // The rail's foot says the same, with Show and Change…
       expect(screen.getByRole("button", { name: "Change…" })).toBeInTheDocument();
@@ -585,32 +585,32 @@ describe("AssetsView", () => {
 
   it("loads the list again when Settings switches the library underneath it", async () => {
     await renderView();
-    await waitFor(() => expect(useAssetStore.getState().library?.root).toBe("/Users/me/Pictures/Node Banana"));
+    await waitFor(() => expect(useAssetStore.getState().library?.root).toBe("/Users/me/Pictures/Fork Pineapple"));
     fireEvent.click(tile("a2"), { metaKey: true });
     api.fetchAssetPage.mockResolvedValue(page([asset("b1")]));
-    act(() => recorder.statusListener?.(library({ root: "/Volumes/Work/Node Banana" })));
+    act(() => recorder.statusListener?.(library({ root: "/Volumes/Work/Fork Pineapple" })));
     await waitFor(() => expect(tile("b1")).toBeInTheDocument());
     expect(tile("a2")).toBeNull();
     expect(screen.queryByRole("toolbar", { name: "Selected assets" })).not.toBeInTheDocument();
-    expect(screen.getByText("/Volumes/Work/Node Banana")).toBeInTheDocument();
+    expect(screen.getByText("/Volumes/Work/Fork Pineapple")).toBeInTheDocument();
   });
 
   it("comes back on a fresh library status, not the recorder's copy from before a move ended", async () => {
     const view = await renderView();
-    await waitFor(() => expect(useAssetStore.getState().loadedRoot).toBe("/Users/me/Pictures/Node Banana"));
+    await waitFor(() => expect(useAssetStore.getState().loadedRoot).toBe("/Users/me/Pictures/Fork Pineapple"));
     fireEvent.click(tile("a2"), { metaKey: true });
     view.unmount();
 
     // The recorder last heard of the library mid-move: still the old folder, the job running
     const moving = { id: "mv1", type: "move" as const, state: "running" as const, done: 1, total: 9, bytesDone: 0, bytesTotal: 0, startedAt: 1 };
-    recorder.known = library({ root: "/Volumes/Old/Node Banana", job: moving });
+    recorder.known = library({ root: "/Volumes/Old/Fork Pineapple", job: moving });
     const loads = () => api.fetchAssetPage.mock.calls.filter(([query]) => !("newerThan" in query)).length;
     const before = loads();
     render(<AssetsView />);
     await waitFor(() => expect(api.fetchLibraryStatus).toHaveBeenCalledTimes(2));
     await act(async () => {});
     // The list and the selection stay; no finished move is followed again
-    expect(useAssetStore.getState().library?.root).toBe("/Users/me/Pictures/Node Banana");
+    expect(useAssetStore.getState().library?.root).toBe("/Users/me/Pictures/Fork Pineapple");
     expect(useAssetStore.getState().selection).toEqual({ mode: "ids", ids: ["a2"] });
     expect(loads()).toBe(before);
     expect(useAssetStore.getState().job).toBeNull();
@@ -636,7 +636,7 @@ describe("AssetsView", () => {
   });
 
   describe("projects in other folders", () => {
-    const ROOT = "/Users/me/Pictures/Node Banana";
+    const ROOT = "/Users/me/Pictures/Fork Pineapple";
     const outside = ["/Users/me/test-files/test workflows/A", "/Users/me/pet-hype"];
     const overview = {
       root: ROOT,
@@ -665,7 +665,7 @@ describe("AssetsView", () => {
       await renderView();
       expect(await offer()).toHaveTextContent(
         "2 projects live in other folders" +
-          "test-files › test workflows and pet-hype. Move them into your Node Banana folder to keep everything in one place."
+          "test-files › test workflows and pet-hype. Move them into your Fork Pineapple folder to keep everything in one place."
       );
 
       fireEvent.click(screen.getByRole("button", { name: "Move them in" }));

@@ -235,7 +235,7 @@ function requireEdit(folder: EditsFolder, id: string): StoredEdit {
   const other = folder.files.find((file) => !file.parsed.ok && file.parsed.id === id);
   if (other && !other.parsed.ok) {
     throw other.parsed.problem === "newer"
-      ? new LibraryError("This edit was saved by a newer version of Node Banana.", 422, "newer_version")
+      ? new LibraryError("This edit was saved by a newer version of Fork Pineapple.", 422, "newer_version")
       : new LibraryError("This edit's file can't be read.", 422, "unreadable");
   }
   throw new LibraryError("This edit is no longer in the Edits folder.", 404, "not_found");

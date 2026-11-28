@@ -127,8 +127,8 @@ function asset(id: string, overrides: Partial<AssetView> = {}): AssetView {
     tags: [],
     favorite: false,
     hasPoster: true,
-    workflow: { id: "wf_1", name: "Launch", projectPath: "/Users/me/Node Banana/Launch film" },
-    displayPath: `/Users/me/Node Banana/Generations/2026-10-16/${id}.mp4`,
+    workflow: { id: "wf_1", name: "Launch", projectPath: "/Users/me/Fork Pineapple/Launch film" },
+    displayPath: `/Users/me/Fork Pineapple/Generations/2026-10-16/${id}.mp4`,
     ...overrides,
   };
 }
@@ -154,7 +154,7 @@ const facets: AssetFacets = {
   models: [],
   tags: [],
   workflows: [],
-  projects: [{ path: "/Users/me/Node Banana/Launch film", name: "Launch film", count: 4 }],
+  projects: [{ path: "/Users/me/Fork Pineapple/Launch film", name: "Launch film", count: 4 }],
 };
 
 const status = (available: boolean) =>
@@ -208,7 +208,7 @@ function summary(document: EditDocument, overrides: Partial<EditSummary> = {}): 
 const listOf = (docs: EditDocument[], problems: { fileName: string; problem: "unreadable" | "newer" | "duplicate"; name: string | null }[] = []) => ({
   edits: docs.map((d) => summary(d)),
   problems,
-  folder: "/Users/me/Node Banana/Edits",
+  folder: "/Users/me/Fork Pineapple/Edits",
 });
 
 /** Every clip's media measured: lengths 5 s, 1280 × 720. */
@@ -360,7 +360,7 @@ describe("the home screen", () => {
     );
     expect(screen.getByText("Trip copy.nbedit is a copy of “Trip”")).toBeInTheDocument();
     expect(screen.getByText("Couldn't read Broken.nbedit")).toBeInTheDocument();
-    expect(screen.getByText("Future.nbedit was made by a newer Node Banana")).toBeInTheDocument();
+    expect(screen.getByText("Future.nbedit was made by a newer Fork Pineapple")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Make it a separate edit" }));
     await waitFor(() => expect(edits.createEdit).toHaveBeenCalledWith({ separate: "Trip copy.nbedit" }));
   });

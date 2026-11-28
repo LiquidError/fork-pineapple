@@ -1,4 +1,4 @@
-/* Node Banana landing page.
+/* Fork Pineapple landing page.
    Everything here is an enhancement: the page reads and works without it.
    1. (The entry animation is gated by the inline script in the page head.)
    2. Read the visitor's platform and point the main download at it.
@@ -81,7 +81,7 @@
     if (cached) {
       stars.textContent = cached;
     } else {
-      fetch("https://api.github.com/repos/shrimbly/node-banana", { headers: { Accept: "application/vnd.github+json" } })
+      fetch("https://api.github.com/repos/LiquidError/fork-pineapple", { headers: { Accept: "application/vnd.github+json" } })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (data) {
           if (!data || typeof data.stargazers_count !== "number") return;

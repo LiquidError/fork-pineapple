@@ -195,13 +195,13 @@ describe("EaseCurveNode", () => {
       ).toBeInTheDocument();
     });
 
-    it("should show Discord link when encoder is unsupported", () => {
+    it("should show the issue link when encoder is unsupported", () => {
       render(<EaseCurveNode {...createNodeProps({ encoderSupported: false })} />);
-      const link = screen.getByText(/Message Willie on Discord/);
+      const link = screen.getByText(/Report an issue on GitHub/);
       expect(link).toBeInTheDocument();
       expect(link.closest("a")).toHaveAttribute(
         "href",
-        "https://discord.com/invite/89Nr6EKkTf"
+        "https://github.com/LiquidError/fork-pineapple/issues"
       );
     });
   });

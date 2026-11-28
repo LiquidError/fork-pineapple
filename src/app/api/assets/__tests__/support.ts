@@ -1,5 +1,5 @@
 /**
- * Shared by the /api/assets route tests: requests as Node Banana's page
+ * Shared by the /api/assets route tests: requests as Fork Pineapple's page
  * sends them (stamped by the server, same-origin), route contexts, and a
  * facade whose functions are all mocks while LibraryError stays real.
  *
@@ -46,7 +46,7 @@ type PageInit = Omit<RequestInit, "headers" | "body"> & {
   body?: BodyInit | null;
 };
 
-/** A request from Node Banana's own page, over a loopback connection the server stamped. */
+/** A request from Fork Pineapple's own page, over a loopback connection the server stamped. */
 export function page(pathAndQuery: string, init: PageInit = {}): Request {
   const method = init.method ?? (init.json !== undefined ? "POST" : "GET");
   const headers: Record<string, string> = {
@@ -106,7 +106,7 @@ export function assetView(overrides: Partial<AssetView> = {}): AssetView {
     tags: [],
     favorite: false,
     workflow: { id: "wf_1", name: "Cats", projectPath: null },
-    displayPath: "/Pictures/Node Banana/Generations/2026-09-27/120000_cat_abababab.png",
+    displayPath: "/Pictures/Fork Pineapple/Generations/2026-09-27/120000_cat_abababab.png",
     ...overrides,
   };
 }

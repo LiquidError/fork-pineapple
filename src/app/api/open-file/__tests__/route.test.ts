@@ -72,7 +72,7 @@ describe("/api/open-file route", () => {
     vi.clearAllMocks();
     mockPlatform.mockReturnValue("darwin");
     mockHomedir.mockReturnValue("/Users/testuser");
-    mockLibraryStatus.mockResolvedValue({ available: true, root: "/Users/testuser/Pictures/Node Banana" });
+    mockLibraryStatus.mockResolvedValue({ available: true, root: "/Users/testuser/Pictures/Fork Pineapple" });
   });
 
   describe("request guard", () => {
@@ -145,7 +145,7 @@ describe("/api/open-file route", () => {
       expect(data.error).toBe("Path is outside allowed directory");
     });
 
-    const EXTERNAL_LIBRARY = "/Volumes/External/Node Banana";
+    const EXTERNAL_LIBRARY = "/Volumes/External/Fork Pineapple";
     const revealOk = () => {
       mockStat.mockResolvedValue({ isFile: () => true });
       mockExecFileAsync.mockResolvedValue({ stdout: "", stderr: "" });
