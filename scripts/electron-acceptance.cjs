@@ -108,7 +108,7 @@ async function main() {
     await page.keyboard.press('Escape');
     await checkWindowControls(desktop, page);
     const assets = await page.evaluate(async () => {
-      const optimized = await fetch('/_next/image?url=%2Fbanana_icon.png&w=64&q=75');
+      const optimized = await fetch('/_next/image?url=%2Ffork-pineapple-icon.png&w=64&q=75');
       const status = await (await fetch('/api/env-status')).json();
       return { optimized: optimized.status, mime: optimized.headers.get('content-type'), status };
     });
@@ -183,7 +183,7 @@ async function main() {
     console.log('PASS: cancelled closure preserves recovery; backend crash/restart retains both tabs and starts one replacement');
 
     const seeded = await checkpoint();
-    const imageBytes = [...await fs.readFile(path.join(root, 'public/banana_icon.png'))];
+    const imageBytes = [...await fs.readFile(path.join(root, 'public/fork-pineapple-icon.png'))];
     const asset = await page.evaluate(async bytes => {
       const blob = new Blob([new Uint8Array(bytes)], { type: 'image/png' });
       const url = URL.createObjectURL(blob);

@@ -22,7 +22,8 @@
     "electron:test": "node --test electron/tests/*.test.cjs",
     "electron:acceptance": "node scripts/electron-acceptance.cjs",
     "electron:performance": "node scripts/electron-canvas-performance.cjs",
-    "perf:analyze": "node scripts/perf-analyze.cjs"
+    "perf:analyze": "node scripts/perf-analyze.cjs",
+    "icons": "node scripts/generate-icons.cjs"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.13",

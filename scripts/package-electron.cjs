@@ -127,7 +127,7 @@ async function main() {
           ? path.join(context.appOutDir, 'Fork Pineapple.app/Contents/Resources/runtime')
           : path.join(context.appOutDir, 'resources', 'runtime');
         // The main process loads the updater from here (see electron/main.cjs).
-        for (const file of ['.next/BUILD_ID', 'node_modules/next/package.json', 'node_modules/sharp/package.json', 'node_modules/electron-updater/package.json', 'public/banana_icon.png', 'server.cjs', 'lib/diagnostics.cjs', 'lib/bridge.cjs']) await fs.access(path.join(bundled, file));
+        for (const file of ['.next/BUILD_ID', 'node_modules/next/package.json', 'node_modules/sharp/package.json', 'node_modules/electron-updater/package.json', 'public/fork-pineapple-icon.png', 'server.cjs', 'lib/diagnostics.cjs', 'lib/bridge.cjs']) await fs.access(path.join(bundled, file));
         // electron-builder writes the updater's manifest only when it also
         // builds an installer; a --dir build gets the same one here, so the
         // app always knows which releases to check.

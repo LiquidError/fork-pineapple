@@ -101,7 +101,7 @@ export function FTUXModal({ onComplete, onStartTutorial }: FTUXModalProps) {
       <DialogPane width={240}>
         <div className="flex flex-col gap-[22px]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/banana_icon.png" alt="" className="w-8 h-8 rounded-lg" />
+          <img src="/fork-pineapple-icon.png" alt="" className="w-8 h-8 rounded-lg" />
           <DialogWordmark size={34} />
         </div>
         <div>

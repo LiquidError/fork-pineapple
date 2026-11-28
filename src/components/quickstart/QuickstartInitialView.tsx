@@ -40,7 +40,7 @@ export function QuickstartInitialView({
       <DialogPane width={300}>
         <div className="flex items-center justify-between">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/banana_icon.png" alt="" className="w-10 h-10 rounded-[10px]" />
+          <img src="/fork-pineapple-icon.png" alt="" className="w-10 h-10 rounded-[10px]" />
           {APP_VERSION && <DialogEyebrow className="text-neutral-500">{APP_VERSION}</DialogEyebrow>}
         </div>
         <div>

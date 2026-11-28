@@ -1,5 +1,7 @@
 <div align="center">
 
+<img width="200" alt="Fork Pineapple" src="site/public/assets/fork-pineapple.png" />
+
 # Fork Pineapple
 
 ### An experimental, build-in-public fork of Node Banana
@@ -164,6 +166,16 @@ builds are unsigned unless you connect a code-signing certificate. I have an
 Azure Trusted Signing certificate from a Tauri build that can be wired into the
 Windows packaging step later; the current release workflow is upstream's Apple
 Developer ID setup for macOS.
+
+The app and site icons are generated from
+`site/public/assets/fork-pineapple.png`:
+
+```bash
+npm run icons
+```
+
+That writes the Electron icon, the in-app icon, the site favicon and the social
+card. The source stays the one image; edit it and rerun the command.
 
 If you publish your own releases, change the `GITHUB_RELEASES` owner/repo in
 `scripts/package-electron.cjs` and the fallback URL in `electron/main.cjs`
