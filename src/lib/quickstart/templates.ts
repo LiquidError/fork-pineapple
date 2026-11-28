@@ -248,6 +248,32 @@ const TEMPLATE_CONTENT: Record<string, Record<ContentLevel, TemplateContent>> = 
       },
     },
   },
+  "style-lab": {
+    empty: {
+      prompts: { "prompt-1": "", "prompt-2": "", "prompt-3": "", "prompt-4": "", "prompt-5": "" },
+      images: {},
+    },
+    minimal: {
+      prompts: {
+        "prompt-1": "Restyle the reference as a loose ink wash painting. Keep the subject and composition.",
+        "prompt-2": "Restyle the reference as a flat vector illustration with a limited palette. Keep the subject and composition.",
+        "prompt-3": "Restyle the reference as a claymation still with soft studio light. Keep the subject and composition.",
+        "prompt-4": "Restyle the reference as a technical blueprint with fine line work. Keep the subject and composition.",
+        "prompt-5": "Combine the four style studies into one finished image. Keep the subject and composition of the original reference.",
+      },
+      images: {},
+    },
+    full: {
+      prompts: {
+        "prompt-1": "Restyle the reference as a bold ink wash painting: wet blacks, a few warm accents, visible paper grain, loose expressive edges. Keep the subject, pose and composition of the reference exactly.",
+        "prompt-2": "Restyle the reference as a flat vector illustration: clean shapes, a limited five-colour palette, no gradients, subtle grain, confident negative space. Keep the subject, pose and composition of the reference exactly.",
+        "prompt-3": "Restyle the reference as a claymation still: sculpted clay forms, fingerprint texture, soft practical studio lighting, shallow depth of field. Keep the subject, pose and composition of the reference exactly.",
+        "prompt-4": "Restyle the reference as a technical blueprint: dark blue ground, fine white line work, measurement marks and callouts, precise geometry. Keep the subject, pose and composition of the reference exactly.",
+        "prompt-5": "Combine the four style studies into one finished image. Keep the subject, pose and composition of the original reference. Take roughly a quarter of the visual language from each study; the influence sliders on this node set the exact shares.",
+      },
+      images: {},
+    },
+  },
 };
 
 // Preset templates
@@ -769,6 +795,122 @@ export const PRESET_TEMPLATES: PresetTemplate[] = [
           source: "nanoBanana-1",
           sourceHandle: "image",
           target: "output-1",
+          targetHandle: "image",
+        },
+      ],
+    },
+  },
+  {
+    id: "style-lab",
+    name: "Style Lab",
+    description: "Branch one reference into four styles, then mix them with influence sliders",
+    icon: "M4 5a2 2 0 012-2h4a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm12 0a2 2 0 012-2h0a2 2 0 012 2v4a2 2 0 01-2 2h0a2 2 0 01-2-2V5zM4 17a2 2 0 012-2h4a2 2 0 012 2v0a2 2 0 01-2 2H6a2 2 0 01-2-2v0zm12 0a2 2 0 012-2h0a2 2 0 012 2v0a2 2 0 01-2 2h0a2 2 0 01-2-2v0zM13 7h3m-6 4v3m3-3v3m3 4h3",
+    category: "advanced",
+    tags: ["Gemini"],
+    workflow: {
+      version: 1,
+      name: "Style Lab",
+      edgeStyle: "curved",
+      nodes: [
+        {
+          id: "imageInput-1",
+          type: "imageInput",
+          position: { x: 50, y: 400 },
+          data: createImageInputData(),
+          style: NODE_DIMENSIONS.imageInput,
+        },
+        ...["Ink wash", "Vector", "Claymation", "Blueprint"].flatMap((name, index) => [
+          {
+            id: `prompt-${index + 1}`,
+            type: "prompt" as const,
+            position: { x: 420, y: index * 300 },
+            data: { ...createPromptData(""), customTitle: name },
+            style: NODE_DIMENSIONS.prompt,
+          },
+          {
+            id: `nanoBanana-${index + 1}`,
+            type: "nanoBanana" as const,
+            position: { x: 780, y: index * 300 },
+            data: { ...createNanoBananaData(), customTitle: `${name} study` },
+            style: NODE_DIMENSIONS.nanoBanana,
+          },
+          {
+            id: `output-${index + 1}`,
+            type: "output" as const,
+            position: { x: 1140, y: index * 300 + 310 },
+            data: { ...createOutputData(), customTitle: name },
+            style: NODE_DIMENSIONS.output,
+          },
+        ]),
+        {
+          id: "prompt-5",
+          type: "prompt",
+          position: { x: 780, y: 1260 },
+          data: { ...createPromptData(""), customTitle: "Mix brief" },
+          style: NODE_DIMENSIONS.prompt,
+        },
+        {
+          id: "nanoBanana-5",
+          type: "nanoBanana",
+          position: { x: 1140, y: 1260 },
+          data: {
+            ...createNanoBananaData(),
+            customTitle: "Style mix",
+            referenceWeights: [25, 25, 25, 25],
+          },
+          style: NODE_DIMENSIONS.nanoBanana,
+        },
+        {
+          id: "output-5",
+          type: "output",
+          position: { x: 1500, y: 1260 },
+          data: { ...createOutputData(), customTitle: "Final" },
+          style: NODE_DIMENSIONS.output,
+        },
+      ],
+      edges: [
+        ...["1", "2", "3", "4"].flatMap((branch, index) => [
+          {
+            id: `edge-imageInput-1-nanoBanana-${branch}`,
+            source: "imageInput-1",
+            sourceHandle: "image",
+            target: `nanoBanana-${branch}`,
+            targetHandle: "image",
+          },
+          {
+            id: `edge-prompt-${branch}-nanoBanana-${branch}`,
+            source: `prompt-${branch}`,
+            sourceHandle: "text",
+            target: `nanoBanana-${branch}`,
+            targetHandle: "text",
+          },
+          {
+            id: `edge-nanoBanana-${branch}-output-${branch}`,
+            source: `nanoBanana-${branch}`,
+            sourceHandle: "image",
+            target: `output-${branch}`,
+            targetHandle: "image",
+          },
+          {
+            id: `edge-nanoBanana-${branch}-nanoBanana-5`,
+            source: `nanoBanana-${branch}`,
+            sourceHandle: "image",
+            target: "nanoBanana-5",
+            targetHandle: "image",
+          },
+        ]),
+        {
+          id: "edge-prompt-5-nanoBanana-5",
+          source: "prompt-5",
+          sourceHandle: "text",
+          target: "nanoBanana-5",
+          targetHandle: "text",
+        },
+        {
+          id: "edge-nanoBanana-5-output-5",
+          source: "nanoBanana-5",
+          sourceHandle: "image",
+          target: "output-5",
           targetHandle: "image",
         },
       ],

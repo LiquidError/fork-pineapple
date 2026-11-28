@@ -35,6 +35,7 @@ The fork keeps its state completely separate from the original: its own `Fork Pi
 ## What I'm working on
 
 - **OpenRouter support** - one key for many image models, and a third way to run the agent (through the OpenRouter Agent SDK).
+- **Style Lab starter workflow** - one reference drawing branches into four style studies, then a Style Mix node combines them. Each connected reference gets an influence slider (0-100); the shares travel in the prompt as approximate guidance, since image models do not take numeric weights directly.
 - Small quality-of-life fixes as I hit them in my own workflows.
 - Keeping the fork buildable from source, with the desktop app built locally.
 

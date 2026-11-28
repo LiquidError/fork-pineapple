@@ -161,6 +161,16 @@ Use descriptive handle IDs matching the data type:
 - Connection validation: `isValidConnection()` in `WorkflowCanvas.tsx`
 - Workflow validation: `validateWorkflow()` in `workflowStore.ts`
 
+## Reference influence (Generate Image)
+
+`NanoBananaNodeData.referenceWeights` holds one 0-100 weight per connected
+reference image, in connection order. `src/lib/providers/referenceWeights.ts`
+turns them into an "image 1: 70%, image 2: 30%" note appended to the prompt by
+`nanoBananaExecutor`; equal weights add nothing. The node shows sliders once
+two or more references are connected. The Style Lab preset
+(`src/lib/quickstart/templates.ts`, id `style-lab`) wires four style branches
+into one mix node.
+
 ## Adding New Kie.ai Models (SOP)
 
 Reference docs: https://docs.kie.ai/llms.txt lists all available model API pages.

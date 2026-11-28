@@ -4,6 +4,7 @@ import React, { useCallback, useState, useEffect, useMemo, useRef } from "react"
 import { NodeProps, Node } from "@xyflow/react";
 import { NodeShell } from "./NodeShell";
 import { ModelParameters } from "./ModelParameters";
+import { ReferenceInfluence } from "./ReferenceInfluence";
 import { useWorkflowStore, saveNanoBananaDefaults, useProviderApiKeys } from "@/store/workflowStore";
 import { deduplicatedFetch } from "@/utils/deduplicatedFetch";
 import { NanoBananaNodeData, AspectRatio, Resolution, MODEL_DISPLAY_NAMES, ProviderType, SelectedModel, ModelInputDef, GEMINI_IMAGE_MODELS, ModelType, geminiImageOptions } from "@/types";
@@ -95,6 +96,15 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     browseRegistry.register(id, () => setIsBrowseDialogOpen(true));
     return () => { browseRegistry.unregister(id); };
   }, [id]);
+
+  // Connected reference images, in the order getConnectedInputs collects them.
+  const referenceCount = useWorkflowStore((state) =>
+    (state.edges ?? []).reduce((count, edge) => {
+      if (edge.target !== id) return count;
+      const handle = edge.targetHandle ?? "";
+      return handle === "image" || handle.startsWith("image-") || handle.includes("frame") ? count + 1 : count;
+    }, 0),
+  );
 
   // Get the current selected provider (default to gemini)
   const currentProvider: ProviderType = nodeData.selectedModel?.provider || "gemini";
@@ -320,6 +330,11 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
     setIsBrowseDialogOpen(false);
   }, [id, updateNodeData]);
 
+  const handleReferenceWeights = useCallback(
+    (weights: number[]) => updateNodeData(id, { referenceWeights: weights }),
+    [id, updateNodeData],
+  );
+
   const isGeminiProvider = currentProvider === "gemini";
 
   // Dynamic title based on selected model - just the model name
@@ -428,6 +443,14 @@ export function GenerateImageNode({ id, data, selected }: NodeProps<NanoBananaNo
           provider={nodeData.fallbackModel.provider}
           parameters={nodeData.fallbackParameters || {}}
           onParametersChange={(p) => updateNodeData(id, { fallbackParameters: p })}
+        />
+      )}
+
+      {referenceCount > 1 && (
+        <ReferenceInfluence
+          count={referenceCount}
+          weights={nodeData.referenceWeights}
+          onChange={handleReferenceWeights}
         />
       )}
     </>

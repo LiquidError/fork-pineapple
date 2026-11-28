@@ -30,8 +30,8 @@ describe("templates", () => {
   });
 
   describe("PRESET_TEMPLATES", () => {
-    it("should have 6 preset templates", () => {
-      expect(PRESET_TEMPLATES).toHaveLength(6);
+    it("should have 7 preset templates", () => {
+      expect(PRESET_TEMPLATES).toHaveLength(7);
     });
 
     it("should have all required template IDs", () => {
@@ -42,6 +42,7 @@ describe("templates", () => {
       expect(templateIds).toContain("background-swap");
       expect(templateIds).toContain("style-transfer");
       expect(templateIds).toContain("scene-composite");
+      expect(templateIds).toContain("style-lab");
     });
 
     it("each template should have required properties", () => {
@@ -96,9 +97,9 @@ describe("templates", () => {
   });
 
   describe("getAllPresets", () => {
-    it("should return all 6 presets", () => {
+    it("should return all 7 presets", () => {
       const presets = getAllPresets();
-      expect(presets).toHaveLength(6);
+      expect(presets).toHaveLength(7);
     });
 
     it("should return only display properties", () => {

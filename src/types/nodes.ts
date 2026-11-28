@@ -242,6 +242,8 @@ export interface PendingGenerationTask {
  */
 export interface NanoBananaNodeData extends BaseNodeData {
   inputImages: string[]; // Now supports multiple images
+  /** Per-image influence 0-100, in connection order; absent means equal. */
+  referenceWeights?: number[];
   inputImageRefs?: string[]; // External image references for storage optimization
   inputPrompt: string | null;
   outputImage: string | null;
