@@ -1,9 +1,10 @@
 /**
  * The billing verdict both harnesses reach about a login. Server-only.
  *
- * The rule is the same for both vendors: only a subscription login (Claude
- * Pro/Max, a ChatGPT plan) may run a turn. Anything that would bill API
- * credits or a cloud account is refused with a plain-words `problem`.
+ * Claude Code and Codex run only on a subscription login (Claude Pro/Max, a
+ * ChatGPT plan); anything that would bill an API account or a cloud account is
+ * refused with a plain-words `problem`. OpenRouter is the deliberate exception:
+ * its prepaid credits are the product, and the panel says so before a turn.
  */
 
 import type { AgentBilling, AgentHarnessStatus, AgentSignInOptions } from "../types";
