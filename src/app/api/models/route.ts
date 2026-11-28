@@ -13,7 +13,7 @@
  * GET /api/models
  *
  * Query params:
- *   - provider: Optional, filter to specific provider ("replicate" | "fal" | "gemini" | "wavespeed" | "kie" | "openai" | "comfy")
+ *   - provider: Optional, filter to specific provider ("replicate" | "fal" | "gemini" | "wavespeed" | "kie" | "openai" | "comfy" | "openrouter")
  *   - search: Optional, search query
  *   - refresh: Optional, wait for a fresh fetch of every provider if "true"
  *   - deep: Optional, with search: also ask Replicate's and fal.ai's own search if "true"

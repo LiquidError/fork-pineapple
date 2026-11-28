@@ -8,7 +8,7 @@
  *
  * Gemini, Kie.ai and OpenAI are static catalogs; Comfy Router offers its
  * bound models the Router currently serves (./comfyRouter/catalog); Replicate,
- * fal.ai and WaveSpeed come from the model catalog (./catalog): their lists
+ * fal.ai, WaveSpeed and OpenRouter come from the model catalog (./catalog): their lists
  * are fetched at once, each under its own deadline, kept on disk, served
  * straight away and refreshed behind the request when they age. Replicate's
  * list is built from its curated collections, so it holds the models
@@ -1459,7 +1459,7 @@ export interface ProviderListResult {
 }
 
 export interface ListModelsQuery {
-  /** One provider only ("replicate" | "fal" | "gemini" | "wavespeed" | "kie" | "openai" | "comfy"). */
+  /** One provider only ("replicate" | "fal" | "gemini" | "wavespeed" | "kie" | "openai" | "comfy" | "openrouter"). */
   provider?: ProviderType | string | null;
   /** Matched against name, description and id, in the stored lists. */
   search?: string | null;
