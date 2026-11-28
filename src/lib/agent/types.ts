@@ -53,6 +53,8 @@ export interface AgentModelOption {
   description?: string;
   /** The exact model an alias runs today (`opus` → `claude-opus-5-5`), when the CLI says. */
   resolvedModel?: string;
+  /** Whether the model accepts image input; absent means the harness does not know. */
+  imageInput?: boolean;
   /** Thinking effort levels the model accepts, lowest first (`low` … `max`). Absent: no effort control. */
   efforts?: string[];
   /** The level a turn runs at when the user has picked none. */

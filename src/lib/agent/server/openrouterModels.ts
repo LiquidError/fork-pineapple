@@ -36,6 +36,7 @@ interface CatalogModel {
   description?: string | null;
   context_length?: number;
   supported_parameters?: string[];
+  architecture?: { input_modalities?: string[] };
 }
 
 interface CatalogResponse {
@@ -101,11 +102,18 @@ function labelOf(model: CatalogModel): string {
 
 function optionOf(model: CatalogModel, isDefault: boolean): AgentModelOption {
   const context = typeof model.context_length === "number" ? `${Math.round(model.context_length / 1000)}k context` : undefined;
+  const imageInput = Array.isArray(model.architecture?.input_modalities)
+    ? model.architecture.input_modalities.includes("image")
+    : undefined;
+  const description = [context, imageInput === undefined ? undefined : imageInput ? "vision" : "text only"]
+    .filter(Boolean)
+    .join(" · ");
   return {
     id: model.id!,
     label: labelOf(model),
     ...(isDefault ? { isDefault: true } : {}),
-    ...(context ? { description: context } : {}),
+    ...(imageInput !== undefined ? { imageInput } : {}),
+    ...(description ? { description } : {}),
   };
 }
 
@@ -168,6 +176,23 @@ export async function fetchAgentModels(apiKey: string): Promise<{ models: AgentM
     if (cached) return { models: cached.models, fallback: true };
     return { models: FALLBACK_MODELS, fallback: true };
   }
+}
+
+/**
+ * The model a turn uses when the panel sends none: the catalog's default,
+ * which is the preferred model while OpenRouter still serves it.
+ */
+export function defaultAgentModel(): string {
+  return readCache()?.models.find((model) => model.isDefault)?.id ?? PREFERRED_OPENROUTER_MODEL;
+}
+
+/**
+ * Whether the catalog says a model accepts image input. `undefined` means the
+ * catalog has not been read (or the model is not in it), so the caller lets
+ * the request through rather than guessing.
+ */
+export function modelAcceptsImages(modelId: string): boolean | undefined {
+  return readCache()?.models.find((model) => model.id === modelId)?.imageInput;
 }
 
 /** Forget the cached list (tests). */

@@ -1,5 +1,6 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { AgentToolRuntime, HarnessTurnParams } from "../../types";
+import { fetchAgentModels, resetOpenRouterModelCache } from "../openrouterModels";
 
 const callModel = vi.fn();
 const cancel = vi.fn(async () => {});
@@ -43,6 +44,33 @@ beforeEach(() => {
   callModel.mockReset();
   cancel.mockClear();
 });
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  resetOpenRouterModelCache();
+});
+
+async function rememberTextOnlyModel(): Promise<void> {
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () =>
+      new Response(
+        JSON.stringify({
+          data: [
+            {
+              id: "~text/only",
+              name: "Text Only",
+              supported_parameters: ["tools"],
+              architecture: { input_modalities: ["text"] },
+            },
+          ],
+        }),
+        { status: 200 },
+      ),
+    ),
+  );
+  await fetchAgentModels("sk-or-v1-test");
+}
 
 describe("OpenRouter harness turn", () => {
   it("runs callModel with the tool runtime, system prompt, history and model", async () => {
@@ -95,6 +123,53 @@ describe("OpenRouter harness turn", () => {
     const content = callModel.mock.calls[0][1].input.at(-1).content;
     expect(content).toContainEqual({ type: "input_text", text: "The reference" });
     expect(content).toContainEqual({ type: "input_image", detail: "auto", imageUrl: "data:image/png;base64,aW1hZ2U=" });
+  });
+
+  it("stops an image turn on a text-only model before the request", async () => {
+    await rememberTextOnlyModel();
+    const harness = createOpenRouterHarness();
+    const events = [];
+    for await (const event of harness.runTurn(turn({
+      model: "~text/only",
+      images: [{ mime: "image/png", data: "aW1hZ2U=", caption: "The reference" }],
+    }))) {
+      events.push(event);
+    }
+
+    expect(callModel).not.toHaveBeenCalled();
+    expect(events[0]).toMatchObject({ type: "error", code: "bad_request" });
+    expect(events[0].message).toMatch(/does not accept image input/);
+  });
+
+  it("keeps tool images out of a text-only model's context", async () => {
+    await rememberTextOnlyModel();
+    callModel.mockReturnValue({
+      async *getFullResponsesStream() {
+        yield { type: "response.output_text.done" };
+      },
+      getUsage: async () => ({ inputTokens: 0, outputTokens: 0 }),
+      cancel,
+    });
+
+    const harness = createOpenRouterHarness();
+    for await (const _ of harness.runTurn(turn({ model: "~text/only" }))) {
+      // Drain.
+    }
+
+    const definition = callModel.mock.calls[0][1].tools[0] as {
+      toModelOutput: (input: { output: unknown }) => { value: Array<{ type: string; text?: string }> };
+    };
+    const output = definition.toModelOutput({
+      output: {
+        ok: true,
+        text: "Viewed the output",
+        summary: "Viewed",
+        ops: [],
+        images: [{ mime: "image/png", data: "aW1hZ2U=", caption: "The output" }],
+      },
+    });
+    expect(output.value.some((part) => part.type === "input_image")).toBe(false);
+    expect(output.value.some((part) => part.type === "input_text" && /text only/.test(part.text ?? ""))).toBe(true);
   });
 
   it("refuses a turn without a key without calling OpenRouter", async () => {

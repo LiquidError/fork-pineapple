@@ -8,9 +8,20 @@ const catalog = [
     name: "DeepSeek: DeepSeek V4.1 Flash 1017",
     context_length: 1_048_576,
     supported_parameters: ["tools"],
+    architecture: { input_modalities: ["text", "image"] },
   },
-  { id: "~anthropic/claude-sonnet-latest", name: "Anthropic: Claude Sonnet Latest", supported_parameters: ["tools"] },
-  { id: "~openai/gpt-astra-latest", name: "OpenAI: GPT Astra Latest", supported_parameters: ["tools"] },
+  {
+    id: "~anthropic/claude-sonnet-latest",
+    name: "Anthropic: Claude Sonnet Latest",
+    supported_parameters: ["tools"],
+    architecture: { input_modalities: ["text", "image"] },
+  },
+  {
+    id: "~openai/gpt-astra-latest",
+    name: "OpenAI: GPT Astra Latest",
+    supported_parameters: ["tools"],
+    architecture: { input_modalities: ["text"] },
+  },
   { id: "text/only", name: "Text Only", supported_parameters: [] },
   { id: "no/tools", name: "No Tools" },
 ];
@@ -18,7 +29,13 @@ const catalog = [
 describe("openrouter agent models", () => {
   it("leads with the fork's preferred model, then the latest aliases, and drops non-tool models", () => {
     const models = pickAgentModels(catalog);
-    expect(models[0]).toMatchObject({ id: PREFERRED_OPENROUTER_MODEL, label: "DeepSeek V4.1 Flash 1017", isDefault: true });
+    expect(models[0]).toMatchObject({
+      id: PREFERRED_OPENROUTER_MODEL,
+      label: "DeepSeek V4.1 Flash 1017",
+      isDefault: true,
+      imageInput: true,
+    });
+    expect(models.find((model) => model.id === "~openai/gpt-astra-latest")?.imageInput).toBe(false);
     expect(models.map((model) => model.id)).toEqual([
       PREFERRED_OPENROUTER_MODEL,
       "~anthropic/claude-sonnet-latest",

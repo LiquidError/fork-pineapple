@@ -1271,14 +1271,6 @@ function getOpenRouterSchema(): ExtractedSchema {
       description: "Seed for repeatable results (not guaranteed by every provider)",
       minimum: 0,
     },
-    {
-      name: "n",
-      type: "integer",
-      description: "How many images to ask for (1-10); providers may return fewer",
-      minimum: 1,
-      maximum: 10,
-      default: 1,
-    },
   ];
   const inputs: ModelInput[] = [
     { name: "prompt", type: "text", required: true, label: "Prompt" },

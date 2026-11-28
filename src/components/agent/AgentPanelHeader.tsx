@@ -146,7 +146,7 @@ export function AgentModelMenu({
           menuSurfaceClass,
           AGENT_POPOVER_LAYER,
           // OpenRouter offers two dozen models; keep the menu inside the window.
-          "w-64 max-h-[min(70vh,480px)] overflow-y-auto bg-card p-1 text-neutral-300 shadow-menu ring-0",
+          "w-64 max-h-[min(70vh,480px,var(--radix-dropdown-menu-content-available-height))] overflow-y-auto bg-card p-1 text-neutral-300 shadow-menu ring-0",
         )}
       >
         <MenuSectionLabel className="px-2.5 pb-1 pt-1.5">Run with</MenuSectionLabel>

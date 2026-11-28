@@ -636,6 +636,14 @@ export async function POST(request: NextRequest) {
         }
       }
 
+      // A schema-connected prompt arrives in dynamicInputs; an explicit
+      // top-level prompt still wins, as the Gemini branch does.
+      const dynamicPrompt = processedDynamicInputs?.prompt;
+      const openrouterPrompt =
+        (typeof prompt === "string" && prompt) ||
+        (Array.isArray(dynamicPrompt) ? dynamicPrompt[0] : dynamicPrompt) ||
+        "";
+
       const genInput: GenerationInput = {
         model: {
           id: selectedModel.modelId,
@@ -644,7 +652,7 @@ export async function POST(request: NextRequest) {
           capabilities: capabilitiesForMediaType(mediaType),
           description: null,
         },
-        prompt: prompt || "",
+        prompt: typeof openrouterPrompt === "string" ? openrouterPrompt : "",
         images: processedImages,
         parameters,
         dynamicInputs: processedDynamicInputs,

@@ -71,7 +71,17 @@ export function useAgentStatus({
     } catch (error) {
       if (controller.signal.aborted) return;
       const message = error instanceof Error ? error.message : String(error);
-      setState((previous) => ({ ...previous, error: message }));
+      setState((previous) => {
+        // CLI harnesses keep their last status (their login did not change).
+        // OpenRouter's key can change while the panel is open: a stale "ready"
+        // would send a turn with a key that is no longer there.
+        if (harness && harness !== "openrouter") return { ...previous, error: message };
+        const statuses = { ...previous.statuses };
+        const checkedAt = { ...previous.checkedAt };
+        delete statuses.openrouter;
+        delete checkedAt.openrouter;
+        return { statuses, checkedAt, error: message };
+      });
     } finally {
       controllers.current.delete(controller);
     }

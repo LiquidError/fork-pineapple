@@ -1022,8 +1022,13 @@ async function runClaimedTurn(
     const promptNotes = options.promptNotes ?? filePromptNotesStore();
     const modelChoice = {
       // Left out when the panel picked none, or one the harness does not offer,
-      // so the harness uses its own default.
-      ...(requestedModel ? { model: requestedModel } : {}),
+      // so the CLI harnesses use their own default. OpenRouter gets the live
+      // catalog's default instead, which is what the panel shows.
+      ...(requestedModel
+        ? { model: requestedModel }
+        : harness.id === "openrouter" && model
+          ? { model }
+          : {}),
       ...(effort ? { effort } : {}),
     };
     const { research } = conversation;

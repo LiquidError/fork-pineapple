@@ -26,7 +26,12 @@ import type {
   HarnessEvent,
   HarnessTurnParams,
 } from "../types";
-import { checkOpenRouterKey, fetchAgentModels, PREFERRED_OPENROUTER_MODEL } from "./openrouterModels";
+import {
+  checkOpenRouterKey,
+  defaultAgentModel,
+  fetchAgentModels,
+  modelAcceptsImages,
+} from "./openrouterModels";
 
 const LABEL = "OpenRouter";
 
@@ -42,17 +47,25 @@ function imagePart(image: AgentToolImage) {
   };
 }
 
-/** The model-facing result: its text, then each picture after its caption. */
-function toolOutput(result: AgentToolResult) {
+/**
+ * The model-facing result: its text, then each picture after its caption. A
+ * text-only model gets the captions alone, so viewing outputs never fails a
+ * turn on a model that cannot accept image parts.
+ */
+function toolOutput(result: AgentToolResult, allowImages: boolean) {
   const text = result.ok ? result.text : `${result.summary}\n\n${result.text}`;
   return {
     type: "content" as const,
     value: [
       { type: "input_text" as const, text },
-      ...(result.images ?? []).flatMap((image) => [
-        { type: "input_text" as const, text: image.caption },
-        imagePart(image),
-      ]),
+      ...(result.images ?? []).flatMap((image) =>
+        allowImages
+          ? [
+              { type: "input_text" as const, text: image.caption },
+              imagePart(image),
+            ]
+          : [{ type: "input_text" as const, text: `${image.caption} (image not shown: this model is text only)` }],
+      ),
     ],
   };
 }
@@ -72,14 +85,14 @@ function turnInput(params: HarnessTurnParams): Item[] {
   return [...history, { role: "user" as const, content }];
 }
 
-function buildTools(params: HarnessTurnParams) {
+function buildTools(params: HarnessTurnParams, allowImages: boolean) {
   return params.tools.definitions.map((definition) =>
     tool({
       name: definition.name,
       description: definition.description,
       inputSchema: z.object(definition.inputShape),
       execute: async (args) => params.tools.execute(definition.name, args),
-      toModelOutput: ({ output }) => toolOutput(output),
+      toModelOutput: ({ output }) => toolOutput(output, allowImages),
     }),
   );
 }
@@ -178,12 +191,23 @@ export function createOpenRouterHarness(overrides: { getModels?: typeof fetchAge
     }
 
     const client = new OpenRouter({ apiKey });
-    const model = params.model || PREFERRED_OPENROUTER_MODEL;
+    const model = params.model || defaultAgentModel();
+    const allowImages = modelAcceptsImages(model) !== false;
+    if (!allowImages && (params.images?.length ?? 0) > 0) {
+      yield {
+        type: "error",
+        code: "bad_request",
+        message:
+          `${model} does not accept image input. Choose a vision model in the agent menu, or remove the attached image.`,
+      };
+      return;
+    }
+
     const result = callModel(client, {
       model,
       input: turnInput(params),
       instructions: params.systemPrompt,
-      tools: buildTools(params),
+      tools: buildTools(params, allowImages),
       stopWhen: stepCountIs(MAX_TURNS),
       signal: params.signal,
       ...(params.webAccess ? { plugins: [{ id: "web" as const }] } : {}),

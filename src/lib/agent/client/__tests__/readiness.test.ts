@@ -172,6 +172,18 @@ describe("deriveAgentReadiness", () => {
       });
     });
 
+    it("sends a rejected OpenRouter key to the key card, not a sign-in", () => {
+      const s = status({
+        id: "openrouter",
+        label: "OpenRouter",
+        billing: "unknown",
+        signedIn: false,
+        needsKey: undefined,
+        problem: "OpenRouter rejected the API key. Check it in Settings → Providers.",
+      });
+      expect(deriveAgentReadiness({ status: s })).toMatchObject({ kind: "needs_key" });
+    });
+
     it("also covers a login whose subscription can't be confirmed", () => {
       const s = status({ signedIn: true, billing: "unknown", signIn: { state: "pending" } });
       expect(deriveAgentReadiness({ status: s }).kind).toBe("signing_in");

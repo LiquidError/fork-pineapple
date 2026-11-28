@@ -18,6 +18,13 @@ describe("reference weights", () => {
     expect(shares.reduce((sum, share) => sum + share, 0)).toBe(100);
   });
 
+  it("never gives a zero-weight reference a negative or positive share", () => {
+    const shares = weightShares([5, 5, 20, 0]);
+    expect(shares.reduce((sum, share) => sum + share, 0)).toBe(100);
+    expect(shares[3]).toBe(0);
+    expect(shares.every((share) => share >= 0 && share <= 100)).toBe(true);
+  });
+
   it("adds nothing when weights are equal or there is one image", () => {
     expect(referenceInfluenceNote([100, 100], 2)).toBeNull();
     expect(referenceInfluenceNote([30, 70], 1)).toBeNull();

@@ -85,6 +85,7 @@ const defaultProviderSettings: ProviderSettings = {
     kie: { id: "kie", name: "Kie.ai", enabled: false, apiKey: null },
     wavespeed: { id: "wavespeed", name: "WaveSpeed", enabled: false, apiKey: null },
     comfy: { id: "comfy", name: "ComfyUI", enabled: false, apiKey: null },
+    openrouter: { id: "openrouter", name: "OpenRouter", enabled: false, apiKey: null },
   },
 };
 
@@ -150,6 +151,15 @@ describe("ProjectSetupModal", () => {
     expect(mockUpdateProviderApiKey).toHaveBeenCalledWith('gemini', null);
     expect(mockUpdateProviderApiKey).toHaveBeenCalledWith('openai', 'imported-openai-key');
     localStorageMock.getItem.mockImplementation(() => null);
+  });
+
+  it("saves an OpenRouter key entered on the Providers page", async () => {
+    render(<ProjectSetupModal isOpen onClose={vi.fn()} onSave={vi.fn()} mode="settings" />);
+    fireEvent.click(screen.getByRole("button", { name: "Providers" }));
+    const key = await screen.findByPlaceholderText("sk-or-v1-...");
+    fireEvent.change(key, { target: { value: "sk-or-v1-test" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(mockUpdateProviderApiKey).toHaveBeenCalledWith("openrouter", "sk-or-v1-test");
   });
 
   describe("Visibility", () => {

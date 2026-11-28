@@ -41,7 +41,7 @@ describe("OpenRouter Images provider", () => {
         output_format: "webp",
         background: "transparent",
         seed: 42,
-        n: 1,
+        n: 4,
         ignored: true,
       },
     }));
@@ -58,7 +58,6 @@ describe("OpenRouter Images provider", () => {
       output_format: "webp",
       background: "transparent",
       seed: 42,
-      n: 1,
     });
   });
 

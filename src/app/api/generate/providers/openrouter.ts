@@ -25,7 +25,6 @@ const PARAMETER_KEYS = [
   "output_format",
   "background",
   "seed",
-  "n",
 ] as const;
 
 type OpenRouterImageResponse = {

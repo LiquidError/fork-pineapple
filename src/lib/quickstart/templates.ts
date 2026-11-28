@@ -845,14 +845,14 @@ export const PRESET_TEMPLATES: PresetTemplate[] = [
         {
           id: "prompt-5",
           type: "prompt",
-          position: { x: 780, y: 1260 },
+          position: { x: 780, y: 1600 },
           data: { ...createPromptData(""), customTitle: "Mix brief" },
           style: NODE_DIMENSIONS.prompt,
         },
         {
           id: "nanoBanana-5",
           type: "nanoBanana",
-          position: { x: 1140, y: 1260 },
+          position: { x: 1140, y: 1600 },
           data: {
             ...createNanoBananaData(),
             customTitle: "Style mix",
@@ -863,7 +863,7 @@ export const PRESET_TEMPLATES: PresetTemplate[] = [
         {
           id: "output-5",
           type: "output",
-          position: { x: 1500, y: 1260 },
+          position: { x: 1500, y: 1600 },
           data: { ...createOutputData(), customTitle: "Final" },
           style: NODE_DIMENSIONS.output,
         },

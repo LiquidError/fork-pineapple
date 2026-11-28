@@ -59,6 +59,11 @@ export function deriveAgentReadiness({
     return fetchError ? { kind: "unavailable", message: fetchError } : { kind: "loading" };
   }
   if (status.needsKey) return { kind: "needs_key", status };
+  // A saved OpenRouter key the vendor rejected is still a key problem: send
+  // the user to Settings rather than to a sign-in OpenRouter does not have.
+  if (status.id === "openrouter" && status.installed && !status.signedIn) {
+    return { kind: "needs_key", status };
+  }
   if (!status.installed) return { kind: "not_installed", status };
   if (isHarnessReady(status)) return { kind: "ready", status };
 

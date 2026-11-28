@@ -18,13 +18,31 @@ export function normalizeReferenceWeights(raw: unknown, count: number): number[]
   });
 }
 
-/** Whole percentages that add to 100; the last share takes the rounding remainder. */
+/**
+ * Whole percentages that add to 100. The rounding remainder goes to the
+ * largest fractional parts (never to a zero-weight reference), so a share is
+ * never pushed below 0 or above 100 by the correction.
+ */
 export function weightShares(weights: readonly number[]): number[] {
   const total = weights.reduce((sum, weight) => sum + weight, 0);
   if (total <= 0) return weights.map(() => 0);
-  const shares = weights.map((weight) => Math.round((weight / total) * 100));
-  const drift = 100 - shares.reduce((sum, share) => sum + share, 0);
-  if (shares.length > 0) shares[shares.length - 1] += drift;
+
+  const exact = weights.map((weight) => (weight / total) * 100);
+  const shares = exact.map((share) => Math.floor(share));
+  let remainder = 100 - shares.reduce((sum, share) => sum + share, 0);
+
+  const byFraction = exact
+    .map((share, index) => ({ index, fraction: share - Math.floor(share) }))
+    .filter(({ index }) => weights[index] > 0)
+    .sort((a, b) => b.fraction - a.fraction);
+
+  for (let i = 0; remainder > 0 && byFraction.length > 0; i = (i + 1) % byFraction.length) {
+    const { index } = byFraction[i];
+    if (shares[index] >= 100) continue;
+    shares[index] += 1;
+    remainder -= 1;
+  }
+
   return shares;
 }
 

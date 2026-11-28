@@ -190,7 +190,7 @@ export function AgentSignInCard({
       content = (
         <>
           {heading(
-            "Add an OpenRouter key",
+            "Add or check the OpenRouter key",
             "OpenRouter runs the agent on your own credits. The same key also unlocks OpenRouter's image models.",
           )}
           {readiness.status.problem && <StatusLine tone="attention">{readiness.status.problem}</StatusLine>}
@@ -227,7 +227,9 @@ export function AgentSignInCard({
           {heading(`Sign in to ${label}`, runsOn)}
           {readiness.status.problem && <StatusLine tone="attention">{readiness.status.problem}</StatusLine>}
           {signInButton()}
-          <Disclosure label="Other ways to sign in">{terminal("Sign in from a terminal, then check again here:")}</Disclosure>
+          {harness !== "openrouter" && (
+            <Disclosure label="Other ways to sign in">{terminal("Sign in from a terminal, then check again here:")}</Disclosure>
+          )}
           {footer(
             <>
               Already signed in from a terminal?{" "}
