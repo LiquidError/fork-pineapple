@@ -77,7 +77,7 @@
   var stars = starEls.length ? { set textContent(v) { Array.prototype.forEach.call(starEls, function (el) { el.textContent = v; }); } } : null;
   if (stars && window.fetch) {
     var cached = null;
-    try { cached = sessionStorage.getItem("nb-stars"); } catch (e) { /* storage may be blocked */ }
+    try { cached = sessionStorage.getItem("fork-pineapple-stars"); } catch (e) { /* storage may be blocked */ }
     if (cached) {
       stars.textContent = cached;
     } else {
@@ -88,7 +88,7 @@
           var n = data.stargazers_count;
           var text = n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, "") + "k" : String(n);
           stars.textContent = text;
-          try { sessionStorage.setItem("nb-stars", text); } catch (e) { /* ignore */ }
+          try { sessionStorage.setItem("fork-pineapple-stars", text); } catch (e) { /* ignore */ }
         })
         .catch(function () { /* keep the fallback */ });
     }

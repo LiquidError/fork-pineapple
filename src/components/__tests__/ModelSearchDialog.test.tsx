@@ -153,7 +153,7 @@ describe("ModelSearchDialog", () => {
   });
 
   it("refreshes older OpenAI catalogue caches without waiting for their TTL", async () => {
-    localStorage.setItem("node-banana-models-cache", JSON.stringify({
+    localStorage.setItem("fork-pineapple-models-cache", JSON.stringify({
       rf: { models: [], availableProviders: ["openai"], timestamp: Date.now() },
     }));
     const { OPENAI_IMAGE_25_MODELS } = await import("@/lib/providers/openaiImages");
@@ -165,7 +165,7 @@ describe("ModelSearchDialog", () => {
   });
 
   it("refreshes older Gemini catalogues so Omni appears immediately", async () => {
-    localStorage.setItem("node-banana-models-cache", JSON.stringify({
+    localStorage.setItem("fork-pineapple-models-cache", JSON.stringify({
       rf: { models: [], availableProviders: ["gemini"], timestamp: Date.now(), openaiCatalogueVersion: 1 },
     }));
     const { GEMINI_OMNI_MODELS } = await import("@/lib/providers/geminiOmni");

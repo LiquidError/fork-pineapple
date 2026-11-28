@@ -1102,7 +1102,7 @@ const workflowStoreImpl: StateCreator<WorkflowStore> = (set, get) => ({
     }
     set({ desktopConnected: online });
   },
-  desktopConnected: typeof window === "undefined" || !window.nodeBananaDesktop,
+  desktopConnected: typeof window === "undefined" || !window.forkPineappleDesktop,
   nodes: [],
   edges: [],
   edgeStyle: getEdgeDefaults().edgeStyle,
@@ -3776,9 +3776,9 @@ const workflowStoreImpl: StateCreator<WorkflowStore> = (set, get) => ({
 
     // Keep the busy check, durable discard and graph mutation in one turn.
     // Both the tab strip and the menu close through this action.
-    if (typeof window !== 'undefined' && window.nodeBananaDesktop) {
+    if (typeof window !== 'undefined' && window.forkPineappleDesktop) {
       try {
-        const result = window.nodeBananaDesktop.recovery.discardTab(tabId);
+        const result = window.forkPineappleDesktop.recovery.discardTab(tabId);
         if (!result.ok) throw new Error(result.error);
         if (result.value?.warning) useToast.getState().show(result.value.warning, 'warning');
       } catch (error) {

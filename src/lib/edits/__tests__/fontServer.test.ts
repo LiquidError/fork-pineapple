@@ -15,13 +15,13 @@ beforeEach(async () => {
   base = tempDir("nb-fonts-");
   root = path.join(base, "Library");
   dir = path.join(root, "Fonts");
-  process.env.NODE_BANANA_ASSET_LIBRARY = root;
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = root;
   await __resetAssetLibraryForTests();
 });
 
 afterEach(async () => {
   await __resetAssetLibraryForTests();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   delete process.env.VERCEL;
   fs.rmSync(base, { recursive: true, force: true });
 });
@@ -118,7 +118,7 @@ describe("addFont", () => {
 
   it("refuses with paused while a move copies the library, and listing carries on", async () => {
     await addFont("Georgia.ttf", TTF);
-    const rt = (globalThis as { __nodeBananaAssetLibrary?: { paused: boolean } }).__nodeBananaAssetLibrary!;
+    const rt = (globalThis as { __forkPineappleAssetLibrary?: { paused: boolean } }).__forkPineappleAssetLibrary!;
     rt.paused = true;
     try {
       await expect(addFont("Inter.ttf", OTHER_TTF)).rejects.toMatchObject({ status: 503, code: "paused" });

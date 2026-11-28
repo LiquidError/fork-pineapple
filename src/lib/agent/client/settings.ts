@@ -8,7 +8,7 @@
 
 import { AGENT_HARNESS_IDS, type AgentHarnessId, type AgentModelOption } from "../types";
 
-export const AGENT_SETTINGS_KEY = "node-banana-agent-settings";
+export const AGENT_SETTINGS_KEY = "fork-pineapple-agent-settings";
 
 export interface AgentClientSettings {
   harness: AgentHarnessId;

@@ -6,7 +6,7 @@ import { create } from "zustand";
  * videos at once and stay silent whatever this says; sound plays only once
  * the user has pinned playback (see useVideoAutoplay).
  */
-export const VIDEO_SOUND_STORAGE_KEY = "node-banana-video-sound";
+export const VIDEO_SOUND_STORAGE_KEY = "fork-pineapple-video-sound";
 
 export interface VideoSoundState {
   /** The sound button: on shows the speaker with its waves. */

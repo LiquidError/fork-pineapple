@@ -39,22 +39,22 @@ function decideDefaultLibrary({ platform, documentsDir, homeDir, env = {} }) {
 }
 
 // The keys main adds to the server's environment: the default above, and the
-// library itself when one is imposed. An explicit NODE_BANANA_ASSET_LIBRARY
-// wins; otherwise a test profile (NODE_BANANA_ELECTRON_USER_DATA) keeps its
+// library itself when one is imposed. An explicit FORK_PINEAPPLE_ASSET_LIBRARY
+// wins; otherwise a test profile (FORK_PINEAPPLE_ELECTRON_USER_DATA) keeps its
 // generations inside the profile instead of the developer's real library.
 // A key is either present with a path or absent, never undefined: the packaged
 // server's environment is an allowlist (env.cjs) and passes nothing else.
 function libraryEnv({ platform, documentsDir, homeDir, userDataDir, processEnv = {}, cwd = process.cwd() }) {
   const paths = pathsFor(platform);
-  const explicit = processEnv.NODE_BANANA_ASSET_LIBRARY;
+  const explicit = processEnv.FORK_PINEAPPLE_ASSET_LIBRARY;
   // The server's working directory is a runtime folder replaced on every
   // update, so a relative override is anchored where the app was launched.
   const library = typeof explicit === 'string' && explicit.trim() ? paths.resolve(cwd, explicit)
-    : processEnv.NODE_BANANA_ELECTRON_USER_DATA && userDataDir ? paths.join(userDataDir, 'Library')
+    : processEnv.FORK_PINEAPPLE_ELECTRON_USER_DATA && userDataDir ? paths.join(userDataDir, 'Library')
     : undefined;
   return {
-    NODE_BANANA_DEFAULT_LIBRARY: decideDefaultLibrary({ platform, documentsDir, homeDir, env: processEnv }),
-    ...(library ? { NODE_BANANA_ASSET_LIBRARY: library } : {}),
+    FORK_PINEAPPLE_DEFAULT_LIBRARY: decideDefaultLibrary({ platform, documentsDir, homeDir, env: processEnv }),
+    ...(library ? { FORK_PINEAPPLE_ASSET_LIBRARY: library } : {}),
   };
 }
 

@@ -21,7 +21,7 @@ let bridge: ReturnType<typeof installBridge>;
 beforeEach(async () => {
   base = tempDir();
   root = path.join(base, "Library");
-  process.env.NODE_BANANA_ASSET_LIBRARY = root;
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = root;
   bridge = installBridge(path.join(base, "OS Trash"));
   await __resetAssetLibraryForTests();
 });
@@ -29,7 +29,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await __resetAssetLibraryForTests();
   bridge.remove();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   fs.rmSync(base, { recursive: true, force: true });
 });
 
@@ -61,8 +61,8 @@ describe("status", () => {
   it("is available under the env override, and empty until the first recording", async () => {
     const status = await getLibraryStatus();
     expect(status).toMatchObject({ available: true, root, source: "env", empty: true, counts: { assets: 0, trashed: 0, bytes: 0 } });
-    expect(status.cacheDir).toBe(path.join(root, ".nodebanana", "cache"));
-    expect(fs.existsSync(path.join(root, ".nodebanana", "library.json"))).toBe(true);
+    expect(status.cacheDir).toBe(path.join(root, ".fork-pineapple", "cache"));
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "library.json"))).toBe(true);
 
     const png = makePng();
     await record(png);
@@ -73,11 +73,11 @@ describe("status", () => {
   it("reports an unwritable env root as unavailable without throwing", async () => {
     const file = path.join(base, "not-a-folder");
     fs.writeFileSync(file, "x");
-    process.env.NODE_BANANA_ASSET_LIBRARY = path.join(file, "Library");
+    process.env.FORK_PINEAPPLE_ASSET_LIBRARY = path.join(file, "Library");
     await __resetAssetLibraryForTests();
     const status = await getLibraryStatus();
     expect(status.available).toBe(false);
-    expect(status.reason).toMatch(/NODE_BANANA_ASSET_LIBRARY/);
+    expect(status.reason).toMatch(/FORK_PINEAPPLE_ASSET_LIBRARY/);
     await expect(beginRecord({ meta: meta(), source: { type: "upload" } })).rejects.toMatchObject({ status: 503, code: "unavailable" });
   });
 
@@ -130,9 +130,9 @@ describe("recording into the library", () => {
       favorite: false,
     });
 
-    const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "assets", `${m.id}.json`), "utf8"));
+    const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "assets", `${m.id}.json`), "utf8"));
     expect(sidecar).toMatchObject({ v: 1, id: m.id, sha256: sha, prompt: "Neon koi, rainy street" });
-    const journal = fs.readFileSync(path.join(root, ".nodebanana", "journal.ndjson"), "utf8").split("\n").filter(Boolean);
+    const journal = fs.readFileSync(path.join(root, ".fork-pineapple", "journal.ndjson"), "utf8").split("\n").filter(Boolean);
     // The generation marker, then one line for the record.
     expect(journal).toHaveLength(2);
     expect(typeof JSON.parse(journal[0]).gen).toBe("string");
@@ -162,7 +162,7 @@ describe("recording into the library", () => {
     const first = await record(TINY_MP4, upload, "video/mp4");
     expect(first.asset).toMatchObject({ kind: "video", origin: "uploaded", name: "sunset.mp4", workflowName: "Uploads" });
     expect(first.asset.filename).toMatch(/^\d{6}_upload_[0-9a-f]{8}\.mp4$/);
-    const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "assets", `${first.asset.id}.json`), "utf8"));
+    const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "assets", `${first.asset.id}.json`), "utf8"));
     expect(sidecar).toMatchObject({ origin: "uploaded", name: "sunset.mp4" });
 
     const again = await record(TINY_MP4, upload, "video/mp4");
@@ -181,7 +181,7 @@ describe("recording into the library", () => {
       message: "The file isn't in a video or audio format the library can keep",
     });
     expect(listFiles(path.join(root, "Generations", localDay(m.createdAt)))).toEqual([]);
-    expect(fs.existsSync(path.join(root, ".nodebanana", "assets", `${m.id}.json`))).toBe(false);
+    expect(fs.existsSync(path.join(root, ".fork-pineapple", "assets", `${m.id}.json`))).toBe(false);
 
     // Bytes no sniffer knows are kept when their type is one the library stores (an old QuickTime movie)
     const oldMovie = Buffer.concat([Buffer.from([0, 0, 0, 8]), Buffer.from("wide"), Buffer.alloc(64, 3)]);
@@ -251,7 +251,7 @@ describe("recording into a project", () => {
   it("records into the library when the 'project folder' is the library itself", async () => {
     await getLibraryStatus();
     let seed = 40;
-    for (const projectDir of [root, path.join(root, "Generations"), path.join(root, "Generations", "2026-09-27"), path.join(root, ".nodebanana")]) {
+    for (const projectDir of [root, path.join(root, "Generations"), path.join(root, "Generations", "2026-09-27"), path.join(root, ".fork-pineapple")]) {
       fs.mkdirSync(projectDir, { recursive: true });
       const result = await record(makePng(4, 4, seed++), { projectDir });
       expect(result.asset.file.root).toBe("library");

@@ -22,16 +22,16 @@ let root = path.resolve(__dirname, '..');
 let runtime, backend, window, credentialStore, recoveryStore, diagnostics, updates;
 let quitting = false, rendererCrashed = false, starting, sessionTrace;
 const dev = !app.isPackaged && process.argv.includes('--dev');
-const port = Number(process.env.NODE_BANANA_ELECTRON_PORT || 47831);
+const port = Number(process.env.FORK_PINEAPPLE_ELECTRON_PORT || 47831);
 const origin = `http://127.0.0.1:${port}`;
 const token = randomBytes(32).toString('hex');
 const redactor = createRedactor();
 redactor.add([token]);
 
 app.setName('Fork Pineapple');
-app.setPath('userData', process.env.NODE_BANANA_ELECTRON_USER_DATA || path.join(app.getPath('appData'), 'Fork Pineapple'));
+app.setPath('userData', process.env.FORK_PINEAPPLE_ELECTRON_USER_DATA || path.join(app.getPath('appData'), 'Fork Pineapple'));
 // Test profiles must not pollute the normal application's diagnostics.
-app.setAppLogsPath(process.env.NODE_BANANA_ELECTRON_USER_DATA ? path.join(app.getPath('userData'), 'logs') : undefined);
+app.setAppLogsPath(process.env.FORK_PINEAPPLE_ELECTRON_USER_DATA ? path.join(app.getPath('userData'), 'logs') : undefined);
 function validCaller(event) {
   if (!window || event.sender !== window.webContents || event.senderFrame !== window.webContents.mainFrame) return false;
   try { return new URL(event.senderFrame.url).origin === origin; } catch { return false; }
@@ -64,7 +64,7 @@ function updateChanged(state) {
   else if (state.status === 'error') void message({ type: 'error', title: 'Fork Pineapple', message: 'Could not check for updates.', detail: state.error });
 }
 function createUpdater() {
-  const preview = process.env.NODE_BANANA_ELECTRON_PREVIEW_UPDATES;
+  const preview = process.env.FORK_PINEAPPLE_ELECTRON_PREVIEW_UPDATES;
   if (!app.isPackaged && preview) {
     // The notice, end to end, without a release: a pretend updater that
     // always finds the next version and "installs" it with a dialog.
@@ -79,7 +79,7 @@ function createUpdater() {
     const { autoUpdater } = require(path.join(process.resourcesPath, 'runtime', 'node_modules', 'electron-updater'));
     return createUpdates({ updater: autoUpdater, userData: app.getPath('userData'), currentVersion: app.getVersion(), releasesUrl: readReleasesUrl(process.resourcesPath), log, onChange: updateChanged,
       // Test profiles never look for updates by themselves; Help → Check for Updates… still does.
-      autoCheck: !process.env.NODE_BANANA_ELECTRON_USER_DATA });
+      autoCheck: !process.env.FORK_PINEAPPLE_ELECTRON_USER_DATA });
   } catch (error) { log(error); return createUnsupportedUpdates(app.getVersion()); }
 }
 async function startWithRetry() {
@@ -274,8 +274,8 @@ else {
   process.on('unhandledRejection', log);
   app.whenReady().then(async () => {
     diagnostics = createDiagnostics(app.getPath('logs'), redactor);
-    if (process.env.NODE_BANANA_PERF_TRACE) {
-      sessionTrace = createSessionTrace({ dir: path.resolve(process.env.NODE_BANANA_PERF_TRACE), contentTracing, log });
+    if (process.env.FORK_PINEAPPLE_PERF_TRACE) {
+      sessionTrace = createSessionTrace({ dir: path.resolve(process.env.FORK_PINEAPPLE_PERF_TRACE), contentTracing, log });
       sessionTrace.start();
     }
     credentialStore = createCredentialStore(app.getPath('userData'), safeStorage, values => {
@@ -284,14 +284,14 @@ else {
     recoveryStore = createRecoveryStore(app.getPath('userData'));
     updates = createUpdater();
     const serverMessage = createServerMessageHandler({ shell, dialog, fs, getWindow: () => window, log });
-    if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('NODE_BANANA_ELECTRON_PORT must be a port number between 1 and 65535.');
+    if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('FORK_PINEAPPLE_ELECTRON_PORT must be a port number between 1 and 65535.');
     if (app.isPackaged) { runtime = await provisionRuntime(path.join(process.resourcesPath, 'runtime'), app.getPath('userData')); root = runtime.directory; }
     backend = createBackend({ fork: (...args) => utilityProcess.fork(...args),
       entry: app.isPackaged ? path.join(root, 'server.cjs') : path.join(__dirname, 'server.cjs'), diagnostics, onDisconnected: disconnected,
       options: () => ({ cwd: root, serviceName: 'Fork Pineapple Server', stdio: 'pipe', env: {
         ...(app.isPackaged ? pickHostEnvironment() : process.env),
-        NODE_ENV: dev ? 'development' : 'production', NODE_BANANA_ELECTRON: '1', NODE_BANANA_LOGS_DIR: app.getPath('logs'),
-        NODE_BANANA_ELECTRON_PORT: String(port), NODE_BANANA_ELECTRON_TOKEN: token,
+        NODE_ENV: dev ? 'development' : 'production', FORK_PINEAPPLE_ELECTRON: '1', FORK_PINEAPPLE_LOGS_DIR: app.getPath('logs'),
+        FORK_PINEAPPLE_ELECTRON_PORT: String(port), FORK_PINEAPPLE_ELECTRON_TOKEN: token,
         // Where generations are saved (see lib/library.cjs). Only main knows the
         // Documents folder, and a test profile must never reach the real library.
         ...libraryEnv({ platform: process.platform, documentsDir: documentsDir(), homeDir: os.homedir(), userDataDir: app.getPath('userData'), processEnv: process.env }),

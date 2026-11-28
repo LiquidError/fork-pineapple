@@ -815,6 +815,6 @@ describe("app view", () => {
 
   it("remembers the tile size per viewer", () => {
     useAssetStore.getState().setTileSize("l");
-    expect(window.localStorage.getItem("node-banana-assets-tile-size")).toBe("l");
+    expect(window.localStorage.getItem("fork-pineapple-assets-tile-size")).toBe("l");
   });
 });

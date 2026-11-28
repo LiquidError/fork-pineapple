@@ -189,7 +189,7 @@ describe("ModelParameters", () => {
 
       await waitFor(() => expect(screen.getByText("Num Images")).toBeInTheDocument());
       expect(global.fetch).toHaveBeenCalledTimes(2);
-      expect(JSON.parse(localStorage.getItem("node-banana-schema-cache") || "{}")["fal:google/nano-banana-2-lite"].parameters).toHaveLength(1);
+      expect(JSON.parse(localStorage.getItem("fork-pineapple-schema-cache") || "{}")["fal:google/nano-banana-2-lite"].parameters).toHaveLength(1);
     });
 
     it("never caches an empty schema, so the next mount asks again", async () => {
@@ -197,7 +197,7 @@ describe("ModelParameters", () => {
 
       const { unmount } = render(<ModelParameters {...defaultProps} />);
       await waitFor(() => expect(global.fetch).toHaveBeenCalledTimes(1));
-      expect(localStorage.getItem("node-banana-schema-cache")).toBeNull();
+      expect(localStorage.getItem("fork-pineapple-schema-cache")).toBeNull();
       unmount();
 
       render(<ModelParameters {...defaultProps} />);
@@ -205,7 +205,7 @@ describe("ModelParameters", () => {
     });
 
     it("ignores an empty entry an older build cached", async () => {
-      localStorage.setItem("node-banana-schema-cache", JSON.stringify({ "replicate:test-model": { parameters: [], inputs: [], timestamp: Date.now() } }));
+      localStorage.setItem("fork-pineapple-schema-cache", JSON.stringify({ "replicate:test-model": { parameters: [], inputs: [], timestamp: Date.now() } }));
       (global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({ ok: true, json: () => Promise.resolve({ parameters: [createMockParameter()], inputs: [] }) });
 
       render(<ModelParameters {...defaultProps} />);

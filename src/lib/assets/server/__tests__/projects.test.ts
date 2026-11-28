@@ -430,7 +430,7 @@ describe("scanProjects", () => {
     await __resetAssetLibraryForTests({
       pathContext: {
         platform: process.platform,
-        env: { NODE_BANANA_ASSET_LIBRARY: library },
+        env: { FORK_PINEAPPLE_ASSET_LIBRARY: library },
         homedir: home,
         winDocumentsDir: path.join(home, "Documents"),
       },
@@ -449,7 +449,7 @@ describe("scanProjects", () => {
     fs.writeFileSync(path.join(library, "Generations", "loose.png"), makePng());
     fs.writeFileSync(path.join(library, "generations.png"), makePng());
     project(path.join(library, "Generations", "Tucked away"));
-    project(path.join(library, ".nodebanana", "media"));
+    project(path.join(library, ".fork-pineapple", "media"));
     project(path.join(status.cacheDir, "thumbs"));
     project(status.cacheDir);
     // A project saved inside the library folder is still a project.

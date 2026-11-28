@@ -2,7 +2,7 @@
  * Finding and running the vendor CLIs. Server-only.
  *
  * Lookup order for each CLI:
- *   1. an explicit override (`NB_CLAUDE_BIN`, `NB_CODEX_BIN`),
+ *   1. an explicit override (`FORK_PINEAPPLE_CLAUDE_BIN`, `FORK_PINEAPPLE_CODEX_BIN`),
  *   2. the native binary Fork Pineapple ships in node_modules (the version the
  *      harness was built and tested against),
  *   3. the CLI on PATH — native executables first, then npm's node launchers.
@@ -218,7 +218,7 @@ function fromOverride(variable: string, deps: BinaryLookupDeps): BinaryLookup | 
 }
 
 /**
- * The Claude Code binary: `NB_CLAUDE_BIN`, then the Agent SDK's bundled
+ * The Claude Code binary: `FORK_PINEAPPLE_CLAUDE_BIN`, then the Agent SDK's bundled
  * native binary (`@anthropic-ai/claude-agent-sdk-<platform>-<arch>`), then
  * `claude` on PATH.
  *
@@ -227,7 +227,7 @@ function fromOverride(variable: string, deps: BinaryLookupDeps): BinaryLookup | 
  * SDK's own resolver: musl first on a musl host, glibc first otherwise.
  */
 export function resolveClaudeBinary(deps: BinaryLookupDeps = defaultLookupDeps()): BinaryLookup {
-  const override = fromOverride("NB_CLAUDE_BIN", deps);
+  const override = fromOverride("FORK_PINEAPPLE_CLAUDE_BIN", deps);
   if (override) return override;
 
   const exe = deps.platform === "win32" ? "claude.exe" : "claude";
@@ -250,7 +250,7 @@ export function resolveClaudeBinary(deps: BinaryLookupDeps = defaultLookupDeps()
     path: null,
     problem:
       "Claude Code wasn't found. Reinstall Fork Pineapple's dependencies (npm install), " +
-      "install Claude Code so `claude` is on your PATH, or set NB_CLAUDE_BIN.",
+      "install Claude Code so `claude` is on your PATH, or set FORK_PINEAPPLE_CLAUDE_BIN.",
   };
 }
 
@@ -266,12 +266,12 @@ function codexTargetTriple(platform: NodeJS.Platform, arch: string): string | nu
 }
 
 /**
- * The Codex binary: `NB_CODEX_BIN`, then the native binary from
+ * The Codex binary: `FORK_PINEAPPLE_CODEX_BIN`, then the native binary from
  * `@openai/codex-<platform>-<arch>` (the package the `codex` launcher runs),
  * then `codex` on PATH.
  */
 export function resolveCodexBinary(deps: BinaryLookupDeps = defaultLookupDeps()): BinaryLookup {
-  const override = fromOverride("NB_CODEX_BIN", deps);
+  const override = fromOverride("FORK_PINEAPPLE_CODEX_BIN", deps);
   if (override) return override;
 
   const triple = codexTargetTriple(deps.platform, deps.arch);
@@ -291,7 +291,7 @@ export function resolveCodexBinary(deps: BinaryLookupDeps = defaultLookupDeps())
     path: null,
     problem:
       "Codex wasn't found. Reinstall Fork Pineapple's dependencies (npm install), " +
-      "install the Codex CLI so `codex` is on your PATH, or set NB_CODEX_BIN.",
+      "install the Codex CLI so `codex` is on your PATH, or set FORK_PINEAPPLE_CODEX_BIN.",
   };
 }
 

@@ -34,12 +34,12 @@ interface FontsRuntime {
   locks: KeyedMutex;
 }
 
-const globalState = globalThis as typeof globalThis & { __nodeBananaFonts?: FontsRuntime };
+const globalState = globalThis as typeof globalThis & { __forkPineappleFonts?: FontsRuntime };
 
 /** On globalThis, so Next's per-route module copies share one set of locks. */
 function runtime(): FontsRuntime {
-  globalState.__nodeBananaFonts ??= { locks: new KeyedMutex() };
-  return globalState.__nodeBananaFonts;
+  globalState.__forkPineappleFonts ??= { locks: new KeyedMutex() };
+  return globalState.__forkPineappleFonts;
 }
 
 function fontsDir(root: string): string {

@@ -30,14 +30,14 @@ let thumbsDir: string;
 beforeEach(async () => {
   base = tempDir();
   root = path.join(base, "Library");
-  thumbsDir = path.join(root, ".nodebanana", "cache", "thumbs");
-  process.env.NODE_BANANA_ASSET_LIBRARY = root;
+  thumbsDir = path.join(root, ".fork-pineapple", "cache", "thumbs");
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = root;
   await __resetAssetLibraryForTests();
 });
 
 afterEach(async () => {
   await __resetAssetLibraryForTests();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   fs.rmSync(base, { recursive: true, force: true });
 });
 
@@ -94,7 +94,7 @@ describe("thumbnails", () => {
     const sharp = (await loadSharp())!;
     const jpeg = await sharp({ create: { width: 640, height: 480, channels: 3, background: "#aa0000" } }).jpeg().toBuffer();
     await putPoster(video.asset.id, jpeg, "image/jpeg");
-    const poster = path.join(root, ".nodebanana", "posters", `${video.asset.sha256}.webp`);
+    const poster = path.join(root, ".fork-pineapple", "posters", `${video.asset.sha256}.webp`);
     expect((await sharp(fs.readFileSync(poster)).metadata()).format).toBe("webp");
     expect((await getAsset(video.asset.id))?.hasPoster).toBe(true);
     expect(await getThumbnail(video.asset.sha256, 320)).toMatchObject({ mime: "image/webp" });

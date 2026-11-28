@@ -42,7 +42,7 @@ export type AssetLibraryView = "all" | "favorites" | "missing" | "trash";
 export type AssetDatePreset = "any" | "today" | "7d" | "30d";
 export type AssetTileSize = "s" | "m" | "l";
 
-export const TILE_SIZE_KEY = "node-banana-assets-tile-size";
+export const TILE_SIZE_KEY = "fork-pineapple-assets-tile-size";
 export const PAGE_SIZE = 200;
 export const MAX_LOADED_ASSETS = 5000;
 /** New arrivals are polled this often while the view is open. */

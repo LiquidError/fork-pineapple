@@ -117,5 +117,5 @@ export function uploadFilename(name: string, contentType: string, bytes: Uint8Ar
   const ext = /^[a-zA-Z0-9]{1,8}$/.test(subtype) ? subtype.toLowerCase() : "bin";
   const slug = name.replace(/[^a-zA-Z0-9._-]+/g, "-").slice(0, 24) || "input";
   const hash = createHash("sha256").update(bytes).digest("hex").slice(0, 16);
-  return `node-banana-${slug}-${hash}.${ext}`;
+  return `fork-pineapple-${slug}-${hash}.${ext}`;
 }

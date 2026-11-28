@@ -2,7 +2,7 @@
  * Native file actions: show a file in Finder/Explorer, open a folder, and
  * send a file to the OS Trash/Recycle Bin.
  *
- * In the desktop app, electron/server.cjs installs `globalThis.__nodeBananaDesktop`
+ * In the desktop app, electron/server.cjs installs `globalThis.__forkPineappleDesktop`
  * and the main process does the work with `shell`. In web mode the server
  * runs the OS tools itself — always through execFile with the path as its own
  * argument, never through a shell, so no path can inject a command.
@@ -36,7 +36,7 @@ export interface DesktopDeps {
 
 /** The Electron bridge when running inside the desktop app. */
 export function desktopBridge(): DesktopServerBridge | null {
-  const bridge = (globalThis as typeof globalThis & { __nodeBananaDesktop?: DesktopServerBridge }).__nodeBananaDesktop;
+  const bridge = (globalThis as typeof globalThis & { __forkPineappleDesktop?: DesktopServerBridge }).__forkPineappleDesktop;
   return bridge && typeof bridge.request === "function" ? bridge : null;
 }
 
@@ -129,10 +129,10 @@ const MAC_FINDER_DELETE = [
   "end run",
 ];
 
-/** Every newline-separated path in NB_TRASH_PATHS to the Recycle Bin (Windows paths can't hold a newline). */
+/** Every newline-separated path in FORK_PINEAPPLE_TRASH_PATHS to the Recycle Bin (Windows paths can't hold a newline). */
 const WINDOWS_RECYCLE =
   "Add-Type -AssemblyName Microsoft.VisualBasic; " +
-  "foreach ($p in ($env:NB_TRASH_PATHS -split \"`n\")) { if ($p) { try { " +
+  "foreach ($p in ($env:FORK_PINEAPPLE_TRASH_PATHS -split \"`n\")) { if ($p) { try { " +
   "[Microsoft.VisualBasic.FileIO.FileSystem]::DeleteFile($p, 'OnlyErrorDialogs', 'SendToRecycleBin') " +
   "} catch { } } }";
 
@@ -173,7 +173,7 @@ function trashRoutes(platform: NodeJS.Platform, exec: ExecRunner, interactive: b
     return [
       (files) =>
         exec("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command", WINDOWS_RECYCLE], {
-          env: { ...process.env, NB_TRASH_PATHS: files.join("\n") },
+          env: { ...process.env, FORK_PINEAPPLE_TRASH_PATHS: files.join("\n") },
         }),
     ];
   }

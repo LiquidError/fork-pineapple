@@ -6,8 +6,8 @@ const sleep = vi.fn(async () => {});
 const answer = (status: number, headers: Record<string, string> = {}) => new Response(status === 204 ? null : "{}", { status, headers });
 
 // The suite's setup zeroes the backoff for every other test; these check the real one.
-const realDelays = () => { process.env.NODE_BANANA_RETRY_DELAY_MS = "1000"; };
-const testDelays = () => { process.env.NODE_BANANA_RETRY_DELAY_MS = "0"; };
+const realDelays = () => { process.env.FORK_PINEAPPLE_RETRY_DELAY_MS = "1000"; };
+const testDelays = () => { process.env.FORK_PINEAPPLE_RETRY_DELAY_MS = "0"; };
 
 describe("fetchWithRetry", () => {
   beforeEach(() => {

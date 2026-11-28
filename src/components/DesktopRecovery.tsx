@@ -9,7 +9,7 @@ import { DesktopStartupDragRegion } from './DesktopWindowControls';
 import { Dialog, DialogBody, DialogButton, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from './ui/Dialog';
 import { useToast } from './Toast';
 
-let recoveryRead: ReturnType<NonNullable<Window['nodeBananaDesktop']>['recovery']['read']> | undefined;
+let recoveryRead: ReturnType<NonNullable<Window['forkPineappleDesktop']>['recovery']['read']> | undefined;
 export function DesktopRecovery({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [checkpoint, setCheckpoint] = useState<unknown>(null);
@@ -19,7 +19,7 @@ export function DesktopRecovery({ children }: { children: ReactNode }) {
   const setNotice = (message: string, details?: string) => useToast.getState().show(message, 'info', true, details);
   useEffect(() => {
     if (!isDesktop()) { setReady(true); return; }
-    recoveryRead ??= window.nodeBananaDesktop!.recovery.read();
+    recoveryRead ??= window.forkPineappleDesktop!.recovery.read();
     void recoveryRead.then(result => {
       if (!result.ok) { setError(result.error); return; }
       if (result.value.warnings.length) {
@@ -33,7 +33,7 @@ export function DesktopRecovery({ children }: { children: ReactNode }) {
     if (!ready || !isDesktop()) return;
     const writer = checkpointScheduler(() => captureRecovery(useWorkflowStore.getState()), async snapshot => {
       const encoded = await encodeRecovery(snapshot);
-      const result = await window.nodeBananaDesktop!.recovery.write(encoded);
+      const result = await window.forkPineappleDesktop!.recovery.write(encoded);
       if (!result.ok) throw new Error(result.error);
     }, error => setNotice('Recovery checkpoint failed. Save your workflows to disk.', error instanceof Error ? error.message : undefined),
     // The canvas holds this class for the length of a node drag or a pan.
@@ -47,7 +47,7 @@ export function DesktopRecovery({ children }: { children: ReactNode }) {
   }, [ready]);
   async function restore() {
     try {
-      const result = await window.nodeBananaDesktop!.recovery.hydrate(checkpoint);
+      const result = await window.forkPineappleDesktop!.recovery.hydrate(checkpoint);
       if (!result.ok) throw new Error(result.error);
       const snapshot = await hydrateRecovery(result.value.snapshot);
       useWorkflowStore.getState().restoreDesktopSession(snapshot.tabs, snapshot.activeTabId);
@@ -60,7 +60,7 @@ export function DesktopRecovery({ children }: { children: ReactNode }) {
     } catch (error) { setError(error instanceof Error ? error.message : 'Recovery failed.'); }
   }
   async function discard() {
-    const result = await window.nodeBananaDesktop!.recovery.discard();
+    const result = await window.forkPineappleDesktop!.recovery.discard();
     if (!result.ok) { setError(result.error); return; }
     setCheckpoint(null); setError(null); setReady(true);
   }

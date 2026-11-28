@@ -1,7 +1,7 @@
 /**
  * What this browser's localStorage knows about projects, for the report a
  * page load sends the server once (`reportProjects`): the project folders
- * of `node-banana-workflow-configs` and the old default workflows folder.
+ * of `fork-pineapple-workflow-configs` and the old default workflows folder.
  * The two builds keep separate localStorage, so each reports its own.
  */
 

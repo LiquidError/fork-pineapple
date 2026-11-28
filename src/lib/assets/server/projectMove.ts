@@ -11,7 +11,7 @@
  * between files and removes the copy of the project in progress; projects
  * already moved stay moved.
  *
- * The project in progress is named in `<root>/.nodebanana/project-move.json`
+ * The project in progress is named in `<root>/.fork-pineapple/project-move.json`
  * (from, dest, phase), so a copy cut short by quitting is never listed or
  * indexed, and is removed at the next start while its source is still there.
  */

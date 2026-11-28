@@ -17,7 +17,7 @@ async function main() {
   let app, child, page;
   async function launch() {
     app = await _electron.launch({ executablePath: path.resolve('dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple'), cwd: temp, timeout: 120000,
-      env: { PATH: '/usr/bin:/bin', HOME: os.homedir(), TMPDIR: os.tmpdir(), NODE_BANANA_ELECTRON_USER_DATA: profile, NODE_BANANA_ELECTRON_PORT: String(port) } });
+      env: { PATH: '/usr/bin:/bin', HOME: os.homedir(), TMPDIR: os.tmpdir(), FORK_PINEAPPLE_ELECTRON_USER_DATA: profile, FORK_PINEAPPLE_ELECTRON_PORT: String(port) } });
     child = app.process();
     await app.evaluate(({ dialog }, filename) => { dialog.showOpenDialog = async () => ({ canceled: false, filePaths: [filename] }); }, envFile);
     page = await app.firstWindow({ timeout: 120000 });
@@ -27,10 +27,10 @@ async function main() {
   try {
     await launch();
     await page.getByRole('button', { name: 'Next', exact: true }).click();
-    await page.evaluate(() => window.nodeBananaDesktop.credentials.write({ 'provider.openai': 'keep-existing-key' }));
+    await page.evaluate(() => window.forkPineappleDesktop.credentials.write({ 'provider.openai': 'keep-existing-key' }));
     await page.getByRole('button', { name: 'Import from .env', exact: true }).click();
     await page.getByText('Imported 3 credential fields and saved securely. Kept 1 existing values.', { exact: true }).waitFor();
-    const values = await page.evaluate(async () => ({ saved: await window.nodeBananaDesktop.credentials.read(), local: Object.values(localStorage) }));
+    const values = await page.evaluate(async () => ({ saved: await window.forkPineappleDesktop.credentials.read(), local: Object.values(localStorage) }));
     assert.equal(values.saved.value['provider.gemini'], 'synthetic-env-import-gemini');
     assert.equal(values.saved.value['provider.openai'], 'keep-existing-key');
     assert.equal(values.saved.value['comfy.remoteApiKey'], 'synthetic-env-import-comfy');
@@ -51,12 +51,12 @@ async function main() {
     await app.evaluate(({ safeStorage }) => { safeStorage.isEncryptionAvailable = global.__originalEncryption; });
     await app.close(); child = undefined;
     await launch();
-    const restored = await page.evaluate(() => window.nodeBananaDesktop.credentials.read());
+    const restored = await page.evaluate(() => window.forkPineappleDesktop.credentials.read());
     assert.equal(restored.value['provider.gemini'], 'synthetic-env-import-gemini');
     assert.equal(restored.value['provider.openai'], 'keep-existing-key');
     console.log('PASS: repeated import, encryption failure and app restart preserve credentials');
     await app.evaluate(({ dialog }) => { dialog.showOpenDialog = async () => ({ canceled: true, filePaths: [] }); });
-    assert.equal((await page.evaluate(() => window.nodeBananaDesktop.credentials.importEnvironment())).value.cancelled, true);
+    assert.equal((await page.evaluate(() => window.forkPineappleDesktop.credentials.importEnvironment())).value.cancelled, true);
     console.log('PASS: native picker cancellation is harmless');
     await app.close(); child = undefined;
     for (const filename of await fs.readdir(path.join(profile, 'logs'))) {

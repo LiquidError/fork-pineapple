@@ -1689,7 +1689,7 @@ sockets; the two never share a session, but a node's edit is kept in the
 Edits folder too (see "Saved to Edits"). E, A or C in the view go to the
 canvas, Assets or the chat; Escape never leaves it.
 
-**Edit projects.** Each is one file, `<Fork Pineapple folder>/Edits/<name>.nbedit`
+**Edit projects.** Each is one file, `<Fork Pineapple folder>/Edits/<name>.fpedit`
 (JSON): a stable id, the name, when it was made and last changed, the
 sequence (video clips, audio clips, text layers, loop count, Track or Stacked), its
 media, what the library said about each of them (name, kind, project,
@@ -1756,11 +1756,11 @@ an edit's clips come from the library.
 **The media pane** (`src/components/edit/MediaPane.tsx`) holds the edit's
 media, not the whole library. Its head reads "Media", then List and Grid
 (the pressed one filled, as Snap is; the choice is kept in
-`node-banana-edit-pane-layout`, List by default), Add media, Add text
+`fork-pineapple-edit-pane-layout`, List by default), Add media, Add text
 (a text layer at the playhead; see Text layers), and Hide
 media. A hidden pane stays hidden until the header's first button, Show
 media, shows it again, or Add media's Add puts something in it
-(`node-banana-edit-library-pane`, named for the library pane it
+(`fork-pineapple-edit-library-pane`, named for the library pane it
 replaced). An edit with no media shows only "No media yet" and an Add
 media button. The list has one row per item, in the media's
 order: a 56 × 32 cover (a video's poster, or a sound's glyph), the name,

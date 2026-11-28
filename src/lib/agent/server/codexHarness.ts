@@ -190,10 +190,10 @@ export function createCodexHarnessState(): CodexHarnessState {
   };
 }
 
-const globalState = globalThis as typeof globalThis & { __nodeBananaCodexHarness?: CodexHarnessState };
+const globalState = globalThis as typeof globalThis & { __forkPineappleCodexHarness?: CodexHarnessState };
 
 function sharedState(): CodexHarnessState {
-  const state = (globalState.__nodeBananaCodexHarness ??= createCodexHarnessState());
+  const state = (globalState.__forkPineappleCodexHarness ??= createCodexHarnessState());
   // After a dev reload the object may come from an older version of this module:
   // add missing fields in place, so every listener keeps sharing the one object.
   const defaults = createCodexHarnessState();
@@ -213,7 +213,7 @@ export interface CodexHarnessDeps {
   /**
    * Reasoning effort for turns. "medium": in the recorded evals "low" once
    * ended a reply with stray text, while "medium" passed every check at ~12%
-   * more latency. `NB_CODEX_EFFORT` overrides it.
+   * more latency. `FORK_PINEAPPLE_CODEX_EFFORT` overrides it.
    */
   effort: string;
   statusTtlMs: number;
@@ -335,7 +335,7 @@ export function createCodexHarness(overrides: Partial<CodexHarnessDeps> = {}): A
     buildEnv: () => buildCodexEnv(),
     getServer: getCodexAppServer,
     state: overrides.state ?? sharedState(),
-    effort: process.env.NB_CODEX_EFFORT?.trim() || "medium",
+    effort: process.env.FORK_PINEAPPLE_CODEX_EFFORT?.trim() || "medium",
     statusTtlMs: 5_000,
     modelsTtlMs: 10 * 60_000,
     loginTimeoutMs: 10 * 60_000,

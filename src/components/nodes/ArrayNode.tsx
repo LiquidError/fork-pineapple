@@ -54,7 +54,7 @@ function SplitParam({
       onFocus={onFocus}
       onChange={(e) => {
         setText(e.target.value);
-        if (window.nodeBananaDesktop) onChange(e.target.value);
+        if (window.forkPineappleDesktop) onChange(e.target.value);
       }}
       onBlur={() => {
         onBlur();

@@ -43,9 +43,9 @@ beforeEach(async () => {
   home = path.join(base, "home");
   fs.mkdirSync(home);
   defaultRoot = path.join(home, "Documents", "Fork Pineapple");
-  registryFile = path.join(home, ".node-banana", "projects.json");
+  registryFile = path.join(home, ".fork-pineapple", "projects.json");
   bridge = installBridge(path.join(base, "OS Trash"));
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   // No env override: the default root under a fake home, so it can be switched and moved.
   // On Windows, pin the Documents known folder too; otherwise the test would
   // write into the real %USERPROFILE%\Documents.
@@ -248,7 +248,7 @@ describe("the projects move", () => {
     expect(fs.existsSync(path.join(source, "Paused.json"))).toBe(true);
     expect((await getAsset(recorded.asset.id))?.file).toEqual({ root: "external", path: path.join(source, "generations", recorded.filename) });
     expect((await readRegistry(registryFile)).projects.map((entry) => entry.dir)).toEqual([source]);
-    expect(fs.existsSync(path.join(defaultRoot, ".nodebanana", PROJECT_MOVE_MARKER))).toBe(false);
+    expect(fs.existsSync(path.join(defaultRoot, ".fork-pineapple", PROJECT_MOVE_MARKER))).toBe(false);
   });
 
   // The status call starts the root's initialisation in the background and
@@ -261,7 +261,7 @@ describe("the projects move", () => {
     await __drainAssetLibraryForTests();
     const source = project(path.join(base, "Old", "Half"), "Half", 2);
     const dest = project(path.join(defaultRoot, "Half"), "Half", 1);
-    const marker = path.join(defaultRoot, ".nodebanana", PROJECT_MOVE_MARKER);
+    const marker = path.join(defaultRoot, ".fork-pineapple", PROJECT_MOVE_MARKER);
     fs.writeFileSync(marker, JSON.stringify({ from: source, dest, phase: "copying" }));
     const listed = (await listProjects()).projects.map((known) => known.dir);
     expect(listed).not.toContain(dest);
@@ -276,7 +276,7 @@ describe("the projects move", () => {
     await getLibraryStatus();
     const source = project(path.join(base, "Old", "Kept"), "Kept");
     const dest = project(path.join(defaultRoot, "Kept"), "Kept");
-    const marker = path.join(defaultRoot, ".nodebanana", PROJECT_MOVE_MARKER);
+    const marker = path.join(defaultRoot, ".fork-pineapple", PROJECT_MOVE_MARKER);
     fs.writeFileSync(marker, JSON.stringify({ from: source, dest, phase: "relocated" }));
     await recoverProjectMove(defaultRoot);
     expect(fs.existsSync(path.join(dest, "Kept.json"))).toBe(true);

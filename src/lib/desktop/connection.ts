@@ -1,6 +1,6 @@
 /** Keep the editor in sync with Electron, including after a missed status event. */
 export function watchDesktopConnection(
-  backend: NonNullable<Window['nodeBananaDesktop']>['backend'],
+  backend: NonNullable<Window['forkPineappleDesktop']>['backend'],
   onChange: (online: boolean) => void,
 ): () => void {
   let active = true;

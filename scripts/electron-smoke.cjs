@@ -164,7 +164,7 @@ async function main() {
     assert.equal(process.platform, 'darwin', '--native-input is supported on macOS');
     await run('cliclick', ['-V']);
   }
-  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'node-banana-electron-'));
+  const temp = await fs.mkdtemp(path.join(os.tmpdir(), 'fork-pineapple-electron-'));
   const profile = path.join(temp, 'profile');
   const port = await availablePort();
   const origin = `http://127.0.0.1:${port}`;
@@ -175,7 +175,7 @@ async function main() {
       executablePath,
       args: executablePath ? [] : [root, ...(production ? [] : ['--dev'])],
       cwd: executablePath ? temp : root,
-      env: { ...launchEnv, NODE_BANANA_ELECTRON_PORT: String(port), NODE_BANANA_ELECTRON_USER_DATA: profile },
+      env: { ...launchEnv, FORK_PINEAPPLE_ELECTRON_PORT: String(port), FORK_PINEAPPLE_ELECTRON_USER_DATA: profile },
       timeout: 120_000,
     });
     // Only the isolated smoke-test process has native dialogs stubbed.
@@ -291,7 +291,7 @@ async function main() {
     assert.equal((await fetch(`${origin}/api/env-status`)).status, 403);
     console.log('PASS: local APIs save/load a workflow; requests outside Electron are rejected');
 
-    await page.evaluate(() => localStorage.setItem('node-banana-electron-smoke', 'persisted'));
+    await page.evaluate(() => localStorage.setItem('fork-pineapple-electron-smoke', 'persisted'));
     await page.getByRole('button', { name: 'Zoom out', exact: true }).click({ clickCount: 5, delay: 100 });
     await fs.mkdir(path.join(root, '.scratch'), { recursive: true });
     await page.screenshot({ path: path.join(root, '.scratch', `electron-${production ? 'production' : 'dev'}.png`) });
@@ -304,8 +304,8 @@ async function main() {
     desktop = await launch();
     const reopened = await desktop.firstWindow({ timeout: 120_000 });
     await reopened.locator('.react-flow').waitFor({ timeout: 60_000 });
-    assert.equal(await reopened.evaluate(() => localStorage.getItem('node-banana-electron-smoke')), 'persisted');
-    assert.equal(await reopened.evaluate(() => localStorage.getItem('node-banana-ftux-completed')), 'true');
+    assert.equal(await reopened.evaluate(() => localStorage.getItem('fork-pineapple-electron-smoke')), 'persisted');
+    assert.equal(await reopened.evaluate(() => localStorage.getItem('fork-pineapple-ftux-completed')), 'true');
     console.log('PASS: desktop settings survive a full restart');
     if (process.platform === 'darwin') {
       const closed = windowEvent(desktop, 'closed');

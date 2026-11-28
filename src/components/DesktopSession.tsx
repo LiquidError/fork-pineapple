@@ -33,8 +33,8 @@ function DisconnectedBanner() {
       Local server disconnected. <span className="text-neutral-400">New executions are disabled; your graph remains open.</span>
     </span>
     <div className="flex shrink-0 items-center gap-0.5">
-      <button type="button" className={BANNER_ACTION} onClick={() => void window.nodeBananaDesktop?.backend.restart()}>Restart server</button>
-      <button type="button" className={BANNER_ACTION} onClick={() => void window.nodeBananaDesktop?.openLogs()}>Open logs</button>
+      <button type="button" className={BANNER_ACTION} onClick={() => void window.forkPineappleDesktop?.backend.restart()}>Restart server</button>
+      <button type="button" className={BANNER_ACTION} onClick={() => void window.forkPineappleDesktop?.openLogs()}>Open logs</button>
       <button type="button" aria-label="Dismiss" className="flex h-7 w-7 items-center justify-center rounded-md text-neutral-500 transition-colors duration-[120ms] hover:bg-white/7 hover:text-white" onClick={() => setDismissed(true)}>
         <X size={14} strokeWidth={1.75} />
       </button>
@@ -46,7 +46,7 @@ export function DesktopSession({ children }: { children: ReactNode }) {
   const setDesktopConnected = useWorkflowStore(state => state.setDesktopConnected);
   useEffect(() => {
     if (!isDesktop()) return;
-    return watchDesktopConnection(window.nodeBananaDesktop!.backend, setDesktopConnected);
+    return watchDesktopConnection(window.forkPineappleDesktop!.backend, setDesktopConnected);
   }, [setDesktopConnected]);
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<{ message: string; code?: string } | null>(null);
@@ -65,7 +65,7 @@ export function DesktopSession({ children }: { children: ReactNode }) {
   // Offered only for that failure: a locked keychain or a full disk leaves a
   // perfectly good file that a reset would move out of reach.
   const resettable = error?.code === 'undecryptable';
-  const reset = () => window.nodeBananaDesktop!.credentials.reset()
+  const reset = () => window.forkPineappleDesktop!.credentials.reset()
     .then(result => { if (!result.ok) throw new Error(result.error); return initialize(); })
     .catch(fail);
   useEffect(() => {

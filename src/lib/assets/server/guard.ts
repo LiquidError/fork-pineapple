@@ -10,7 +10,7 @@
  * `<img>` or a hidden form aimed at localhost) and not another device on the
  * network. The checks are the agent's (`checkSameOrigin`; its header comment
  * explains each one), with the library's own host allowlist,
- * `NB_LIBRARY_ALLOWED_HOSTS`, so opening the library to a LAN name does not
+ * `FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS`, so opening the library to a LAN name does not
  * also open the agent, and the other way round.
  *
  * Refusals carry a message of the guard's own rather than the agent's
@@ -27,7 +27,7 @@ import { AGENT_ALLOWED_HOSTS_ENV, AGENT_LOCAL_SECRET_ENV, checkSameOrigin } from
 import { logger } from "@/utils/logger";
 
 /** Environment variable that lists extra host names the library may be used from (comma-separated, no ports). */
-export const LIBRARY_ALLOWED_HOSTS_ENV = "NB_LIBRARY_ALLOWED_HOSTS";
+export const LIBRARY_ALLOWED_HOSTS_ENV = "FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS";
 
 export const LIBRARY_GUARD_MESSAGE =
   "Fork Pineapple only opens your asset library and files to its own page on this computer. " +
@@ -71,7 +71,7 @@ export function guardAssetRequest(request: Request): Response | null {
  * `checkSameOrigin` words its reasons for the agent and names the agent's
  * allowlist. An operator who followed that advice would open the agent and
  * leave this guard refusing, so the log gets the reason with this guard's
- * subject and `NB_LIBRARY_ALLOWED_HOSTS` instead.
+ * subject and `FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS` instead.
  */
 function libraryReason(reason: string): string {
   return reason

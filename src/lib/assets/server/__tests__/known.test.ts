@@ -59,7 +59,7 @@ function project(dir: string, options: { name?: string | null; media?: number; m
 function input(overrides: Partial<Parameters<typeof listKnownProjects>[0]> = {}) {
   return {
     root,
-    exclude: [path.join(root, "Generations"), path.join(root, ".nodebanana")],
+    exclude: [path.join(root, "Generations"), path.join(root, ".fork-pineapple")],
     registryDirs: [],
     workflowDirs: [],
     ...overrides,
@@ -262,7 +262,7 @@ describe("looksLikeProjectsFolder", () => {
     fs.writeFileSync(path.join(project, "spring.json"), workflow("Spring"));
     fs.mkdirSync(path.join(root, "Generations"));
     fs.mkdirSync(path.join(root, "Edits"));
-    fs.writeFileSync(path.join(root, "Edits", "Trip.nbedit"), "{}");
+    fs.writeFileSync(path.join(root, "Edits", "Trip.fpedit"), "{}");
     expect(await looksLikeProjectsFolder(root, [project])).toBe(true);
     fs.mkdirSync(path.join(root, "Holiday photos"));
     expect(await looksLikeProjectsFolder(root, [project])).toBe(false);

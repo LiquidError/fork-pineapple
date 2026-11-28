@@ -13,8 +13,8 @@ import { getProviderSettings, saveProviderSettings } from "@/store/utils/localSt
 
 import type { ComfyBackendMode, ComfyConnection } from "./types";
 
-export const COMFY_SETTINGS_KEY = "node-banana-comfy-settings";
-export const COMFY_APPS_KEY = "node-banana-comfy-apps";
+export const COMFY_SETTINGS_KEY = "fork-pineapple-comfy-settings";
+export const COMFY_APPS_KEY = "fork-pineapple-comfy-apps";
 
 /** Comfy Cloud's hosted deployment. */
 export const COMFY_CLOUD_URL = "https://cloud.comfy.org";
@@ -186,7 +186,7 @@ export function migrateLegacyComfyCloudKey(): boolean {
 }
 
 /** Fired on `window` after the settings are saved, so stores that mirror a field can refresh. */
-export const COMFY_SETTINGS_CHANGED_EVENT = "node-banana:comfy-settings-changed";
+export const COMFY_SETTINGS_CHANGED_EVENT = "fork-pineapple:comfy-settings-changed";
 
 export function saveComfySettings(settings: ComfySettings): void {
   if (typeof window === "undefined") return;

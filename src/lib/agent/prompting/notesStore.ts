@@ -3,7 +3,7 @@
  * computer so every later chat and project can use them. Server-only.
  *
  * One JSON file per model: `<dir>/<provider>/<encoded model id>.json`, where
- * dir is `~/.node-banana/prompt-notes` (`NODE_BANANA_PROMPT_NOTES_DIR` moves
+ * dir is `~/.fork-pineapple/prompt-notes` (`FORK_PINEAPPLE_PROMPT_NOTES_DIR` moves
  * it; tests must set it or pass their own store).
  */
 
@@ -34,7 +34,7 @@ export interface PromptNotesStore {
 }
 
 export function defaultPromptNotesDir(): string {
-  return process.env.NODE_BANANA_PROMPT_NOTES_DIR?.trim() || path.join(os.homedir(), ".node-banana", "prompt-notes");
+  return process.env.FORK_PINEAPPLE_PROMPT_NOTES_DIR?.trim() || path.join(os.homedir(), ".fork-pineapple", "prompt-notes");
 }
 
 /** A provider name or model id as one safe path segment. */

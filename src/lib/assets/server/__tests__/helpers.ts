@@ -204,11 +204,11 @@ export function installBridge(trashDir: string): { calls: { type: string; path?:
       return { ok: true };
     },
   };
-  (globalThis as { __nodeBananaDesktop?: DesktopServerBridge }).__nodeBananaDesktop = bridge;
+  (globalThis as { __forkPineappleDesktop?: DesktopServerBridge }).__forkPineappleDesktop = bridge;
   return {
     calls,
     remove: () => {
-      delete (globalThis as { __nodeBananaDesktop?: DesktopServerBridge }).__nodeBananaDesktop;
+      delete (globalThis as { __forkPineappleDesktop?: DesktopServerBridge }).__forkPineappleDesktop;
     },
   };
 }

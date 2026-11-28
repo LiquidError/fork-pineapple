@@ -79,7 +79,7 @@ function Editor() {
 
   // File › Save in the desktop app's menu (Cmd/Ctrl+S wherever focus is): the open edit while
   // Edit video shows, else the workflow
-  useEffect(() => window.nodeBananaDesktop?.onSaveRequest?.(handleDesktopSave), []);
+  useEffect(() => window.forkPineappleDesktop?.onSaveRequest?.(handleDesktopSave), []);
 
   // An open edit saves on the workflow autosave's schedule, wherever the view is
   useEffect(() => startEditAutoSave(), []);

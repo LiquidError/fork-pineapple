@@ -723,7 +723,7 @@ async function isNonEmptyDir(dir: string, ignore: readonly string[] = []): Promi
 async function holdsEditFiles(dir: string): Promise<boolean> {
   try {
     return (await fs.readdir(dir, { withFileTypes: true })).some(
-      (dirent) => dirent.isFile() && dirent.name.toLowerCase().endsWith(".nbedit"),
+      (dirent) => dirent.isFile() && dirent.name.toLowerCase().endsWith(".fpedit"),
     );
   } catch {
     return false;
@@ -809,7 +809,7 @@ const DAY_FOLDER = /^\d{4}-\d{2}-\d{2}$/;
 
 /**
  * Library-owned files only: the day folders of Generations/, the edit files
- * in Edits/, the font files in Fonts/ and .nodebanana/ — never projects (not
+ * in Edits/, the font files in Fonts/ and .fork-pineapple/ — never projects (not
  * even a project file that ended up under Generations/), caches, locks, move
  * markers or temp files.
  */
@@ -846,7 +846,7 @@ async function buildManifest(root: string, library?: AssetLibrary): Promise<Mani
     }
   };
   await walk(path.join(root, GENERATIONS_DIR), (dirent) => dirent.isDirectory() && DAY_FOLDER.test(dirent.name));
-  await walk(path.join(root, EDITS_DIR), (dirent) => dirent.isFile() && dirent.name.toLowerCase().endsWith(".nbedit"));
+  await walk(path.join(root, EDITS_DIR), (dirent) => dirent.isFile() && dirent.name.toLowerCase().endsWith(".fpedit"));
   await walk(path.join(root, FONTS_DIR), (dirent) => dirent.isFile() && isFontFileName(dirent.name));
   await walk(data);
   return entries;

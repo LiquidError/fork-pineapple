@@ -69,7 +69,7 @@ const MAX_POLL_FAILURES = 10;
 export const SOURCE_LABELS: Record<LibraryRootSource, string> = {
   default: "Default",
   config: "Chosen",
-  env: "Set by NODE_BANANA_ASSET_LIBRARY",
+  env: "Set by FORK_PINEAPPLE_ASSET_LIBRARY",
   fallback: "Fallback",
 };
 
@@ -491,7 +491,7 @@ export function LibrarySettingsTab({ onLeave }: { onLeave?: () => void } = {}) {
   const unreachable = !status.available && !status.root;
   const changeDisabled = fromEnv || unreachable || busy || choosing;
   const changeTitle = fromEnv
-    ? "Set by the NODE_BANANA_ASSET_LIBRARY environment variable"
+    ? "Set by the FORK_PINEAPPLE_ASSET_LIBRARY environment variable"
     : unreachable
       ? (status.reason ?? "The library can't be changed from here.")
       : busy
@@ -665,7 +665,7 @@ export function LibrarySettingsTab({ onLeave }: { onLeave?: () => void } = {}) {
 
       {fromEnv && (
         <p className="-mt-1.5 pb-3.5 text-xs leading-4 text-ink-3">
-          Set by the NODE_BANANA_ASSET_LIBRARY environment variable. Unset it to choose a folder here.
+          Set by the FORK_PINEAPPLE_ASSET_LIBRARY environment variable. Unset it to choose a folder here.
         </p>
       )}
 

@@ -103,7 +103,7 @@ let bridge: ReturnType<typeof installBridge>;
 beforeEach(async () => {
   base = tempDir();
   root = path.join(base, "Library");
-  process.env.NODE_BANANA_ASSET_LIBRARY = root;
+  process.env.FORK_PINEAPPLE_ASSET_LIBRARY = root;
   bridge = installBridge(path.join(base, "OS Trash"));
   await __resetAssetLibraryForTests();
 });
@@ -111,7 +111,7 @@ beforeEach(async () => {
 afterEach(async () => {
   await __resetAssetLibraryForTests();
   bridge.remove();
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   fs.rmSync(base, { recursive: true, force: true });
 });
 
@@ -281,7 +281,7 @@ describe("live recordings", () => {
     // Nothing is lost: the bytes are on disk as they came, with a record.
     expect(bad.asset.unreadable).toBe(true);
     expect(fs.readFileSync(bad.asset.displayPath).equals(damagedPng)).toBe(true);
-    expect(JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "assets", `${bad.asset.id}.json`), "utf8"))).toMatchObject({
+    expect(JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "assets", `${bad.asset.id}.json`), "utf8"))).toMatchObject({
       unreadable: true,
     });
     expect(good.asset.unreadable).toBeUndefined();
@@ -404,11 +404,11 @@ describe("records already in the library", () => {
     const listed = new Set(await listedIds());
     for (const [name, value] of Object.entries(records)) {
       expect([name, listed.has(value.id)]).toEqual([name, !expectedHidden.includes(name)]);
-      const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "assets", `${value.id}.json`), "utf8"));
+      const sidecar = JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "assets", `${value.id}.json`), "utf8"));
       expect([name, sidecar.unreadable === true]).toEqual([name, expectedHidden.includes(name)]);
     }
     // Journalled like any other change, so another process sees it.
-    const journal = fs.readFileSync(path.join(root, ".nodebanana", "journal.ndjson"), "utf8");
+    const journal = fs.readFileSync(path.join(root, ".fork-pineapple", "journal.ndjson"), "utf8");
     for (const name of expectedHidden) expect(journal).toContain(`"op":"put","id":"${records[name as keyof typeof records].id}"`);
     // The files themselves are never touched.
     expect(fs.readFileSync(files.badPng).equals(damagedPng)).toBe(true);

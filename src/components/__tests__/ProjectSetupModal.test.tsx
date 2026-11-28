@@ -135,7 +135,7 @@ describe("ProjectSetupModal", () => {
   it('keeps a provider key explicitly cleared before an unrelated environment import', async () => {
     const settings = { providers: { ...defaultProviderSettings.providers, gemini: { ...defaultProviderSettings.providers.gemini, apiKey: 'saved-gemini-key' } } };
     mockUseWorkflowStore.mockImplementation(selector => selector(createDefaultState({ providerSettings: settings })));
-    localStorageMock.getItem.mockImplementation((key?: string) => key === 'node-banana-provider-settings' ? JSON.stringify({ providers: {
+    localStorageMock.getItem.mockImplementation((key?: string) => key === 'fork-pineapple-provider-settings' ? JSON.stringify({ providers: {
       ...settings.providers, openai: { ...settings.providers.openai, apiKey: 'imported-openai-key' },
     } }) : null);
     render(<ProjectSetupModal isOpen onClose={vi.fn()} onSave={vi.fn()} mode="settings" />);
@@ -862,7 +862,7 @@ describe("ProjectSetupModal", () => {
       fireEvent.click(screen.getByText("Create"));
       await waitFor(() => expect(onSave).toHaveBeenCalledWith("mock-workflow-id", "Lookbook", `${ROOT}/Lookbook`));
       // Only a chosen directory is remembered as the next one to offer
-      expect(localStorageMock.setItem).not.toHaveBeenCalledWith("node-banana-last-project-dir", expect.anything());
+      expect(localStorageMock.setItem).not.toHaveBeenCalledWith("fork-pineapple-last-project-dir", expect.anything());
     });
 
     it("numbers the folder past one that is taken, and says why", async () => {

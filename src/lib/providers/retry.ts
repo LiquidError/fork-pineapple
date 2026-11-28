@@ -20,9 +20,9 @@ const TRANSIENT_STATUSES = new Set([408, 425, 500, 502, 503, 504]);
 const DEFAULT_ATTEMPTS = 3;
 const MAX_DELAY_MS = 10_000;
 
-/** The first wait, doubled per attempt. NODE_BANANA_RETRY_DELAY_MS overrides it; tests set it to 0. */
+/** The first wait, doubled per attempt. FORK_PINEAPPLE_RETRY_DELAY_MS overrides it; tests set it to 0. */
 function baseDelayMs(): number {
-  const raw = process.env.NODE_BANANA_RETRY_DELAY_MS;
+  const raw = process.env.FORK_PINEAPPLE_RETRY_DELAY_MS;
   const parsed = raw === undefined || raw === "" ? NaN : Number(raw);
   return Number.isFinite(parsed) && parsed >= 0 ? parsed : 1000;
 }

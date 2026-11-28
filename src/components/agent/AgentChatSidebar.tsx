@@ -20,7 +20,7 @@ export const CHAT_SIDEBAR_WIDTH = 264;
 export const CHAT_RAIL_WIDTH = 52;
 
 /** Remembered per viewer: whether the chat view's sidebar is folded to its rail. */
-export const CHAT_SIDEBAR_KEY = "node-banana-agent-chat-sidebar";
+export const CHAT_SIDEBAR_KEY = "fork-pineapple-agent-chat-sidebar";
 
 export function loadChatSidebarCollapsed(): boolean {
   try {

@@ -9,9 +9,9 @@ assets to it without moving any files.
 The library root is the **Fork Pineapple folder**. It holds the projects saved
 by name (`<root>/<Project>/`), `Generations/` for workflows that have no
 project yet, `Edits/` for the Edit video view's edit files
-(`<name>.nbedit`, see [edit-video.md](edit-video.md)), `Fonts/` for the
+(`<name>.fpedit`, see [edit-video.md](edit-video.md)), `Fonts/` for the
 font files text layers use (see "Text layers" there), and the hidden
-`.nodebanana/`. No project is given the name `Generations`, `Edits` or
+`.fork-pineapple/`. No project is given the name `Generations`, `Edits` or
 `Fonts`.
 
 ## Where files go
@@ -19,22 +19,22 @@ font files text layers use (see "Text layers" there), and the hidden
 | | macOS | Windows | Linux |
 |---|---|---|---|
 | Fork Pineapple folder (default) | `~/Documents/Fork Pineapple` | `Documents\Fork Pineapple`, or `%USERPROFILE%\Fork Pineapple` when Documents is inside OneDrive | `$(xdg-user-dir DOCUMENTS)/Fork Pineapple` |
-| Thumbnails (rebuildable) | `~/Library/Caches/Fork Pineapple` | `%LOCALAPPDATA%\Fork Pineapple\Cache` | `$XDG_CACHE_HOME/node-banana` |
-| Location choice | `~/.node-banana/library.json` | same | same |
-| Project registry | `~/.node-banana/projects.json` | same | same |
+| Thumbnails (rebuildable) | `~/Library/Caches/Fork Pineapple` | `%LOCALAPPDATA%\Fork Pineapple\Cache` | `$XDG_CACHE_HOME/fork-pineapple` |
+| Location choice | `~/.fork-pineapple/library.json` | same | same |
+| Project registry | `~/.fork-pineapple/projects.json` | same | same |
 
 The library root is resolved on the server, so the desktop app and
 `npm run dev` agree. Resolution order:
 
-1. `NODE_BANANA_ASSET_LIBRARY` (tests, scripted Electron runs).
-2. The saved choice in `~/.node-banana/library.json`.
-3. `NODE_BANANA_DEFAULT_LIBRARY`, which Electron main computes with the
+1. `FORK_PINEAPPLE_ASSET_LIBRARY` (tests, scripted Electron runs).
+2. The saved choice in `~/.fork-pineapple/library.json`.
+3. `FORK_PINEAPPLE_DEFAULT_LIBRARY`, which Electron main computes with the
    OneDrive rule.
 4. The platform default.
 
-Under `NODE_BANANA_ASSET_LIBRARY` the location choice and the project
-registry live in `<root>/.nodebanana/` (`config.json`, `projects.json`)
-instead, so an isolated run never touches `~/.node-banana`.
+Under `FORK_PINEAPPLE_ASSET_LIBRARY` the location choice and the project
+registry live in `<root>/.fork-pineapple/` (`config.json`, `projects.json`)
+instead, so an isolated run never touches `~/.fork-pineapple`.
 
 The first successful use saves the default root to `library.json`. If the
 default folder can't be written (for example Controlled Folder Access, or
@@ -45,9 +45,9 @@ to the old project-only save.
 ```
 <root>/
   Generations/YYYY-MM-DD/HHMMSS_<prompt>_<sha8>.<ext>   assets of workflows with no project
-  Edits/<name>.nbedit                                  edit projects (no media: asset ids only)
+  Edits/<name>.fpedit                                  edit projects (no media: asset ids only)
   Fonts/<name>.ttf|.otf|.woff|.woff2                   font files for text layers, shared by every edit
-  .nodebanana/                                         hidden metadata
+  .fork-pineapple/                                         hidden metadata
     library.json                                       marker
     assets/<assetId>.json                              one sidecar per asset
     runs/<runId>.json.gz                               workflow snapshots of a run
@@ -213,7 +213,7 @@ where it is:
 
 - A library file goes to the OS Trash (Recycle Bin), unless another record or
   a stored snapshot still uses the bytes. Snapshot-referenced bytes move to
-  `.nodebanana/media` instead.
+  `.fork-pineapple/media` instead.
 - Files inside project folders stay unless you opt in, because the project's
   workflow file points at them. A snapshot that still uses one keeps a checked
   `.ref` pointer to it, not a copy.
@@ -221,7 +221,7 @@ where it is:
 A run's snapshot is deleted with its last asset, so emptying the Trash frees
 the space. If some asset record can't be read at that moment (a cloud
 placeholder, a locked file), the delete keeps the files and notes them in
-`.nodebanana/pending-release/`, and the next delete or clean-up releases them
+`.fork-pineapple/pending-release/`, and the next delete or clean-up releases them
 once every record reads again. The 30-day auto-empty uses the OS Trash too. The one exception is
 web mode on older macOS, where only the Finder route exists and would prompt
 for permission; there it deletes the files outright.
@@ -234,7 +234,7 @@ The app knows a project from three places, merged by `listKnownProjects`
 - the Fork Pineapple folder itself: any folder in it with a Fork Pineapple
   workflow file (a `.json` with `version`, `nodes` and `edges`, read from its
   ends only) or a `generations/` folder, except `Generations/` and
-  `.nodebanana/` (same bounds as the project search below, 5 seconds);
+  `.fork-pineapple/` (same bounds as the project search below, 5 seconds);
 - the **project registry**, `projects.json`: `{ v, projects: [{ dir, name,
   addedAt, lastOpenedAt, indexedStamp }], offer: { dismissed }, adoption:
   { done } }`, listed while the folder still holds a workflow file
@@ -243,8 +243,8 @@ The app knows a project from three places, merged by `listKnownProjects`
 - the project folders the workflows table names.
 
 Each page load reports what its own localStorage remembers
-(`POST /api/assets/projects/report`: the `node-banana-workflow-configs`
-folders and the old `node-banana-workflows-directory`) into the registry;
+(`POST /api/assets/projects/report`: the `fork-pineapple-workflow-configs`
+folders and the old `fork-pineapple-workflows-directory`) into the registry;
 the two builds keep separate localStorage. **Adoption** happens once: while
 the root is still the default, a workflows folder that exists becomes the
 Fork Pineapple folder — switched to when nothing is saved in the library yet,
@@ -284,12 +284,12 @@ one whose top holds anything besides workflow files, `generations/`,
 `inputs/`, `outputs/`, `.images/` and projects of its own. The offer counts
 only such folders and lists them in `elsewhere.dirs`. If the library can't
 follow the copy, the records and registry are put back and the copy goes.
-`.nodebanana/project-move.json` names the project in progress: a copy still
+`.fork-pineapple/project-move.json` names the project in progress: a copy still
 `copying` is never listed or indexed and is removed at the next start while
 its source exists. The last pass before the source goes compares by size
 and mtime with the source as last copied, and copies keep their times.
 Each `job.moved` entry repoints the page (`movedProjects.ts`): the open
-canvas and parked tabs, `node-banana-workflow-configs` and in-flight runs.
+canvas and parked tabs, `fork-pineapple-workflow-configs` and in-flight runs.
 
 "Move everything there" sends the old folder's projects with the library
 move (`SetLibraryRootRequest.projects`); the server moves them into the new
@@ -311,7 +311,7 @@ Settings → Storage → Change… offers two choices:
 
 - **Move my library there.** This is a background job. It copies
   `Generations/`, the edit files in `Edits/`, the font files in `Fonts/`
-  (not one that is a symbolic link) and `.nodebanana/`, verifies each file's size and hash,
+  (not one that is a symbolic link) and `.fork-pineapple/`, verifies each file's size and hash,
   switches the root, then deletes only the copied files from the old folder.
   Projects stay where they are. Writes pause while the move runs, in this
   server and in any other one using the same library. A folder that already
@@ -335,7 +335,7 @@ under a folder you pick, however deeply nested, for bringing projects in. A proj
 workflow file, else its folder. The search goes up to eight levels down,
 never follows links, and skips hidden folders, `node_modules`, `__pycache__`,
 system folders and paths over 1,024 characters (the import refuses both),
-the library's own `Generations/`, `.nodebanana/` and thumbnail cache (also
+the library's own `Generations/`, `.fork-pineapple/` and thumbnail cache (also
 when either is reached through a link), and a project's `generations/`,
 `inputs/`, `outputs/` and `.images/` (its other subfolders are still
 searched, since projects nest). It
@@ -347,7 +347,7 @@ never answers) and says so, and says how many folders it couldn't read.
 `/api/assets/*` and the older routes that take a file path answer only Node
 Banana's own page on this computer. That is the same loopback stamp as the
 agent routes, so run the app with `npm run dev` / `npm start` / Electron.
-`NB_LIBRARY_ALLOWED_HOSTS` opts other hosts in, for example a LAN address.
+`FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS` opts other hosts in, for example a LAN address.
 
 ## Key files
 
@@ -375,10 +375,10 @@ agent routes, so run the app with `npm run dev` / `npm start` / Electron.
 ## Tests
 
 - Server: `npx vitest run src/lib/assets/server`. These are node tests on
-  real temp directories, pinned with `NODE_BANANA_ASSET_LIBRARY` or an
+  real temp directories, pinned with `FORK_PINEAPPLE_ASSET_LIBRARY` or an
   injected path context.
 - Routes: `npx vitest run src/app/api/assets`.
 - Client, store and UI: `npx vitest run src/lib/assets/client src/store src/components/assets`.
 - Electron bridge and default location: `npm run electron:test`. Scripted
-  Electron runs (`NODE_BANANA_ELECTRON_USER_DATA`) keep the library inside
+  Electron runs (`FORK_PINEAPPLE_ELECTRON_USER_DATA`) keep the library inside
   the temp profile.

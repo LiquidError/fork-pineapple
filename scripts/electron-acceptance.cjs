@@ -15,7 +15,7 @@ const run = promisify(execFile);
 const root = path.resolve(__dirname, '..');
 const supplied = process.argv.indexOf('--executable');
 const executable = supplied >= 0 ? path.resolve(process.argv[supplied + 1]) : path.join(root, 'dist-electron/mac-arm64/Fork Pineapple.app/Contents/MacOS/Fork Pineapple');
-const secret = 'node-banana-acceptance-secret-UNIQUE-73915';
+const secret = 'fork-pineapple-acceptance-secret-UNIQUE-73915';
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 async function until(check, message, timeout = 20000) {
   const end = Date.now() + timeout;
@@ -57,7 +57,7 @@ async function main() {
   env.PATH = '/usr/bin:/bin:/usr/sbin:/sbin';
   const launch = async () => {
     const instance = await electron.launch({ executablePath: path.join(installed, 'Contents/MacOS/Fork Pineapple'), args: [], cwd: temp,
-      env: { ...env, NODE_BANANA_ELECTRON_PORT: String(port), NODE_BANANA_ELECTRON_USER_DATA: profile }, timeout: 120000 });
+      env: { ...env, FORK_PINEAPPLE_ELECTRON_PORT: String(port), FORK_PINEAPPLE_ELECTRON_USER_DATA: profile }, timeout: 120000 });
     await instance.evaluate(({ dialog }) => {
       global.__acceptanceDialogs = [];
       dialog.showMessageBox = async (...args) => {
@@ -120,24 +120,24 @@ async function main() {
     await checkLibraryRoot(page, profile);
 
     await page.evaluate(secret => {
-      localStorage.setItem('node-banana-provider-settings', JSON.stringify({ providers: { gemini: { apiKey: secret, enabled: true } } }));
-      localStorage.setItem('node-banana-comfy-settings', JSON.stringify({ mode: 'cloud', cloudApiKey: secret, remoteApiKey: secret, comfyOrgApiKey: secret }));
+      localStorage.setItem('fork-pineapple-provider-settings', JSON.stringify({ providers: { gemini: { apiKey: secret, enabled: true } } }));
+      localStorage.setItem('fork-pineapple-comfy-settings', JSON.stringify({ mode: 'cloud', cloudApiKey: secret, remoteApiKey: secret, comfyOrgApiKey: secret }));
     }, secret);
     await page.reload();
     await page.getByRole('button', { name: 'Restore Session', exact: true }).click();
     await page.locator('.react-flow').waitFor();
-    const migrated = await page.evaluate(async secret => ({ credentials: await window.nodeBananaDesktop.credentials.read(), plaintext: Object.values(localStorage).some(value => value.includes(secret)) }), secret);
+    const migrated = await page.evaluate(async secret => ({ credentials: await window.forkPineappleDesktop.credentials.read(), plaintext: Object.values(localStorage).some(value => value.includes(secret)) }), secret);
     assert.equal(migrated.credentials.value['provider.gemini'], secret);
     assert.equal(migrated.plaintext, false);
     await page.evaluate(async () => {
-      await window.nodeBananaDesktop.credentials.write({ 'provider.kie': 'updated-test-key' });
-      await window.nodeBananaDesktop.credentials.delete('provider.kie');
+      await window.forkPineappleDesktop.credentials.write({ 'provider.kie': 'updated-test-key' });
+      await window.forkPineappleDesktop.credentials.delete('provider.kie');
     });
     const denied = await desktop.evaluate(async ({ BrowserWindow, app }) => {
       const probe = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true, preload: `${app.getAppPath()}/electron/preload.cjs` } });
       try {
         await probe.loadURL('data:text/html,Bridge probe');
-        return await probe.webContents.executeJavaScript('window.nodeBananaDesktop.credentials.read().then(() => false, () => true)');
+        return await probe.webContents.executeJavaScript('window.forkPineappleDesktop.credentials.read().then(() => false, () => true)');
       } finally { probe.destroy(); }
     });
     assert.equal(denied, true, 'An unrelated window was granted credential access');
@@ -145,13 +145,13 @@ async function main() {
     const encrypted = await fs.readFile(credentialFile, 'utf8');
     assert.ok(!encrypted.includes(secret));
     await desktop.evaluate(({ safeStorage }) => { global.__encryptionAvailable = safeStorage.isEncryptionAvailable; safeStorage.isEncryptionAvailable = () => false; });
-    const failure = await page.evaluate(() => window.nodeBananaDesktop.credentials.write({ 'provider.gemini': 'never-persist-plaintext' }));
+    const failure = await page.evaluate(() => window.forkPineappleDesktop.credentials.write({ 'provider.gemini': 'never-persist-plaintext' }));
     assert.equal(failure.ok, false);
     assert.equal(await fs.readFile(credentialFile, 'utf8'), encrypted);
     await desktop.evaluate(({ safeStorage }) => { safeStorage.isEncryptionAvailable = global.__encryptionAvailable; });
     // Force provider error diagnostics with a synthetic key, exercising an actual outbound request.
     const provider = await page.evaluate(async () => {
-      const key = (await window.nodeBananaDesktop.credentials.read()).value['provider.gemini'];
+      const key = (await window.forkPineappleDesktop.credentials.read()).value['provider.gemini'];
       const response = await fetch('/api/llm', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Gemini-API-Key': key }, body: JSON.stringify({ provider: 'google', model: 'gemini-2.5-flash', prompt: 'Reply with OK.', maxTokens: 16 }) });
       return { status: response.status, body: await response.json() };
     });
@@ -177,7 +177,7 @@ async function main() {
     await page.getByText('Local server disconnected.', { exact: false }).waitFor();
     assert.equal(await page.getByPlaceholder('Describe what to generate...').inputValue(), 'Recovery second tab');
     await page.getByRole('button', { name: 'Restart Server', exact: true }).click();
-    await until(() => page.evaluate(() => window.nodeBananaDesktop.backend.state()), 'Backend did not restart');
+    await until(() => page.evaluate(() => window.forkPineappleDesktop.backend.state()), 'Backend did not restart');
     assert.equal(await desktop.evaluate(({ app }) => app.getAppMetrics().filter(p => p.name === 'Fork Pineapple Server').length), 1);
     assert.equal(await page.getByPlaceholder('Describe what to generate...').inputValue(), 'Recovery second tab');
     console.log('PASS: cancelled closure preserves recovery; backend crash/restart retains both tabs and starts one replacement');
@@ -188,7 +188,7 @@ async function main() {
       const blob = new Blob([new Uint8Array(bytes)], { type: 'image/png' });
       const url = URL.createObjectURL(blob);
       const durable = await (await fetch(url)).blob();
-      const result = await window.nodeBananaDesktop.recovery.putAsset({ bytes: new Uint8Array(await durable.arrayBuffer()), mime: durable.type });
+      const result = await window.forkPineappleDesktop.recovery.putAsset({ bytes: new Uint8Array(await durable.arrayBuffer()), mime: durable.type });
       URL.revokeObjectURL(url);
       return result.value;
     }, imageBytes);
@@ -203,7 +203,7 @@ async function main() {
       useGoogleSearch: false, useImageSearch: false, status: 'loading', error: null, imageHistory: [], selectedHistoryIndex: 0,
     } });
     firstTab.edges.push({ id: 'recovered-edge', source: firstTab.nodes[0].id, sourceHandle: 'text', target: 'interrupted-generation', targetHandle: 'text' });
-    assert.equal((await page.evaluate(value => window.nodeBananaDesktop.recovery.write(value), seeded)).ok, true);
+    assert.equal((await page.evaluate(value => window.forkPineappleDesktop.recovery.write(value), seeded)).ok, true);
     await crash();
     desktop = await launch(); page = await attach(desktop);
     await page.getByRole('button', { name: 'Restore Session', exact: true }).waitFor();
@@ -231,7 +231,7 @@ async function main() {
     assert.deepEqual(restored.viewedCommentNodeIds, ['recovered-comment']);
     assert.equal(submissions.length, 0);
     console.log('PASS: media assets, connections, incurred costs and stopped generation state recover without submissions');
-    const reloadedKeys = await page.evaluate(() => window.nodeBananaDesktop.credentials.read());
+    const reloadedKeys = await page.evaluate(() => window.forkPineappleDesktop.credentials.read());
     assert.equal(reloadedKeys.value['provider.gemini'], secret);
     assert.equal(reloadedKeys.value['provider.kie'], null);
     console.log('PASS: app crash restores multiple unsaved tabs in order and encrypted credentials survive restart');
@@ -287,7 +287,7 @@ async function main() {
   } finally {
     if (desktop) { desktop.process().kill('SIGKILL'); }
     if (occupied.listening) await new Promise(resolve => occupied.close(resolve));
-    if (process.env.NODE_BANANA_KEEP_ACCEPTANCE === '1') console.log(`Acceptance files: ${temp}`);
+    if (process.env.FORK_PINEAPPLE_KEEP_ACCEPTANCE === '1') console.log(`Acceptance files: ${temp}`);
     else await fs.rm(temp, { recursive: true, force: true });
   }
 }

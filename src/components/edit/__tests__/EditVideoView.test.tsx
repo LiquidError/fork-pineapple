@@ -176,7 +176,7 @@ function doc(overrides: Partial<EditDocument> = {}, layout: "track" | "stacked" 
     sequenceLayout: { mode: layout, overlapSec: 0.5, crossfade: true },
   };
   return {
-    kind: "node-banana-edit",
+    kind: "fork-pineapple-edit",
     version: 1,
     id: ID,
     name: "Trip",
@@ -199,7 +199,7 @@ function summary(document: EditDocument, overrides: Partial<EditSummary> = {}): 
     createdAt: document.createdAt,
     updatedAt: document.updatedAt,
     renderCount: document.renders.length,
-    fileName: `${document.name}.nbedit`,
+    fileName: `${document.name}.fpedit`,
     poster: null,
     ...overrides,
   };
@@ -353,16 +353,16 @@ describe("the home screen", () => {
     edits.createEdit.mockResolvedValue(doc({ id: OTHER, name: "Trip copy" }));
     await renderHome(
       listOf([doc()], [
-        { fileName: "Trip copy.nbedit", problem: "duplicate", name: "Trip" },
-        { fileName: "Broken.nbedit", problem: "unreadable", name: null },
-        { fileName: "Future.nbedit", problem: "newer", name: "Future" },
+        { fileName: "Trip copy.fpedit", problem: "duplicate", name: "Trip" },
+        { fileName: "Broken.fpedit", problem: "unreadable", name: null },
+        { fileName: "Future.fpedit", problem: "newer", name: "Future" },
       ]),
     );
-    expect(screen.getByText("Trip copy.nbedit is a copy of “Trip”")).toBeInTheDocument();
-    expect(screen.getByText("Couldn't read Broken.nbedit")).toBeInTheDocument();
-    expect(screen.getByText("Future.nbedit was made by a newer Fork Pineapple")).toBeInTheDocument();
+    expect(screen.getByText("Trip copy.fpedit is a copy of “Trip”")).toBeInTheDocument();
+    expect(screen.getByText("Couldn't read Broken.fpedit")).toBeInTheDocument();
+    expect(screen.getByText("Future.fpedit was made by a newer Fork Pineapple")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Make it a separate edit" }));
-    await waitFor(() => expect(edits.createEdit).toHaveBeenCalledWith({ separate: "Trip copy.nbedit" }));
+    await waitFor(() => expect(edits.createEdit).toHaveBeenCalledWith({ separate: "Trip copy.fpedit" }));
   });
 
   it("New edit opens an Untitled edit with the editor and its media pane, empty", async () => {

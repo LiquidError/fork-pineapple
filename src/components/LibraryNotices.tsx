@@ -10,7 +10,7 @@ import type { LibraryStatus } from "@/lib/assets/types";
 import { useSettingsDialogStore } from "@/store/settingsDialogStore";
 
 /** Set once the fallback-folder warning has been shown in this session. */
-export const FALLBACK_SHOWN_KEY = "node-banana-assets-fallback-shown";
+export const FALLBACK_SHOWN_KEY = "fork-pineapple-assets-fallback-shown";
 
 /** How long a notice card stays: time to read a reason, and longer when there is an action to reach. */
 export const NOTICE_DURATION_MS = 8000;

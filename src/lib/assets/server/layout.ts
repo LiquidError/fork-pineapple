@@ -9,8 +9,8 @@ import path from "path";
 import { errnoCode } from "./errors";
 
 export const GENERATIONS_DIR = "Generations";
-export const DATA_DIR = ".nodebanana";
-/** The Edit video view's edit files (`<name>.nbedit`), outside any workflow project. */
+export const DATA_DIR = ".fork-pineapple";
+/** The Edit video view's edit files (`<name>.fpedit`), outside any workflow project. */
 export const EDITS_DIR = "Edits";
 /** Font files text layers use, shared by every edit (see `src/lib/edits/fontServer.ts`). */
 export const FONTS_DIR = "Fonts";
@@ -113,7 +113,7 @@ export function isLiveLock(lock: LockInfo | null, now: number = Date.now()): loc
 }
 
 /**
- * Takes `.nodebanana/lock` ({pid, at, purpose}), or returns null when a live
+ * Takes `.fork-pineapple/lock` ({pid, at, purpose}), or returns null when a live
  * holder has it. A lock older than {@link LOCK_STALE_MS}, or whose process is
  * gone, is taken over. Long holders (a library move) pass `heartbeat` so
  * their lock never looks stale.

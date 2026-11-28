@@ -207,7 +207,7 @@ export function assetEyebrow(asset: Pick<AssetView, "kind" | "origin" | "created
 /** The platform the library's server runs on, else the browser's. */
 export function resolvePlatform(status?: Pick<LibraryStatus, "platform"> | null): string {
   if (status?.platform) return status.platform;
-  if (typeof window !== "undefined" && window.nodeBananaDesktop?.platform) return window.nodeBananaDesktop.platform;
+  if (typeof window !== "undefined" && window.forkPineappleDesktop?.platform) return window.forkPineappleDesktop.platform;
   if (typeof navigator !== "undefined") {
     const agent = navigator.userAgent;
     if (/Mac|iPhone|iPad/.test(agent)) return "darwin";

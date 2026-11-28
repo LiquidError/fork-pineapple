@@ -10,7 +10,7 @@ import { deduplicatedFetch } from "@/utils/deduplicatedFetch";
 import { CheckboxField, FieldList, NumberField, SelectField, TextField } from "./ui/Field";
 
 // localStorage cache for model schemas (persists across dev server restarts)
-const SCHEMA_CACHE_KEY = "node-banana-schema-cache";
+const SCHEMA_CACHE_KEY = "fork-pineapple-schema-cache";
 const SCHEMA_CACHE_TTL = 48 * 60 * 60 * 1000; // 48 hours
 
 interface SchemaCacheEntry {

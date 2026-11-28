@@ -10,7 +10,7 @@ import type { LibraryStatus, RecordAssetResult } from "@/lib/assets/types";
 import { changeLibraryLocation } from "./assetActions";
 import { shortLibraryPath } from "./assetFormat";
 
-export const FIRST_RUN_KEY = "node-banana-assets-first-run-shown";
+export const FIRST_RUN_KEY = "fork-pineapple-assets-first-run-shown";
 const HINT_DURATION_MS = 12_000;
 
 /** Shown while web storage is unavailable (a private window, blocked site data): once per page then. */

@@ -30,6 +30,8 @@ Fork Pineapple is my personal fork of [Node Banana](https://github.com/shrimbly/
 
 **Fork point:** Node Banana 2.3.0.
 
+The fork keeps its state completely separate from the original: its own `Fork Pineapple` media folder, `~/.fork-pineapple` config directory, and `fork-pineapple-*` storage keys. It does not read or overwrite the original app's settings. If you want your old projects, use **Bring in your projects** on the welcome screen and point it at the old folder.
+
 ## What I'm working on
 
 - **OpenRouter support** — the next feature. OpenRouter's OpenAI-compatible API should let one key reach many models.
@@ -137,9 +139,9 @@ automatically. Workflows remain ordinary files that either version can open.
 Folder selection uses a native desktop dialog.
 
 The desktop server binds to `127.0.0.1:47831` and only accepts authenticated
-requests from the Electron session. Set `NODE_BANANA_ELECTRON_PORT` to override
+requests from the Electron session. Set `FORK_PINEAPPLE_ELECTRON_PORT` to override
 the port if it is occupied. Keep that port consistent: browser storage is tied
-to the origin. `NODE_BANANA_ELECTRON_USER_DATA` can point to an alternate
+to the origin. `FORK_PINEAPPLE_ELECTRON_USER_DATA` can point to an alternate
 absolute profile directory. Electron development output lives in
 `.next-electron`, so the browser dev server can run separately.
 

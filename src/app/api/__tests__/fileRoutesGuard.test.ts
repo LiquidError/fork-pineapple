@@ -2,7 +2,7 @@
 /**
  * The older routes that read, write, list or reveal files by path answer
  * only Fork Pineapple's own page on this computer, with the same guard (and the
- * same NB_LIBRARY_ALLOWED_HOSTS allowlist) as /api/assets. Otherwise another
+ * same FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS allowlist) as /api/assets. Otherwise another
  * device on the network, or another website through DNS rebinding, could read
  * the library's predictable Generations folder around the /api/assets guard.
  *
@@ -170,7 +170,7 @@ describe("legacy file routes: request guard", () => {
     }
   });
 
-  it("answers a LAN host listed in NB_LIBRARY_ALLOWED_HOSTS, like the library", async () => {
+  it("answers a LAN host listed in FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS, like the library", async () => {
     process.env[LIBRARY_ALLOWED_HOSTS_ENV] = "192.168.1.50";
     fsMocks.readdir.mockResolvedValue(["101500_cat_deadbeef.png"]);
     const request = build("/api/list-generations", "GET", { referer: "http://192.168.1.50:3000/" }, "192.168.1.50:3000");

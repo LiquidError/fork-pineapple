@@ -120,12 +120,12 @@ describe("PUT /api/assets/library", () => {
 
   it("maps the library's refusal (an env override, a folder inside the library)", async () => {
     vi.mocked(facade.setLibraryRoot).mockRejectedValue(
-      new LibraryError("The library folder is set by NODE_BANANA_ASSET_LIBRARY.", 409, "env_override"),
+      new LibraryError("The library folder is set by FORK_PINEAPPLE_ASSET_LIBRARY.", 409, "env_override"),
     );
     const response = await putLibrary(page("/api/assets/library", { method: "PUT", json: { root: DIR, mode: "switch" } }));
     expect(response.status).toBe(409);
     expect(await response.json()).toEqual({
-      error: "The library folder is set by NODE_BANANA_ASSET_LIBRARY.",
+      error: "The library folder is set by FORK_PINEAPPLE_ASSET_LIBRARY.",
       code: "env_override",
     });
   });

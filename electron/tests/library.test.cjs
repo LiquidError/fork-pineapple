@@ -34,19 +34,19 @@ test('Windows uses Documents unless OneDrive syncs it', () => {
 test('an explicit library wins, a test profile gets its own, and otherwise none is imposed', () => {
   const base = { platform: 'darwin', documentsDir: '/Users/u/Documents', homeDir: '/Users/u', userDataDir: '/tmp/profile', cwd: '/work' };
   const defaultLibrary = '/Users/u/Documents/Fork Pineapple';
-  assert.deepEqual(libraryEnv({ ...base, processEnv: { NODE_BANANA_ASSET_LIBRARY: '/Volumes/Media/Library', NODE_BANANA_ELECTRON_USER_DATA: '/tmp/profile' } }),
-    { NODE_BANANA_DEFAULT_LIBRARY: defaultLibrary, NODE_BANANA_ASSET_LIBRARY: '/Volumes/Media/Library' });
-  assert.deepEqual(libraryEnv({ ...base, processEnv: { NODE_BANANA_ASSET_LIBRARY: 'media/library' } }),
-    { NODE_BANANA_DEFAULT_LIBRARY: defaultLibrary, NODE_BANANA_ASSET_LIBRARY: '/work/media/library' });
-  assert.deepEqual(libraryEnv({ ...base, processEnv: { NODE_BANANA_ELECTRON_USER_DATA: '/tmp/profile' } }),
-    { NODE_BANANA_DEFAULT_LIBRARY: defaultLibrary, NODE_BANANA_ASSET_LIBRARY: '/tmp/profile/Library' });
-  for (const processEnv of [{}, { NODE_BANANA_ASSET_LIBRARY: '' }, { NODE_BANANA_ASSET_LIBRARY: '  ', NODE_BANANA_ELECTRON_USER_DATA: '' }]) {
+  assert.deepEqual(libraryEnv({ ...base, processEnv: { FORK_PINEAPPLE_ASSET_LIBRARY: '/Volumes/Media/Library', FORK_PINEAPPLE_ELECTRON_USER_DATA: '/tmp/profile' } }),
+    { FORK_PINEAPPLE_DEFAULT_LIBRARY: defaultLibrary, FORK_PINEAPPLE_ASSET_LIBRARY: '/Volumes/Media/Library' });
+  assert.deepEqual(libraryEnv({ ...base, processEnv: { FORK_PINEAPPLE_ASSET_LIBRARY: 'media/library' } }),
+    { FORK_PINEAPPLE_DEFAULT_LIBRARY: defaultLibrary, FORK_PINEAPPLE_ASSET_LIBRARY: '/work/media/library' });
+  assert.deepEqual(libraryEnv({ ...base, processEnv: { FORK_PINEAPPLE_ELECTRON_USER_DATA: '/tmp/profile' } }),
+    { FORK_PINEAPPLE_DEFAULT_LIBRARY: defaultLibrary, FORK_PINEAPPLE_ASSET_LIBRARY: '/tmp/profile/Library' });
+  for (const processEnv of [{}, { FORK_PINEAPPLE_ASSET_LIBRARY: '' }, { FORK_PINEAPPLE_ASSET_LIBRARY: '  ', FORK_PINEAPPLE_ELECTRON_USER_DATA: '' }]) {
     const env = libraryEnv({ ...base, processEnv });
-    assert.deepEqual(env, { NODE_BANANA_DEFAULT_LIBRARY: defaultLibrary });
-    assert.ok(!Object.hasOwn(env, 'NODE_BANANA_ASSET_LIBRARY'));
+    assert.deepEqual(env, { FORK_PINEAPPLE_DEFAULT_LIBRARY: defaultLibrary });
+    assert.ok(!Object.hasOwn(env, 'FORK_PINEAPPLE_ASSET_LIBRARY'));
   }
   const windows = libraryEnv({ platform: 'win32', documentsDir: 'C:\\Users\\u\\OneDrive\\Documents', homeDir: 'C:\\Users\\u', userDataDir: 'C:\\Temp\\profile', cwd: 'C:\\work',
-    processEnv: { OneDrive: 'C:\\Users\\u\\OneDrive', NODE_BANANA_ELECTRON_USER_DATA: 'C:\\Temp\\profile' } });
-  assert.deepEqual(windows, { NODE_BANANA_DEFAULT_LIBRARY: 'C:\\Users\\u\\Fork Pineapple', NODE_BANANA_ASSET_LIBRARY: 'C:\\Temp\\profile\\Library' });
+    processEnv: { OneDrive: 'C:\\Users\\u\\OneDrive', FORK_PINEAPPLE_ELECTRON_USER_DATA: 'C:\\Temp\\profile' } });
+  assert.deepEqual(windows, { FORK_PINEAPPLE_DEFAULT_LIBRARY: 'C:\\Users\\u\\Fork Pineapple', FORK_PINEAPPLE_ASSET_LIBRARY: 'C:\\Temp\\profile\\Library' });
   for (const env of [windows, libraryEnv({ ...base, processEnv: {} })]) assert.ok(Object.values(env).every(value => typeof value === 'string' && value));
 });

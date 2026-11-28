@@ -134,11 +134,11 @@ export interface EditProjectState {
   noteAssetRenamed(view: AssetView): void;
 }
 
-export const LAST_EDIT_KEY = "node-banana-edit-last";
+export const LAST_EDIT_KEY = "fork-pineapple-edit-last";
 /** The media pane: "open" | "closed"; absent = open. Named for the library pane it replaced, so the choice carries over. */
-export const LIBRARY_PANE_KEY = "node-banana-edit-library-pane";
+export const LIBRARY_PANE_KEY = "fork-pineapple-edit-library-pane";
 /** The media pane's layout: "list" | "grid"; absent = list. */
-export const PANE_LAYOUT_KEY = "node-banana-edit-pane-layout";
+export const PANE_LAYOUT_KEY = "fork-pineapple-edit-pane-layout";
 export const EDIT_UNSAVED_WARNING = "An edit in the Edit video view has changes that are not saved.";
 /** A paused library is asked again no sooner than this. */
 export const EDIT_PAUSED_MIN_WAIT_MS = 3_000;

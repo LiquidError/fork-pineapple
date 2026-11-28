@@ -1,7 +1,7 @@
 import { beforeEach, afterEach, expect, it, vi } from 'vitest';
 
 beforeEach(() => { vi.resetModules(); localStorage.clear(); });
-afterEach(() => { delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop; });
+afterEach(() => { delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop; });
 function bridge(ok = true) {
   let encrypted: Record<string, string | null> = { 'provider.openai': null };
   const write = vi.fn(async (patch: Record<string, string | null>) => {
@@ -9,42 +9,42 @@ function bridge(ok = true) {
     encrypted = { ...encrypted, ...patch };
     return { ok: true, value: encrypted };
   });
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { credentials: {
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { credentials: {
     read: vi.fn(async () => ({ ok: true, value: encrypted })), write,
   } } });
   return write;
 }
 it('migrates secrets only after secure write and respects deletion tombstones', async () => {
   const write = bridge();
-  localStorage.setItem('node-banana-provider-settings', JSON.stringify({ providers: { gemini: { apiKey: 'legacy-gemini', enabled: true }, openai: { apiKey: 'deleted-key' } } }));
-  localStorage.setItem('node-banana-comfy-settings', JSON.stringify({ cloudApiKey: 'comfy-secret', mode: 'cloud', remoteUrl: 'https://user:password@example.test' }));
+  localStorage.setItem('fork-pineapple-provider-settings', JSON.stringify({ providers: { gemini: { apiKey: 'legacy-gemini', enabled: true }, openai: { apiKey: 'deleted-key' } } }));
+  localStorage.setItem('fork-pineapple-comfy-settings', JSON.stringify({ cloudApiKey: 'comfy-secret', mode: 'cloud', remoteUrl: 'https://user:password@example.test' }));
   const credentials = await import('../credentials');
   await credentials.initializeDesktopCredentials();
   expect(write).toHaveBeenCalledOnce();
   expect(credentials.desktopCredential('provider.gemini')).toBe('legacy-gemini');
   expect(credentials.desktopCredential('provider.openai')).toBeNull();
-  expect(localStorage.getItem('node-banana-provider-settings')).not.toContain('legacy-gemini');
-  expect(localStorage.getItem('node-banana-comfy-settings')).not.toContain('comfy-secret');
-  expect(localStorage.getItem('node-banana-comfy-settings')).not.toContain('password');
-  expect(localStorage.getItem('node-banana-comfy-settings')).toContain('cloud');
+  expect(localStorage.getItem('fork-pineapple-provider-settings')).not.toContain('legacy-gemini');
+  expect(localStorage.getItem('fork-pineapple-comfy-settings')).not.toContain('comfy-secret');
+  expect(localStorage.getItem('fork-pineapple-comfy-settings')).not.toContain('password');
+  expect(localStorage.getItem('fork-pineapple-comfy-settings')).toContain('cloud');
 });
 it('failed migration preserves legacy and session edits never touch plaintext storage', async () => {
   bridge(false);
   const legacy = JSON.stringify({ providers: { gemini: { apiKey: 'old-secret' } } });
-  localStorage.setItem('node-banana-provider-settings', legacy);
+  localStorage.setItem('fork-pineapple-provider-settings', legacy);
   const credentials = await import('../credentials');
   await expect(credentials.initializeDesktopCredentials()).rejects.toThrow('Keychain locked');
   expect(credentials.desktopCredentialsReady()).toBe(false);
-  expect(localStorage.getItem('node-banana-provider-settings')).toBe(legacy);
+  expect(localStorage.getItem('fork-pineapple-provider-settings')).toBe(legacy);
   credentials.useSessionCredentials();
   credentials.saveDesktopCredentials({ 'provider.gemini': 'session-secret' });
   expect(credentials.desktopCredential('provider.gemini')).toBe('session-secret');
-  expect(localStorage.getItem('node-banana-provider-settings')).toBe(legacy);
+  expect(localStorage.getItem('fork-pineapple-provider-settings')).toBe(legacy);
   expect(credentials.desktopCredentialsReady()).toBe(true);
 });
 it('keeps decrypted keys and endpoints for session-only use when startup writing fails', async () => {
   const write = bridge(false);
-  vi.mocked(window.nodeBananaDesktop!.credentials.read).mockResolvedValue({ ok: true, value: {
+  vi.mocked(window.forkPineappleDesktop!.credentials.read).mockResolvedValue({ ok: true, value: {
     'provider.gemini': 'encrypted-existing-key',
     'comfy.localUrl': 'http://127.0.0.1:9000',
     'provider.openai': null,
@@ -64,7 +64,7 @@ it('keeps decrypted keys and endpoints for session-only use when startup writing
 });
 it('session-only saves retain old secrets while persisting new non-secret preferences', async () => {
   bridge(false);
-  localStorage.setItem('node-banana-provider-settings', JSON.stringify({ providers: { gemini: { apiKey: 'old-secret', enabled: true } } }));
+  localStorage.setItem('fork-pineapple-provider-settings', JSON.stringify({ providers: { gemini: { apiKey: 'old-secret', enabled: true } } }));
   const credentials = await import('../credentials');
   await expect(credentials.initializeDesktopCredentials()).rejects.toThrow();
   credentials.useSessionCredentials();
@@ -73,7 +73,7 @@ it('session-only saves retain old secrets while persisting new non-secret prefer
   settings.providers.gemini.apiKey = 'new-session-secret';
   settings.providers.gemini.enabled = false;
   saveProviderSettings(settings);
-  const saved = JSON.parse(localStorage.getItem('node-banana-provider-settings')!);
+  const saved = JSON.parse(localStorage.getItem('fork-pineapple-provider-settings')!);
   expect(saved.providers.gemini.enabled).toBe(false);
   expect(saved.providers.gemini.apiKey).toBe('old-secret');
   expect(JSON.stringify(saved)).not.toContain('new-session-secret');
@@ -81,19 +81,19 @@ it('session-only saves retain old secrets while persisting new non-secret prefer
 
 it('imports encrypted credentials into memory and keeps only non-secret preferences in localStorage', async () => {
   bridge();
-  localStorage.setItem('node-banana-comfy-settings', JSON.stringify({ mode: 'local' }));
+  localStorage.setItem('fork-pineapple-comfy-settings', JSON.stringify({ mode: 'local' }));
   const importEnvironment = vi.fn(async () => ({ ok: true, value: {
     cancelled: false, imported: ['GEMINI_API_KEY', 'COMFY_API_KEY'], skipped: [],
     credentials: { 'provider.gemini': 'imported-secret', 'comfy.remoteApiKey': 'comfy-imported-secret' },
     preferences: { mode: 'remote', remoteUsesApiV2: true },
   } }));
-  Object.assign(window.nodeBananaDesktop!.credentials, { importEnvironment });
+  Object.assign(window.forkPineappleDesktop!.credentials, { importEnvironment });
   const credentials = await import('../credentials');
   await credentials.importDesktopEnvironment();
   expect(credentials.desktopCredential('provider.gemini')).toBe('imported-secret');
   expect(credentials.desktopCredential('comfy.remoteApiKey')).toBe('comfy-imported-secret');
   expect(JSON.stringify(localStorage)).not.toContain('imported-secret');
-  expect(JSON.parse(localStorage.getItem('node-banana-comfy-settings')!)).toEqual({ mode: 'local', remoteUsesApiV2: true });
+  expect(JSON.parse(localStorage.getItem('fork-pineapple-comfy-settings')!)).toEqual({ mode: 'local', remoteUsesApiV2: true });
   importEnvironment.mockResolvedValueOnce({ ok: false, error: 'Encryption unavailable' } as never);
   await expect(credentials.importDesktopEnvironment()).rejects.toThrow('Encryption unavailable');
   expect(credentials.desktopCredential('provider.gemini')).toBe('imported-secret');

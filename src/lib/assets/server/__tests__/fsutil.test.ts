@@ -64,7 +64,7 @@ describe("atomicWriteFile", () => {
   });
 
   it("writes through a short temp name in the same folder when asked", async () => {
-    const file = path.join(dir, `${"日本語".repeat(26)}.nbedit`);
+    const file = path.join(dir, `${"日本語".repeat(26)}.fpedit`);
     const open = vi.spyOn(fs.promises, "open");
     try {
       await atomicWriteFile(file, "one", { fsync: false, shortTemp: true });

@@ -231,10 +231,10 @@ All routes in `src/app/api/`:
 
 ## localStorage Keys
 
-- `node-banana-workflow-configs` - Project metadata (paths)
-- `node-banana-provider-settings` - Provider API keys and enabled flags (the `comfy` entry falls back to `node-banana-comfy-settings`' cloud key)
-- `node-banana-workflow-costs` - Cost tracking per workflow
-- `node-banana-nanoBanana-defaults` - Sticky generation settings
+- `fork-pineapple-workflow-configs` - Project metadata (paths)
+- `fork-pineapple-provider-settings` - Provider API keys and enabled flags (the `comfy` entry falls back to `fork-pineapple-comfy-settings`' cloud key)
+- `fork-pineapple-workflow-costs` - Cost tracking per workflow
+- `fork-pineapple-nanoBanana-defaults` - Sticky generation settings
 
 ## Git Workflow
 

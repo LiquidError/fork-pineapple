@@ -17,7 +17,7 @@
 
 import packageJson from "../../../../package.json";
 
-export const NODE_BANANA_VERSION: string = packageJson.version;
+export const FORK_PINEAPPLE_VERSION: string = packageJson.version;
 
 type SourceEnv = Record<string, string | undefined>;
 
@@ -61,7 +61,7 @@ const CLAUDE_STRIP_EXACT = new Set([
   "CLAUDE_ENV_FILE",
   // server.js's per-process loopback stamp (sameOrigin.ts). SECRET_NAME
   // catches it too; named so the intent survives a change to the pattern.
-  "NB_AGENT_LOCAL_SECRET",
+  "FORK_PINEAPPLE_AGENT_LOCAL_SECRET",
 ]);
 
 /**
@@ -127,7 +127,7 @@ export function buildClaudeEnv(source: SourceEnv = process.env): Record<string, 
     env[name] = value;
   }
   // Identify the app honestly in Claude Code's User-Agent.
-  env.CLAUDE_AGENT_SDK_CLIENT_APP = `fork-pineapple/${NODE_BANANA_VERSION}`;
+  env.CLAUDE_AGENT_SDK_CLIENT_APP = `fork-pineapple/${FORK_PINEAPPLE_VERSION}`;
   // Agent chats should not read or write the user's Claude memory files.
   env.CLAUDE_CODE_DISABLE_AUTO_MEMORY = "1";
   // Print the sign-in URL as plain text, never wrapped in an OSC-8 link.

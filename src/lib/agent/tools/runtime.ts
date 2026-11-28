@@ -75,7 +75,7 @@ export interface AgentToolRuntimeOptions extends Omit<GraphDraftOptions, "models
   signal?: AbortSignal;
   /** Where models come from; the provider registry by default. */
   modelSource?: ModelSource;
-  /** Prompting notes the user saved per model; ~/.node-banana/prompt-notes by default. */
+  /** Prompting notes the user saved per model; ~/.fork-pineapple/prompt-notes by default. */
   promptNotes?: PromptNotesStore;
   /** Every open workflow tab, in strip order (the request's `tabs`). Without it the tab tools are refused. */
   tabs?: AgentTabSummary[];

@@ -446,8 +446,8 @@ describe("GET /api/agent/status", () => {
       return harness;
     });
 
-    // Another machine on a host the owner listed in NB_AGENT_ALLOWED_HOSTS: no stamp, so no email.
-    process.env.NB_AGENT_ALLOWED_HOSTS = "studio.lan";
+    // Another machine on a host the owner listed in FORK_PINEAPPLE_AGENT_ALLOWED_HOSTS: no stamp, so no email.
+    process.env.FORK_PINEAPPLE_AGENT_ALLOWED_HOSTS = "studio.lan";
     try {
       const lan = new NextRequest("http://studio.lan:3000/api/agent/status", {
         method: "GET",
@@ -456,7 +456,7 @@ describe("GET /api/agent/status", () => {
       const plain = (await (await statusGET(lan)).json()) as AgentStatusResponse;
       expect(plain.harnesses.map((entry) => entry.account)).toEqual([{ plan: "Max" }, { plan: "Pro" }]);
     } finally {
-      delete process.env.NB_AGENT_ALLOWED_HOSTS;
+      delete process.env.FORK_PINEAPPLE_AGENT_ALLOWED_HOSTS;
     }
 
     const vouched = (await (await statusGET(get("/api/agent/status"))).json()) as AgentStatusResponse;
@@ -609,7 +609,7 @@ describe("DELETE /api/agent/sign-in", () => {
 
 describe("/api/agent/prompt-notes", () => {
   let dir: string;
-  const previous = process.env.NODE_BANANA_PROMPT_NOTES_DIR;
+  const previous = process.env.FORK_PINEAPPLE_PROMPT_NOTES_DIR;
   const url = "/api/agent/prompt-notes?provider=fal&modelId=fal-ai%2Fseedream";
   const remove = (path: string, headers: Record<string, string> = SAME_ORIGIN) =>
     new NextRequest(`http://localhost:3000${path}`, { method: "DELETE", headers });
@@ -619,13 +619,13 @@ describe("/api/agent/prompt-notes", () => {
     const os = await import("node:os");
     const path = await import("node:path");
     dir = await mkdtemp(path.join(os.tmpdir(), "nb-notes-route-"));
-    process.env.NODE_BANANA_PROMPT_NOTES_DIR = dir;
+    process.env.FORK_PINEAPPLE_PROMPT_NOTES_DIR = dir;
   });
   afterEach(async () => {
     const { rm } = await import("node:fs/promises");
     await rm(dir, { recursive: true, force: true });
-    if (previous === undefined) delete process.env.NODE_BANANA_PROMPT_NOTES_DIR;
-    else process.env.NODE_BANANA_PROMPT_NOTES_DIR = previous;
+    if (previous === undefined) delete process.env.FORK_PINEAPPLE_PROMPT_NOTES_DIR;
+    else process.env.FORK_PINEAPPLE_PROMPT_NOTES_DIR = previous;
   });
 
   it("reads the saved notes for a model, or null, and forgets them", async () => {

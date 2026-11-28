@@ -7,25 +7,25 @@ const next = require('next');
 const { createRedactor } = require('./lib/diagnostics.cjs');
 const { browseDirectoryTitle, createBridgeClient } = require('./lib/bridge.cjs');
 const redactor = createRedactor();
-globalThis.__nodeBananaRedact = value => redactor.redact(value);
+globalThis.__forkPineappleRedact = value => redactor.redact(value);
 // Native actions (reveal, trash, a folder picker) for route code, answered by
 // main; see DesktopServerBridge in src/lib/assets/types.ts.
 const bridge = createBridgeClient({ post: message => process.parentPort.postMessage(message) });
-globalThis.__nodeBananaDesktop = { request: (type, payload) => bridge.request(type, payload) };
+globalThis.__forkPineappleDesktop = { request: (type, payload) => bridge.request(type, payload) };
 
 const dev = process.env.NODE_ENV !== 'production';
 const hostname = '127.0.0.1';
-const port = Number(process.env.NODE_BANANA_ELECTRON_PORT);
-const token = process.env.NODE_BANANA_ELECTRON_TOKEN;
-delete process.env.NODE_BANANA_ELECTRON_TOKEN;
+const port = Number(process.env.FORK_PINEAPPLE_ELECTRON_PORT);
+const token = process.env.FORK_PINEAPPLE_ELECTRON_TOKEN;
+delete process.env.FORK_PINEAPPLE_ELECTRON_TOKEN;
 const origin = `http://${hostname}:${port}`;
 // The agent routes (/api/agent/*) run turns on the user's own Claude or ChatGPT
 // subscription and only answer requests this server vouches for (see
 // src/lib/agent/server/sameOrigin.ts). Every request that passes authorized()
 // comes from the desktop window, so it gets the stamp.
-const AGENT_LOCAL_HEADER = 'x-nb-agent-local';
+const AGENT_LOCAL_HEADER = 'x-fork-pineapple-agent-local';
 const agentLocalSecret = randomBytes(32).toString('hex');
-process.env.NB_AGENT_LOCAL_SECRET = agentLocalSecret;
+process.env.FORK_PINEAPPLE_AGENT_LOCAL_SECRET = agentLocalSecret;
 
 process.parentPort.on('message', ({ data }) => {
   if (data?.type === 'secrets') { redactor.add(data.values); return; }
@@ -33,7 +33,7 @@ process.parentPort.on('message', ({ data }) => {
 });
 
 function authorized(req) {
-  return req.headers.host === `${hostname}:${port}` && req.headers['x-node-banana-desktop'] === token;
+  return req.headers.host === `${hostname}:${port}` && req.headers['x-fork-pineapple-desktop'] === token;
 }
 
 async function start() {
@@ -48,7 +48,7 @@ async function start() {
       res.writeHead(403).end('Forbidden');
       return;
     }
-    delete req.headers['x-node-banana-desktop'];
+    delete req.headers['x-fork-pineapple-desktop'];
     req.headers[AGENT_LOCAL_HEADER] = agentLocalSecret;
     try {
       const url = req.method === 'GET' ? new URL(req.url, origin) : undefined;
@@ -76,7 +76,7 @@ async function start() {
       socket.destroy();
       return;
     }
-    delete req.headers['x-node-banana-desktop'];
+    delete req.headers['x-fork-pineapple-desktop'];
   });
   server.requestTimeout = 600_000;
   server.headersTimeout = 610_000;

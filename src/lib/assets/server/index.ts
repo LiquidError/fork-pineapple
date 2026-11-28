@@ -161,7 +161,7 @@ interface Runtime {
   autoIndex: { running: boolean; again: boolean; retry: ReturnType<typeof setTimeout> | null };
 }
 
-const globalState = globalThis as typeof globalThis & { __nodeBananaAssetLibrary?: Runtime };
+const globalState = globalThis as typeof globalThis & { __forkPineappleAssetLibrary?: Runtime };
 
 function createRuntime(): Runtime {
   const rt = {
@@ -192,11 +192,11 @@ function createRuntime(): Runtime {
 }
 
 function runtime(): Runtime {
-  const existing = globalState.__nodeBananaAssetLibrary;
+  const existing = globalState.__forkPineappleAssetLibrary;
   // After a dev reload the object may come from an older version of this module.
   if (existing && existing.version === RUNTIME_VERSION) return existing;
   const created = createRuntime();
-  globalState.__nodeBananaAssetLibrary = created;
+  globalState.__forkPineappleAssetLibrary = created;
   return created;
 }
 
@@ -213,8 +213,8 @@ function contextKey(ctx: PathContext): string {
   return [
     ctx.platform,
     ctx.homedir,
-    envVar(ctx, "NODE_BANANA_ASSET_LIBRARY") ?? "",
-    envVar(ctx, "NODE_BANANA_DEFAULT_LIBRARY") ?? "",
+    envVar(ctx, "FORK_PINEAPPLE_ASSET_LIBRARY") ?? "",
+    envVar(ctx, "FORK_PINEAPPLE_DEFAULT_LIBRARY") ?? "",
   ].join("\0");
 }
 
@@ -243,7 +243,7 @@ async function activeLocation(rt: Runtime): Promise<LocationResult> {
     let fresh = state.result.ok ? true : age < RECHECK_FAILED_MS;
     if (state.result.ok && age >= RECHECK_OK_MS) {
       // A cheap look rather than a write probe, so a synced folder doesn't churn.
-      fresh = (await fileStamp(path.join(state.result.location.root, ".nodebanana"))) !== "absent";
+      fresh = (await fileStamp(path.join(state.result.location.root, ".fork-pineapple"))) !== "absent";
       if (fresh) state.checkedAt = now;
     }
     if (fresh) {
@@ -543,7 +543,7 @@ export async function setLibraryRoot(request: SetLibraryRootRequest): Promise<Li
   const location = result.location;
   if (location?.source === "env") {
     throw new LibraryError(
-      "The library folder is set by NODE_BANANA_ASSET_LIBRARY, so it can't be changed here.",
+      "The library folder is set by FORK_PINEAPPLE_ASSET_LIBRARY, so it can't be changed here.",
       409,
       "forbidden",
     );
@@ -1220,7 +1220,7 @@ async function autoIndexPass(rt: Runtime): Promise<void> {
 
 /** Waits for every background task (scans, thumbnails, jobs) to settle. */
 export async function __drainAssetLibraryForTests(): Promise<void> {
-  const rt = globalState.__nodeBananaAssetLibrary;
+  const rt = globalState.__forkPineappleAssetLibrary;
   if (!rt) return;
   for (let round = 0; round < 5; round++) {
     await rt.jobs.drain();
@@ -1234,9 +1234,9 @@ export async function __drainAssetLibraryForTests(): Promise<void> {
 /** Drains and forgets the process-wide library state, so the next call resolves from scratch. */
 export async function __resetAssetLibraryForTests(options: { pathContext?: PathContext | null } = {}): Promise<void> {
   await __drainAssetLibraryForTests();
-  const retry = globalState.__nodeBananaAssetLibrary?.autoIndex?.retry;
+  const retry = globalState.__forkPineappleAssetLibrary?.autoIndex?.retry;
   if (retry) clearTimeout(retry);
-  delete globalState.__nodeBananaAssetLibrary;
+  delete globalState.__forkPineappleAssetLibrary;
   resetPathCachesForTests();
   if (options.pathContext) runtime().ctxOverride = options.pathContext;
 }

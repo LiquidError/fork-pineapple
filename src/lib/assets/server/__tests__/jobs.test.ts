@@ -42,7 +42,7 @@ beforeEach(async () => {
   home = path.join(base, "home");
   fs.mkdirSync(home);
   bridge = installBridge(path.join(base, "OS Trash"));
-  delete process.env.NODE_BANANA_ASSET_LIBRARY;
+  delete process.env.FORK_PINEAPPLE_ASSET_LIBRARY;
   // No env override: resolve the default under a fake home, so the library can be moved.
   await __resetAssetLibraryForTests({
     pathContext: { platform: process.platform, env: {}, homedir: home, winDocumentsDir: path.join(home, "Documents") },
@@ -110,15 +110,15 @@ describe("move", () => {
 
     const after = await getLibraryStatus();
     expect(after).toMatchObject({ root: newRoot, source: "config" });
-    const config = JSON.parse(fs.readFileSync(path.join(home, ".node-banana", "library.json"), "utf8"));
+    const config = JSON.parse(fs.readFileSync(path.join(home, ".fork-pineapple", "library.json"), "utf8"));
     expect(config).toMatchObject({ root: newRoot, setBy: "user" });
 
     // Old root: only what the library didn't own is left.
     expect(walk(oldRoot)).toEqual(["notes.txt"]);
     const moved = walk(newRoot);
     expect(moved).toContain(inLibrary.asset.file.root === "library" ? inLibrary.asset.file.rel : "");
-    expect(moved).toContain(`.nodebanana/assets/${inLibrary.asset.id}.json`);
-    expect(moved).toContain(`.nodebanana/media/${sha256(media)}.png`);
+    expect(moved).toContain(`.fork-pineapple/assets/${inLibrary.asset.id}.json`);
+    expect(moved).toContain(`.fork-pineapple/media/${sha256(media)}.png`);
 
     const page = await listAssets({});
     const movedView = page.assets.find((asset) => asset.id === inLibrary.asset.id)!;
@@ -134,7 +134,7 @@ describe("move", () => {
 
   it("refuses targets inside or around the library, or holding another library", async () => {
     const root = path.join(base, "Lib");
-    fs.mkdirSync(path.join(root, ".nodebanana"), { recursive: true });
+    fs.mkdirSync(path.join(root, ".fork-pineapple"), { recursive: true });
     await expect(validateMoveTarget(root, path.join(root, "Inner"))).rejects.toThrow(/inside the library/);
     await expect(validateMoveTarget(root, base)).rejects.toThrow(/inside the library/);
     await expect(validateMoveTarget(root, root)).rejects.toThrow(/already the library/);
@@ -142,14 +142,14 @@ describe("move", () => {
       await expect(validateMoveTarget(root, path.join(root.toUpperCase(), "x"))).rejects.toThrow(/inside the library/);
     }
     const occupied = path.join(base, "Occupied");
-    fs.mkdirSync(path.join(occupied, ".nodebanana", "assets"), { recursive: true });
-    fs.writeFileSync(path.join(occupied, ".nodebanana", "assets", "a0000000000001.json"), "{}");
+    fs.mkdirSync(path.join(occupied, ".fork-pineapple", "assets"), { recursive: true });
+    fs.writeFileSync(path.join(occupied, ".fork-pineapple", "assets", "a0000000000001.json"), "{}");
     await expect(validateMoveTarget(root, occupied)).rejects.toMatchObject({ code: "conflict" });
     await expect(validateMoveTarget(root, "relative/path")).rejects.toMatchObject({ status: 400 });
     expect(await validateMoveTarget(root, path.join(base, "Fresh"))).toBe(path.join(base, "Fresh"));
     // A root the library left, where the other build (not yet following the move) put its writers folder again.
     const left = path.join(base, "Left");
-    fs.mkdirSync(path.join(left, ".nodebanana", "writers"), { recursive: true });
+    fs.mkdirSync(path.join(left, ".fork-pineapple", "writers"), { recursive: true });
     expect(await validateMoveTarget(root, left)).toBe(left);
     // Another library's edits: the copy would write over them.
     const edits = path.join(base, "Edits left");
@@ -159,7 +159,7 @@ describe("move", () => {
     fs.writeFileSync(path.join(edits, "Edits", ".DS_Store"), "x");
     fs.writeFileSync(path.join(edits, "Edits", "Edits.json"), "{}");
     expect(await validateMoveTarget(root, edits)).toBe(edits);
-    fs.writeFileSync(path.join(edits, "Edits", "Trip.nbedit"), "{}");
+    fs.writeFileSync(path.join(edits, "Edits", "Trip.fpedit"), "{}");
     await expect(validateMoveTarget(root, edits)).rejects.toMatchObject({ code: "conflict" });
   });
 
@@ -171,7 +171,7 @@ describe("move", () => {
 
     const newRoot = path.join(base, "External", "NB");
     expect(await finished((await setLibraryRoot({ root: newRoot, mode: "move" })).job!)).toMatchObject({ state: "done" });
-    expect(walk(path.join(newRoot, "Edits"))).toEqual(["Trip.nbedit"]);
+    expect(walk(path.join(newRoot, "Edits"))).toEqual(["Trip.fpedit"]);
     expect(walk(path.join(oldRoot, "Edits"))).toEqual(["notes.txt"]);
     expect((await listEdits()).edits.map((e) => [e.id, e.name])).toEqual([[edit.id, "Trip"]]);
     expect((await listEdits()).folder).toBe(path.join(newRoot, "Edits"));
@@ -232,12 +232,12 @@ describe("move", () => {
     await patchAsset(r.asset.id, { tags: ["round trip"] });
     const newRoot = path.join(base, "External", "NB");
     expect(await finished((await setLibraryRoot({ root: newRoot, mode: "move" })).job!)).toMatchObject({ state: "done" });
-    expect(fs.existsSync(path.join(oldRoot, ".nodebanana"))).toBe(false);
+    expect(fs.existsSync(path.join(oldRoot, ".fork-pineapple"))).toBe(false);
 
     const back = await finished((await setLibraryRoot({ root: oldRoot, mode: "move" })).job!);
     expect(back).toMatchObject({ state: "done" });
     expect((await getLibraryStatus()).root).toBe(oldRoot);
-    expect(fs.existsSync(path.join(newRoot, ".nodebanana"))).toBe(false);
+    expect(fs.existsSync(path.join(newRoot, ".fork-pineapple"))).toBe(false);
     const page = await listAssets({});
     expect(page.assets.map((asset) => [asset.id, asset.tags])).toEqual([[r.asset.id, ["round trip"]]]);
     expect(page.assets[0].displayPath.startsWith(oldRoot)).toBe(true);
@@ -245,7 +245,7 @@ describe("move", () => {
 
   it("answers writes with 503 + Retry-After while a move has recording paused", async () => {
     const r = await record();
-    const rt = (globalThis as { __nodeBananaAssetLibrary?: { paused: boolean } }).__nodeBananaAssetLibrary!;
+    const rt = (globalThis as { __forkPineappleAssetLibrary?: { paused: boolean } }).__forkPineappleAssetLibrary!;
     rt.paused = true;
     try {
       const paused = { status: 503, code: "paused", retryAfter: expect.any(Number) };
@@ -260,9 +260,9 @@ describe("move", () => {
     expect((await patchAsset(r.asset.id, { favorite: true }))?.favorite).toBe(true);
   });
 
-  it("is refused while the root comes from NODE_BANANA_ASSET_LIBRARY", async () => {
+  it("is refused while the root comes from FORK_PINEAPPLE_ASSET_LIBRARY", async () => {
     await __resetAssetLibraryForTests({
-      pathContext: { platform: process.platform, env: { NODE_BANANA_ASSET_LIBRARY: path.join(base, "EnvLib") }, homedir: home },
+      pathContext: { platform: process.platform, env: { FORK_PINEAPPLE_ASSET_LIBRARY: path.join(base, "EnvLib") }, homedir: home },
     });
     await expect(setLibraryRoot({ root: path.join(base, "Elsewhere"), mode: "switch" })).rejects.toMatchObject({
       status: 409,
@@ -287,9 +287,9 @@ describe("move", () => {
       setPaused: () => {},
       switchRoot: async () => {
         atSwitch = {
-          marker: JSON.parse(fs.readFileSync(path.join(root, ".nodebanana", "move.json"), "utf8")),
-          target: JSON.parse(fs.readFileSync(path.join(target, ".nodebanana", "move-source.json"), "utf8")),
-          log: fs.readFileSync(path.join(root, ".nodebanana", "move-copied.ndjson"), "utf8").trim().split("\n").map((line) => JSON.parse(line)),
+          marker: JSON.parse(fs.readFileSync(path.join(root, ".fork-pineapple", "move.json"), "utf8")),
+          target: JSON.parse(fs.readFileSync(path.join(target, ".fork-pineapple", "move-source.json"), "utf8")),
+          log: fs.readFileSync(path.join(root, ".fork-pineapple", "move-copied.ndjson"), "utf8").trim().split("\n").map((line) => JSON.parse(line)),
         };
       },
     });
@@ -298,8 +298,8 @@ describe("move", () => {
       target: { fromRoot: root },
     });
     expect(atSwitch!.log).toEqual(expect.arrayContaining(["Generations/2026-09-27/a.png", "Generations/2026-09-27/b.png"]));
-    expect(fs.existsSync(path.join(target, ".nodebanana", "move-source.json"))).toBe(false);
-    expect(walk(path.join(root, ".nodebanana"))).toEqual([]);
+    expect(fs.existsSync(path.join(target, ".fork-pineapple", "move-source.json"))).toBe(false);
+    expect(walk(path.join(root, ".fork-pineapple"))).toEqual([]);
     expect(walk(path.join(target, "Generations"))).toEqual(["2026-09-27/a.png", "2026-09-27/b.png"]);
     await library.drain();
   });
@@ -340,17 +340,17 @@ describe("move", () => {
     fs.mkdirSync(path.join(target, path.dirname(keptRel)), { recursive: true });
     fs.copyFileSync(kept.asset.displayPath, path.join(target, keptRel));
     fs.writeFileSync(path.join(target, path.dirname(keptRel), "0000.partial"), "half a file");
-    fs.mkdirSync(path.join(target, ".nodebanana", "assets"), { recursive: true });
-    const sidecarRel = `.nodebanana/assets/${kept.asset.id}.json`;
+    fs.mkdirSync(path.join(target, ".fork-pineapple", "assets"), { recursive: true });
+    const sidecarRel = `.fork-pineapple/assets/${kept.asset.id}.json`;
     fs.copyFileSync(path.join(oldRoot, sidecarRel), path.join(target, sidecarRel));
-    fs.writeFileSync(path.join(target, ".nodebanana", "move-source.json"), JSON.stringify({ fromRoot: oldRoot, startedAt: Date.now() }));
+    fs.writeFileSync(path.join(target, ".fork-pineapple", "move-source.json"), JSON.stringify({ fromRoot: oldRoot, startedAt: Date.now() }));
     fs.writeFileSync(path.join(target, "notes.txt"), "the user's own file");
     fs.writeFileSync(
-      path.join(oldRoot, ".nodebanana", "move.json"),
+      path.join(oldRoot, ".fork-pineapple", "move.json"),
       JSON.stringify({ v: 1, toRoot: target, startedAt: Date.now(), pid: dead, state: "copying" }),
     );
-    fs.writeFileSync(path.join(oldRoot, ".nodebanana", "move-copied.ndjson"), `${JSON.stringify(keptRel)}\n${JSON.stringify(sidecarRel)}\n`);
-    fs.writeFileSync(path.join(oldRoot, ".nodebanana", "lock"), JSON.stringify({ pid: dead, at: Date.now(), purpose: "move" }));
+    fs.writeFileSync(path.join(oldRoot, ".fork-pineapple", "move-copied.ndjson"), `${JSON.stringify(keptRel)}\n${JSON.stringify(sidecarRel)}\n`);
+    fs.writeFileSync(path.join(oldRoot, ".fork-pineapple", "lock"), JSON.stringify({ pid: dead, at: Date.now(), purpose: "move" }));
 
     // The next start.
     await __resetAssetLibraryForTests({
@@ -362,7 +362,7 @@ describe("move", () => {
     expect(status.root).toBe(oldRoot);
     expect(status.job).toMatchObject({ type: "move", state: "failed", error: expect.stringContaining("interrupted") });
     expect(walk(target)).toEqual(["notes.txt"]);
-    expect(fs.existsSync(path.join(oldRoot, ".nodebanana", "move.json"))).toBe(false);
+    expect(fs.existsSync(path.join(oldRoot, ".fork-pineapple", "move.json"))).toBe(false);
     expect((await listAssets({})).assets.map((asset) => asset.id)).toEqual([kept.asset.id]);
 
     // The same folder is accepted again, and this time the move completes.
@@ -382,11 +382,11 @@ describe("move", () => {
     // The other build (a live process) is moving this library to X and has copied x.png so far.
     const x = path.join(base, "X");
     fs.mkdirSync(path.join(x, "Generations", "2026-09-27"), { recursive: true });
-    fs.mkdirSync(path.join(x, ".nodebanana"), { recursive: true });
+    fs.mkdirSync(path.join(x, ".fork-pineapple"), { recursive: true });
     fs.copyFileSync(path.join(root, rel), path.join(x, rel));
-    fs.writeFileSync(path.join(x, ".nodebanana", "move-source.json"), JSON.stringify({ fromRoot: root, startedAt: Date.now() }));
-    const markerFile = path.join(root, ".nodebanana", "move.json");
-    const logFile = path.join(root, ".nodebanana", "move-copied.ndjson");
+    fs.writeFileSync(path.join(x, ".fork-pineapple", "move-source.json"), JSON.stringify({ fromRoot: root, startedAt: Date.now() }));
+    const markerFile = path.join(root, ".fork-pineapple", "move.json");
+    const logFile = path.join(root, ".fork-pineapple", "move-copied.ndjson");
     fs.writeFileSync(markerFile, JSON.stringify({ v: 1, toRoot: x, startedAt: Date.now(), pid: process.ppid, state: "copying" }));
     fs.writeFileSync(logFile, `${JSON.stringify(rel)}\n`);
     fs.writeFileSync(library.layout.lock, JSON.stringify({ pid: process.ppid, at: Date.now(), purpose: "move" }));
@@ -430,10 +430,10 @@ describe("move", () => {
     const target = path.join(base, "Moved");
     await runMove(jobContext(), { library: mover, waitForWrites: async () => true, toRoot: target, setPaused: () => {}, switchRoot: async () => {} });
     const saved = await uploading;
-    const sidecar = path.join(".nodebanana", "assets", `${saved.asset.id}.json`);
+    const sidecar = path.join(".fork-pineapple", "assets", `${saved.asset.id}.json`);
     expect(fs.existsSync(path.join(target, sidecar))).toBe(true);
     expect(fs.existsSync(path.join(root, sidecar))).toBe(false);
-    expect(fs.existsSync(path.join(target, ".nodebanana", "writers"))).toBe(false);
+    expect(fs.existsSync(path.join(target, ".fork-pineapple", "writers"))).toBe(false);
     await mover.drain();
   });
 
@@ -459,8 +459,8 @@ describe("move", () => {
   it("won't switch to a folder a move stopped copying into", async () => {
     await getLibraryStatus();
     const target = path.join(base, "Unfinished");
-    fs.mkdirSync(path.join(target, ".nodebanana"), { recursive: true });
-    fs.writeFileSync(path.join(target, ".nodebanana", "move-source.json"), JSON.stringify({ fromRoot: "/somewhere", startedAt: 1 }));
+    fs.mkdirSync(path.join(target, ".fork-pineapple"), { recursive: true });
+    fs.writeFileSync(path.join(target, ".fork-pineapple", "move-source.json"), JSON.stringify({ fromRoot: "/somewhere", startedAt: 1 }));
     await expect(setLibraryRoot({ root: target, mode: "switch" })).rejects.toMatchObject({ status: 409, code: "conflict" });
   });
 
@@ -611,7 +611,7 @@ describe("move", () => {
     expect(walk(cancelledTarget)).toEqual([]);
     expect(fs.readdirSync(dir)).toHaveLength(4);
     // A move that ended (even badly) leaves no marker to recover from.
-    expect(walk(path.join(source, ".nodebanana")).filter((file) => file.startsWith("move"))).toEqual([]);
+    expect(walk(path.join(source, ".fork-pineapple")).filter((file) => file.startsWith("move"))).toEqual([]);
   });
 });
 
@@ -622,7 +622,7 @@ describe("move: edit files", () => {
     await library.ready();
     const editsDir = path.join(source, "Edits");
     fs.mkdirSync(editsDir);
-    for (let i = 0; i < 2; i++) fs.writeFileSync(path.join(editsDir, `Edit ${i}.nbedit`), `{"n":${i}}`);
+    for (let i = 0; i < 2; i++) fs.writeFileSync(path.join(editsDir, `Edit ${i}.fpedit`), `{"n":${i}}`);
     const target = path.join(base, "Cancelled");
     const controller = new AbortController();
     let copiedEdits: string[] = [];
@@ -648,10 +648,10 @@ describe("move: edit files", () => {
         },
       }),
     ).rejects.toThrow(/Cancelled/);
-    expect(copiedEdits).toEqual(["Edit 0.nbedit", "Edit 1.nbedit"]);
+    expect(copiedEdits).toEqual(["Edit 0.fpedit", "Edit 1.fpedit"]);
     expect(switched).toBe(false);
     expect(walk(target)).toEqual([]);
-    expect(fs.readdirSync(editsDir).sort()).toEqual(["Edit 0.nbedit", "Edit 1.nbedit"]);
+    expect(fs.readdirSync(editsDir).sort()).toEqual(["Edit 0.fpedit", "Edit 1.fpedit"]);
   });
 });
 

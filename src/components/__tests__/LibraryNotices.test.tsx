@@ -39,7 +39,7 @@ const sonner = vi.hoisted(() => ({ custom: vi.fn(), dismiss: vi.fn() }));
 vi.mock("sonner", () => ({ toast: sonner }));
 
 /** The first-run hint's key, owned by FirstRunHint. */
-const FIRST_RUN_KEY = "node-banana-assets-first-run-shown";
+const FIRST_RUN_KEY = "fork-pineapple-assets-first-run-shown";
 const ROOT = "/Users/me/Pictures/Fork Pineapple";
 
 const makeStatus = (overrides: Partial<LibraryStatus> = {}): LibraryStatus => ({

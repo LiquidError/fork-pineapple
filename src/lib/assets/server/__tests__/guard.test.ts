@@ -75,7 +75,7 @@ describe("guardAssetRequest: lets through", () => {
     expect(guardAssetRequest(req)).toBeNull();
   });
 
-  it("a LAN name listed in NB_LIBRARY_ALLOWED_HOSTS, without a stamp", () => {
+  it("a LAN name listed in FORK_PINEAPPLE_LIBRARY_ALLOWED_HOSTS, without a stamp", () => {
     process.env[LIBRARY_ALLOWED_HOSTS_ENV] = " Studio.lan , other.lan";
     const req = request(
       { host: "studio.lan:3000", origin: "http://studio.lan:3000" },

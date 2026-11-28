@@ -11,7 +11,7 @@
  * dropped. The display's rate is taken from the shortest steady gaps.
  *
  * Shown from Settings › Canvas, or __bananaFps(true) in the console; kept
- * in localStorage "node-banana-perf-overlay". It touches the DOM only for
+ * in localStorage "fork-pineapple-perf-overlay". It touches the DOM only for
  * its own panel: text four times a second, the graph ten.
  */
 import { useEffect, useRef, useSyncExternalStore } from "react";
@@ -19,7 +19,7 @@ import { createPortal } from "react-dom";
 import { useStoreApi } from "@xyflow/react";
 import { getLowDetailSettings } from "./nodes/lowDetail";
 
-const STORAGE_KEY = "node-banana-perf-overlay";
+const STORAGE_KEY = "fork-pineapple-perf-overlay";
 const WINDOW_MS = 10_000;
 const STATS_MS = 5_000;
 const CAPACITY = 8192;

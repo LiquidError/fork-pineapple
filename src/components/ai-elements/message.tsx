@@ -327,7 +327,7 @@ const streamdownPlugins = { code };
  * strings a step down, punctuation and comments quiet. No syntax hues.
  */
 const INK_CODE_THEME = {
-  name: "node-banana-ink",
+  name: "fork-pineapple-ink",
   type: "dark",
   colors: { "editor.background": "#1a1a1a", "editor.foreground": "#d4d4d4" },
   tokenColors: [

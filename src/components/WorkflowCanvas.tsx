@@ -87,7 +87,7 @@ import { requestSave } from "@/store/saveRequestStore";
 import { insideAgentWindow, isSaveShortcut } from "@/utils/saveShortcut";
 import type { WorkflowNode } from "@/types";
 import { NodeType, NanoBananaNodeData, HandleType, PromptNodeData, LLMGenerateNodeData, PromptConstructorNodeData, AvailableVariable, WorkflowNodeData } from "@/types";
-import { isComfyWorkflow, isNodeBananaWorkflow } from "@/lib/comfy/detect";
+import { isComfyWorkflow, isForkPineappleWorkflow } from "@/lib/comfy/detect";
 import { confirmStopAgent } from "@/lib/agent/client/stopGuard";
 import { NODE_TITLES, getNodeHandles } from "@/lib/nodes/handles";
 import { getSavedComfyNode, seedFromSavedComfyNode } from "@/lib/comfy/library";
@@ -2484,7 +2484,7 @@ export function WorkflowCanvas() {
             alert("Failed to parse workflow file");
             return;
           }
-          if (isNodeBananaWorkflow(parsed)) {
+          if (isForkPineappleWorkflow(parsed)) {
             if (!confirmStopAgent("Opening another workflow")) return;
             // Reported the same way the parse failure above is: without this the
             // rejection is unhandled and the canvas simply does not change.

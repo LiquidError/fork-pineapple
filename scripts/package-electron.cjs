@@ -49,7 +49,7 @@ async function main() {
   // symlink to /private/var/…; Next's file tracer then sees the externalised
   // packages (the agent SDK) resolve outside the build root and emits hashed
   // aliases for them that the packaged runtime cannot find.
-  const work = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'node-banana-release-'));
+  const work = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'fork-pineapple-release-'));
   // The same OS allowlist the packaged backend gets, so a developer key can
   // never reach npm, the Next build or electron-builder by any name. Windows
   // tools additionally resolve program and profile directories.
@@ -65,8 +65,8 @@ async function main() {
     // artwork with ImageMagick; electron-builder embeds it in the exe/installer.
     let icon;
     if (isMac) {
-      const iconset = path.join(work, 'NodeBanana.iconset');
-      icon = path.join(work, 'NodeBanana.icns');
+      const iconset = path.join(work, 'ForkPineapple.iconset');
+      icon = path.join(work, 'ForkPineapple.icns');
       await fs.mkdir(iconset);
       for (const size of [16, 32, 128, 256, 512]) {
         for (const scale of [1, 2]) {

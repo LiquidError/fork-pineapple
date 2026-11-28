@@ -72,14 +72,14 @@ import {
   isMissingSessionError,
 } from "./claudeEvents";
 import { ClaudeSignIn } from "./claudeSignIn";
-import { buildClaudeEnv, NODE_BANANA_VERSION } from "./env";
+import { buildClaudeEnv, FORK_PINEAPPLE_VERSION } from "./env";
 import { withConversationHistory } from "./history";
 import { executeTool } from "./toolExecution";
 
 const LABEL = "Claude Code";
 
 /** Agent chats live in their own Claude Code project, away from the user's repos and `claude --resume` lists. */
-export const CLAUDE_AGENT_CWD = path.join(os.homedir(), ".node-banana", "agent");
+export const CLAUDE_AGENT_CWD = path.join(os.homedir(), ".fork-pineapple", "agent");
 
 /** Upper bound on model round-trips in one turn. */
 const MAX_TURNS = 40;
@@ -160,12 +160,12 @@ export function createClaudeHarnessState(): ClaudeHarnessState {
 }
 
 const globalState = globalThis as typeof globalThis & {
-  __nodeBananaClaudeSignIn?: ClaudeSignIn;
-  __nodeBananaClaudeHarness?: ClaudeHarnessState;
+  __forkPineappleClaudeSignIn?: ClaudeSignIn;
+  __forkPineappleClaudeHarness?: ClaudeHarnessState;
 };
 
 function sharedState(): ClaudeHarnessState {
-  const state = (globalState.__nodeBananaClaudeHarness ??= createClaudeHarnessState());
+  const state = (globalState.__forkPineappleClaudeHarness ??= createClaudeHarnessState());
   // After a dev reload the object may come from an older version of this module.
   const defaults = createClaudeHarnessState();
   for (const key of Object.keys(defaults) as Array<keyof ClaudeHarnessState>) {
@@ -175,7 +175,7 @@ function sharedState(): ClaudeHarnessState {
 }
 
 function sharedSignIn(): ClaudeSignIn {
-  globalState.__nodeBananaClaudeSignIn ??= new ClaudeSignIn({
+  globalState.__forkPineappleClaudeSignIn ??= new ClaudeSignIn({
     spawn: (bin, args, options) =>
       spawn(bin, args, {
         env: options.env as NodeJS.ProcessEnv,
@@ -184,7 +184,7 @@ function sharedSignIn(): ClaudeSignIn {
         windowsHide: true,
       }),
   });
-  return globalState.__nodeBananaClaudeSignIn;
+  return globalState.__forkPineappleClaudeSignIn;
 }
 
 /* ── tools ─────────────────────────────────────────────────────── */
@@ -269,7 +269,7 @@ export function buildClaudeOptions(input: {
     mcpServers: {
       [CLAUDE_MCP_SERVER_NAME]: createSdkMcpServer({
         name: CLAUDE_MCP_SERVER_NAME,
-        version: NODE_BANANA_VERSION,
+        version: FORK_PINEAPPLE_VERSION,
         tools: buildClaudeTools(params.tools),
       }),
     },

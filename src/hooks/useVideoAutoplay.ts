@@ -10,7 +10,7 @@ export const VIDEO_HOVER_DELAY_MS = 300;
  * wants to hear this video, so playback is pinned as if play had been
  * pressed, and it starts if it was paused.
  */
-export const VIDEO_PIN_EVENT = "nodebanana:pin";
+export const VIDEO_PIN_EVENT = "fork-pineapple:pin";
 
 /**
  * What the user last asked of this video.

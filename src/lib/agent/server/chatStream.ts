@@ -438,7 +438,7 @@ interface ActiveTurn {
  * On globalThis so a dev-server reload of this module does not forget a turn
  * whose CLI is still running.
  */
-const ACTIVE_TURNS = Symbol.for("node-banana.agent.activeTurns");
+const ACTIVE_TURNS = Symbol.for("fork-pineapple.agent.activeTurns");
 
 function activeTurns(): Map<string, ActiveTurn> {
   const store = globalThis as unknown as Record<symbol, Map<string, ActiveTurn> | undefined>;
@@ -913,7 +913,7 @@ export interface AgentChatStreamOptions {
   buildTurnPrompt?: (opts: { userText: string; snapshot: AgentWorkflowSnapshot; tabs?: AgentTabSummary[]; attached?: string }) => string;
   /** Reads the pictures of results the user attached; the asset library by default. */
   outputReader?: AgentOutputReader;
-  /** Prompting notes per model; ~/.node-banana/prompt-notes by default. */
+  /** Prompting notes per model; ~/.fork-pineapple/prompt-notes by default. */
   promptNotes?: PromptNotesStore;
   /** How long to wait for a stopped turn on the same chat to wind down. */
   abortedTurnGraceMs?: number;

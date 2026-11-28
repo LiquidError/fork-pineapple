@@ -104,7 +104,7 @@ export async function uploadToComfyStorage(apiKey: string, media: Decoded): Prom
   const slot = await fetch(`${COMFY_ROUTER_BASE_URL}/customers/storage`, {
     method: "POST",
     headers: { "X-API-Key": apiKey, "Content-Type": "application/json" },
-    body: JSON.stringify({ file_name: `node-banana-${hash.slice(0, 16)}.${extension}`, content_type: media.mime }),
+    body: JSON.stringify({ file_name: `fork-pineapple-${hash.slice(0, 16)}.${extension}`, content_type: media.mime }),
     signal: AbortSignal.timeout(30_000),
   });
   if (!slot.ok) throw new Error(`Comfy storage refused the upload (${slot.status})`);

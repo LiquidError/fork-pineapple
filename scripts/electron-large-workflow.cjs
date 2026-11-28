@@ -37,7 +37,7 @@ async function main() {
   };
   const attach = async () => {
     app = await _electron.launch({ executablePath: executable, cwd: os.tmpdir(), timeout: 120000,
-      env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: os.homedir(), TMPDIR: os.tmpdir(), NODE_BANANA_ELECTRON_USER_DATA: profile, NODE_BANANA_ELECTRON_PORT: String(port) } });
+      env: { PATH: '/usr/bin:/bin:/usr/sbin:/sbin', HOME: os.homedir(), TMPDIR: os.tmpdir(), FORK_PINEAPPLE_ELECTRON_USER_DATA: profile, FORK_PINEAPPLE_ELECTRON_PORT: String(port) } });
     child = app.process();
     child.stderr.on('data', data => { if (/OOM|FATAL|heap out of memory/i.test(String(data))) process.stderr.write(data); });
     await app.evaluate(({ dialog }) => { dialog.showMessageBoxSync = () => 0; });

@@ -176,7 +176,7 @@ function recheckStatus(): Promise<LibraryStatus | null> {
   return statusInFlight ?? askStatus();
 }
 
-const WATCHERS = Symbol.for("node-banana.assetLibraryStatusWatchers");
+const WATCHERS = Symbol.for("fork-pineapple.assetLibraryStatusWatchers");
 type Watchers = { focus: () => void; visibility: () => void };
 let watching = false;
 

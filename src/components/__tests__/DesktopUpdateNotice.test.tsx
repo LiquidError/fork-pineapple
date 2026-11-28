@@ -16,12 +16,12 @@ function installBridge(initial: DesktopUpdateState) {
     dismiss: vi.fn(async () => initial),
     onChange: (listener: Listener) => { listeners.add(listener); return () => listeners.delete(listener); },
   };
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: { updates } });
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: { updates } });
   return { updates, emit: (state: DesktopUpdateState) => act(() => { listeners.forEach(listener => listener(state)); }) };
 }
 
 afterEach(() => {
-  delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop;
+  delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop;
   vi.useRealTimers();
 });
 

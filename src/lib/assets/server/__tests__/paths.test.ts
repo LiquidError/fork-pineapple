@@ -49,43 +49,43 @@ describe("resolution order", () => {
     expect(result.location.source).toBe("default");
     expect(result.location.root).toBe(path.posix.join(home, "Documents", "Fork Pineapple"));
     expect(result.location.cacheDir).toBe(path.posix.join(home, "Library", "Caches", "Fork Pineapple"));
-    expect(result.location.configFile).toBe(path.posix.join(home, ".node-banana", "library.json"));
-    expect(result.location.registryFile).toBe(path.posix.join(home, ".node-banana", "projects.json"));
+    expect(result.location.configFile).toBe(path.posix.join(home, ".fork-pineapple", "library.json"));
+    expect(result.location.registryFile).toBe(path.posix.join(home, ".fork-pineapple", "projects.json"));
   });
 
   it("prefers library.json over the default, and the env override over both", async () => {
     const chosen = path.join(home, "Chosen");
-    fs.mkdirSync(path.join(home, ".node-banana"), { recursive: true });
-    fs.writeFileSync(path.join(home, ".node-banana", "library.json"), JSON.stringify({ root: chosen, setBy: "user" }));
+    fs.mkdirSync(path.join(home, ".fork-pineapple"), { recursive: true });
+    fs.writeFileSync(path.join(home, ".fork-pineapple", "library.json"), JSON.stringify({ root: chosen, setBy: "user" }));
 
     const fromConfig = await resolveLibraryLocation(ctx());
     expect(fromConfig.ok && fromConfig.location).toMatchObject({ root: chosen, source: "config", persisted: true });
 
     const override = path.join(home, "Override");
-    const fromEnv = await resolveLibraryLocation(ctx({ env: { NODE_BANANA_ASSET_LIBRARY: override } }));
+    const fromEnv = await resolveLibraryLocation(ctx({ env: { FORK_PINEAPPLE_ASSET_LIBRARY: override } }));
     expect(fromEnv.ok && fromEnv.location).toMatchObject({ root: override, source: "env" });
   });
 
   it("keeps config and cache under an env override, never under the home folder", async () => {
     const override = path.join(home, "Isolated");
-    const result = await initLibraryLocation(ctx({ env: { NODE_BANANA_ASSET_LIBRARY: override } }));
+    const result = await initLibraryLocation(ctx({ env: { FORK_PINEAPPLE_ASSET_LIBRARY: override } }));
     expect(result.ok).toBe(true);
     if (!result.ok) return;
-    expect(result.location.cacheDir).toBe(path.join(override, ".nodebanana", "cache"));
-    expect(result.location.configFile).toBe(path.join(override, ".nodebanana", "config.json"));
-    expect(result.location.registryFile).toBe(path.join(override, ".nodebanana", "projects.json"));
-    expect(fs.existsSync(path.join(home, ".node-banana"))).toBe(false);
-    expect(fs.existsSync(path.join(override, ".nodebanana"))).toBe(true);
+    expect(result.location.cacheDir).toBe(path.join(override, ".fork-pineapple", "cache"));
+    expect(result.location.configFile).toBe(path.join(override, ".fork-pineapple", "config.json"));
+    expect(result.location.registryFile).toBe(path.join(override, ".fork-pineapple", "projects.json"));
+    expect(fs.existsSync(path.join(home, ".fork-pineapple"))).toBe(false);
+    expect(fs.existsSync(path.join(override, ".fork-pineapple"))).toBe(true);
   });
 
   it("refuses a relative env override", async () => {
-    const result = await resolveLibraryLocation(ctx({ env: { NODE_BANANA_ASSET_LIBRARY: "relative/lib" } }));
+    const result = await resolveLibraryLocation(ctx({ env: { FORK_PINEAPPLE_ASSET_LIBRARY: "relative/lib" } }));
     expect(result.ok).toBe(false);
   });
 
-  it("honours NODE_BANANA_DEFAULT_LIBRARY from Electron main as the default", async () => {
+  it("honours FORK_PINEAPPLE_DEFAULT_LIBRARY from Electron main as the default", async () => {
     const provided = path.join(home, "FromElectron");
-    const result = await resolveLibraryLocation(ctx({ env: { NODE_BANANA_DEFAULT_LIBRARY: provided } }));
+    const result = await resolveLibraryLocation(ctx({ env: { FORK_PINEAPPLE_DEFAULT_LIBRARY: provided } }));
     expect(result.ok && result.location).toMatchObject({ root: provided, source: "default" });
   });
 });
@@ -98,7 +98,7 @@ describe("first init", () => {
     if (!result.ok) return;
     const expected = path.join(home, "Documents", "Fork Pineapple");
     expect(result.location.root).toBe(expected);
-    expect(fs.existsSync(path.join(expected, ".nodebanana"))).toBe(true);
+    expect(fs.existsSync(path.join(expected, ".fork-pineapple"))).toBe(true);
     const stored = await readLibraryConfig(userConfigFile(c), c);
     expect(stored).toMatchObject({ root: expected, setBy: "default" });
 
@@ -134,8 +134,8 @@ describe("first init", () => {
       const locked = path.join(home, "Locked");
       fs.mkdirSync(locked);
       fs.chmodSync(locked, 0o500);
-      fs.mkdirSync(path.join(home, ".node-banana"));
-      fs.writeFileSync(path.join(home, ".node-banana", "library.json"), JSON.stringify({ root: path.join(locked, "Lib"), setBy: "user" }));
+      fs.mkdirSync(path.join(home, ".fork-pineapple"));
+      fs.writeFileSync(path.join(home, ".fork-pineapple", "library.json"), JSON.stringify({ root: path.join(locked, "Lib"), setBy: "user" }));
       const result = await initLibraryLocation(ctx({ platform: "darwin" }));
       fs.chmodSync(locked, 0o755);
       expect(result.ok).toBe(false);
@@ -249,9 +249,9 @@ describe("other platforms", () => {
     fs.writeFileSync(path.join(config, "user-dirs.dirs"), 'XDG_DOCUMENTS_DIR="$HOME/Fotos"\n');
     expect(await platformDefaultRoot(ctx({ platform: "linux" }))).toBe(path.posix.join(home, "Fotos", "Fork Pineapple"));
     expect(platformCacheDir(ctx({ platform: "linux", env: { XDG_CACHE_HOME: "/var/cache/ada" } }))).toBe(
-      "/var/cache/ada/node-banana",
+      "/var/cache/ada/fork-pineapple",
     );
-    expect(platformCacheDir(ctx({ platform: "linux" }))).toBe(path.posix.join(home, ".cache", "node-banana"));
+    expect(platformCacheDir(ctx({ platform: "linux" }))).toBe(path.posix.join(home, ".cache", "fork-pineapple"));
   });
 
   it("flags iCloud and Dropbox folders on macOS", () => {

@@ -548,8 +548,8 @@ export function ProjectSetupModal({
     }
     // Clear model/schema caches so the next fetch reflects updated provider keys
     clearFetchCache();
-    localStorage.removeItem("node-banana-models-cache");
-    localStorage.removeItem("node-banana-schema-cache");
+    localStorage.removeItem("fork-pineapple-models-cache");
+    localStorage.removeItem("fork-pineapple-schema-cache");
     onClose();
   };
 

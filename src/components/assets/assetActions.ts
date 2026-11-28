@@ -17,7 +17,7 @@ export const ZIP_MAX_FILES = 200;
 export const ZIP_MAX_BYTES = 500 * 1000 * 1000;
 
 export function isDesktopApp(): boolean {
-  return typeof window !== "undefined" && !!window.nodeBananaDesktop;
+  return typeof window !== "undefined" && !!window.forkPineappleDesktop;
 }
 
 function notice(message: string, tone: "info" | "error" = "info") {

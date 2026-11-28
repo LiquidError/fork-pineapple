@@ -514,7 +514,7 @@ describe("AssetsView", () => {
 
     it("offers to import the generations of projects saved before the library", async () => {
       window.localStorage.setItem(
-        "node-banana-workflow-configs",
+        "fork-pineapple-workflow-configs",
         JSON.stringify({ wf_1: { workflowId: "wf_1", name: "Cat ads", directoryPath: "/p/cat", generationsPath: null, lastSavedAt: null } }),
       );
       try {
@@ -523,7 +523,7 @@ describe("AssetsView", () => {
         fireEvent.click(screen.getByRole("button", { name: "Import generations from your 1 project" }));
         await waitFor(() => expect(api.startImport).toHaveBeenCalledWith({ projectDirs: ["/p/cat"] }));
       } finally {
-        window.localStorage.removeItem("node-banana-workflow-configs");
+        window.localStorage.removeItem("fork-pineapple-workflow-configs");
       }
     });
 

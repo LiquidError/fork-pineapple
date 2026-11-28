@@ -768,7 +768,7 @@ describe("Codex harness after the app-server goes away", () => {
       events.push(event);
       if (event.type === "session") {
         setTimeout(() => {
-          current = b.instance; // e.g. NB_CODEX_BIN changed
+          current = b.instance; // e.g. FORK_PINEAPPLE_CODEX_BIN changed
           a.instance.stop();
         }, 20);
       }

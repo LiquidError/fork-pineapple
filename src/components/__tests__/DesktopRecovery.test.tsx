@@ -18,13 +18,13 @@ vi.mock('@/lib/desktop/recovery', () => ({
 }));
 afterEach(() => {
   cleanup();
-  delete (window as { nodeBananaDesktop?: unknown }).nodeBananaDesktop;
+  delete (window as { forkPineappleDesktop?: unknown }).forkPineappleDesktop;
   useToast.getState().hide();
 });
 
 it('keeps lengthy recovery warnings in expandable details while preserving copyable diagnostics', async () => {
   const warnings = Array.from({ length: 20 }, (_, i) => `External media is missing: image-${i} (${('/a/very/long/project/path').repeat(8)})`);
-  Object.defineProperty(window, 'nodeBananaDesktop', { configurable: true, value: {
+  Object.defineProperty(window, 'forkPineappleDesktop', { configurable: true, value: {
     recovery: {
       read: async () => ({ ok: true, value: { snapshot: { version: 1 }, warnings: [] } }),
       hydrate: async () => ({ ok: true, value: { snapshot: { tabs: [], activeTabId: 'test' }, warnings } }),

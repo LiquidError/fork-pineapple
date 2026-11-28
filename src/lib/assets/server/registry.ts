@@ -1,6 +1,6 @@
 /**
- * The project registry: `~/.node-banana/projects.json` (under the env
- * override, `<root>/.nodebanana/projects.json`). It lists the project
+ * The project registry: `~/.fork-pineapple/projects.json` (under the env
+ * override, `<root>/.fork-pineapple/projects.json`). It lists the project
  * folders the app has been told about, wherever they are — the ones each
  * build's localStorage remembered, the ones brought in — with what the
  * auto-index last saw of their `generations/` folder, and two one-time

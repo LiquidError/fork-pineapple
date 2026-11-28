@@ -21,7 +21,7 @@ function summary(id: string, name: string, overrides: Partial<EditSummary> = {})
     durationSec: 30,
     posterAssetId: null,
     renderCount: 0,
-    fileName: `${name}.nbedit`,
+    fileName: `${name}.fpedit`,
     poster: null,
     ...overrides,
   };
@@ -395,16 +395,16 @@ describe("the Index", () => {
 
   it("lists the files it cannot open under the edits; the top row's folder button shows them", () => {
     renderHome(EDITS, [
-      { fileName: "Vesper copy.nbedit", problem: "duplicate", name: "Vesper opening" },
-      { fileName: "Broken.nbedit", problem: "unreadable", name: null },
+      { fileName: "Vesper copy.fpedit", problem: "duplicate", name: "Vesper opening" },
+      { fileName: "Broken.fpedit", problem: "unreadable", name: null },
     ]);
     const others = screen.getByRole("list", { name: "Other files in the Edits folder" });
-    expect(others).toHaveTextContent("Vesper copy.nbedit is a copy of “Vesper opening”");
-    expect(others).toHaveTextContent("Couldn't read Broken.nbedit");
+    expect(others).toHaveTextContent("Vesper copy.fpedit is a copy of “Vesper opening”");
+    expect(others).toHaveTextContent("Couldn't read Broken.fpedit");
     // A Finder copy's one action; no row repeats the folder button
     expect(within(others).getAllByRole("button").map((b) => b.textContent)).toEqual(["Make it a separate edit"]);
     fireEvent.click(within(others).getByRole("button", { name: "Make it a separate edit" }));
-    expect(actions.separateDuplicate).toHaveBeenCalledWith("Vesper copy.nbedit");
+    expect(actions.separateDuplicate).toHaveBeenCalledWith("Vesper copy.fpedit");
     fireEvent.click(screen.getByRole("button", { name: "Show in Finder" }));
     expect(actions.revealFolder).toHaveBeenCalledTimes(1);
   });
@@ -419,7 +419,7 @@ describe("the Index", () => {
       list: {
         status: "error",
         edits: [],
-        problems: [{ fileName: "Broken.nbedit", problem: "unreadable", name: null }],
+        problems: [{ fileName: "Broken.fpedit", problem: "unreadable", name: null }],
         folder: "/Users/me/Fork Pineapple/Edits",
         error: "The Edits folder could not be read.",
       },
@@ -429,7 +429,7 @@ describe("the Index", () => {
     expect(screen.getByText("The Edits folder could not be read.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(actions.refreshList).toHaveBeenCalledTimes(1);
-    expect(screen.getByRole("list", { name: "Other files in the Edits folder" })).toHaveTextContent("Couldn't read Broken.nbedit");
+    expect(screen.getByRole("list", { name: "Other files in the Edits folder" })).toHaveTextContent("Couldn't read Broken.fpedit");
   });
 });
 

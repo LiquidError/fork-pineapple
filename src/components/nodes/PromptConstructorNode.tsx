@@ -113,7 +113,7 @@ export function PromptConstructorNode({ id, data, selected }: NodeProps<PromptCo
     localTemplate,
     setLocalTemplate: (template) => {
       setLocalTemplate(template);
-      if (window.nodeBananaDesktop) updateNodeData(id, { template });
+      if (window.forkPineappleDesktop) updateNodeData(id, { template });
     },
     onTemplateCommit: (newTemplate) => updateNodeData(id, { template: newTemplate }),
   });

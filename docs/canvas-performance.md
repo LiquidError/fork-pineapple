@@ -48,10 +48,10 @@ Other options: `--app-root <checkout>` measures another checkout's build (keep a
 
 ### Measuring real use
 
-Set `NODE_BANANA_PERF_TRACE` to a folder, use the app normally, make it stutter, then quit. The app traces from launch into a ring buffer holding about the last minute and a half and writes it to the folder as it quits. Then:
+Set `FORK_PINEAPPLE_PERF_TRACE` to a folder, use the app normally, make it stutter, then quit. The app traces from launch into a ring buffer holding about the last minute and a half and writes it to the folder as it quits. Then:
 
 ```sh
-npm run perf:analyze -- <folder>/node-banana-<date>.json
+npm run perf:analyze -- <folder>/fork-pineapple-<date>.json
 ```
 
 reports every drag and pan in it, named by what each began on (`pan`, `node-drag`, `wheel-pan`, `zoom`). Nothing is recorded unless the variable is set.

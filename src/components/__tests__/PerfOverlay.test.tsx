@@ -61,7 +61,7 @@ describe("PerfOverlay", () => {
     expect(document.querySelector("[data-perf-overlay]")).toBeNull();
     act(() => setPerfOverlayVisible(true));
     expect(document.querySelector("[data-perf-overlay]")).not.toBeNull();
-    expect(localStorage.getItem("node-banana-perf-overlay")).toBe("on");
+    expect(localStorage.getItem("fork-pineapple-perf-overlay")).toBe("on");
     fireEvent.click(screen.getByRole("button", { name: "Hide performance overlay" }));
     expect(document.querySelector("[data-perf-overlay]")).toBeNull();
     expect(getPerfOverlayVisible()).toBe(false);

@@ -10,7 +10,7 @@ let file: string;
 
 beforeEach(() => {
   base = tempDir("nb-registry-");
-  file = path.join(base, ".node-banana", "projects.json");
+  file = path.join(base, ".fork-pineapple", "projects.json");
 });
 
 afterEach(() => {

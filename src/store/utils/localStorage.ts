@@ -18,17 +18,17 @@ import { defaultEdgeAppearance } from "@/types";
 import { isEdgeStyle, normalizeEdgeAppearance } from "@/lib/edges/appearance";
 
 // Storage keys
-export const STORAGE_KEY = "node-banana-workflow-configs";
-export const COST_DATA_STORAGE_KEY = "node-banana-workflow-costs";
-export const GENERATE_IMAGE_DEFAULTS_KEY = "node-banana-nanoBanana-defaults";
-export const PROVIDER_SETTINGS_KEY = "node-banana-provider-settings";
-export const RECENT_MODELS_KEY = "node-banana-recent-models";
-export const NODE_DEFAULTS_KEY = "node-banana-node-defaults";
-export const CANVAS_NAVIGATION_KEY = "node-banana-canvas-navigation";
-export const LAST_PROJECT_BASE_DIR_KEY = "node-banana-last-project-dir";
-export const WORKFLOWS_DIRECTORY_KEY = "node-banana-workflows-directory";
-export const FTUX_COMPLETED_KEY = "node-banana-ftux-completed";
-export const EDGE_DEFAULTS_KEY = "node-banana-edge-appearance";
+export const STORAGE_KEY = "fork-pineapple-workflow-configs";
+export const COST_DATA_STORAGE_KEY = "fork-pineapple-workflow-costs";
+export const GENERATE_IMAGE_DEFAULTS_KEY = "fork-pineapple-nanoBanana-defaults";
+export const PROVIDER_SETTINGS_KEY = "fork-pineapple-provider-settings";
+export const RECENT_MODELS_KEY = "fork-pineapple-recent-models";
+export const NODE_DEFAULTS_KEY = "fork-pineapple-node-defaults";
+export const CANVAS_NAVIGATION_KEY = "fork-pineapple-canvas-navigation";
+export const LAST_PROJECT_BASE_DIR_KEY = "fork-pineapple-last-project-dir";
+export const WORKFLOWS_DIRECTORY_KEY = "fork-pineapple-workflows-directory";
+export const FTUX_COMPLETED_KEY = "fork-pineapple-ftux-completed";
+export const EDGE_DEFAULTS_KEY = "fork-pineapple-edge-appearance";
 
 // Maximum recent models to store (show 4 in UI, keep 8 for persistence)
 export const MAX_RECENT_MODELS = 8;
@@ -345,7 +345,7 @@ export const loadNanoBananaDefaults = loadGenerateImageDefaults;
 export const saveNanoBananaDefaults = saveGenerateImageDefaults;
 
 // Autosave preference ("Save automatically" in Settings → Project); on by default
-export const AUTOSAVE_KEY = "node-banana-autosave";
+export const AUTOSAVE_KEY = "fork-pineapple-autosave";
 
 export const loadAutoSaveEnabled = (): boolean => {
   if (typeof window === "undefined") return true;

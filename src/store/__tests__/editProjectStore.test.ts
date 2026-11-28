@@ -97,7 +97,7 @@ function sequence(assetIds: string[] = ["aclipaaaaaaaa1", "aclipaaaaaaaa2"]): Ed
 function doc(id = ID, overrides: Partial<EditDocument> = {}): EditDocument {
   const seq = overrides.sequence ?? sequence();
   return {
-    kind: "node-banana-edit",
+    kind: "fork-pineapple-edit",
     version: 1,
     id,
     name: id === ID ? "Trip" : "Other",

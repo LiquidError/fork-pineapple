@@ -165,10 +165,10 @@ describe("LibrarySettingsTab", () => {
 
     it("cannot change a folder set by the environment, and says why", async () => {
       await renderTab(makeStatus({ source: "env" }));
-      expect(screen.getByText("Set by NODE_BANANA_ASSET_LIBRARY")).toBeInTheDocument();
+      expect(screen.getByText("Set by FORK_PINEAPPLE_ASSET_LIBRARY")).toBeInTheDocument();
       const change = screen.getByRole("button", { name: "Change…" });
       expect(change).toBeDisabled();
-      expect(change).toHaveAttribute("title", "Set by the NODE_BANANA_ASSET_LIBRARY environment variable");
+      expect(change).toHaveAttribute("title", "Set by the FORK_PINEAPPLE_ASSET_LIBRARY environment variable");
       expect(screen.getByText(/Unset it to choose a folder here/)).toBeInTheDocument();
     });
 
